@@ -105,6 +105,21 @@
       .trim();
   }
 
+  /* a hard character cut lands mid-word — "…персонализированного отв" reads as a
+     bug on every card — and slicing an already-escaped string can cut an entity in
+     half, so cut the plain text on a space and mark the cut */
+  function teaser(src, max) {
+    const text = plainMd(String(src || '').split(/\n/)[0]);
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max);
+    const space = cut.lastIndexOf(' ');
+    const STOP = /(^|\s)(и|а|но|в|во|на|с|со|к|ко|о|об|от|до|по|за|из|для|при|что|как|the|a|an|of|to|in|on|for|with|and|or|by|as|at|from)$/i;
+    let trimmed = (space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[.,;:\u2014-]$/, '').trim();
+    // a cut that lands before "по"/"the" leaves a dangling functional word
+    while (STOP.test(trimmed)) trimmed = trimmed.replace(STOP, '');
+    return `${trimmed}…`;
+  }
+
   function inline(text) {
     return escapeHtml(text)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -223,7 +238,7 @@
           ${flag}
         </div>
         <h3>${escapeHtml(title)}</h3>
-        <p>${escapeHtml(plainMd(overview.split(/\n/)[0])).slice(0, 210)}</p>
+        <p>${escapeHtml(teaser(overview, 210))}</p>
         <div class="chips">${chips}</div>
       </a>`;
   }
@@ -317,9 +332,30 @@
       return;
     }
     setMeta(`${t(c.title)} — MsBinaryLily`,
-      plainMd(String(t(c.overview) || '').split(/\n/)[0]).slice(0, 180), caseUrl(c.id),
+      teaser(t(c.overview), 180), caseUrl(c.id),
       (c.visuals || [])[0] ? (c.visuals[0].src) : null);
 
+    /* the Related section is authored in the vault with links to notes a visitor
+       cannot open, and the renderer used to print them as dead bullets ("модель
+       кейс-стади — модель, которой следует этот кейс"). Only a link to another
+       case is worth shipping, so an item that resolves to nothing is dropped. */
+    const slugOf = (s) => String(s).toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-+|-+$/g, '');
+    const relatedHtml = (text) => {
+      const items = String(text || '').split('\n')
+        .map((l) => l.replace(/^\s*[-*]\s+/, '').trim())
+        .filter(Boolean)
+        .map((line) => {
+          const parts = line.split(/\s+—\s+/);
+          const head = parts[0].trim();
+          const rest = parts.slice(1).join(' — ').trim();
+          const key = slugOf(head);
+          const target = state.cases.find((x) => x.id === key || slugOf(t(x.title)) === key);
+          if (!target || target.id === c.id) return '';
+          return `<li><a href="${caseUrl(target.id)}">${escapeHtml(t(target.title))}</a>${rest ? ` — ${escapeHtml(rest)}` : ''}</li>`;
+        })
+        .filter(Boolean);
+      return items.length ? `<ul>${items.join('')}</ul>` : '';
+    };
     const order = state.cases;
     const i = order.indexOf(c);
     const prev = order[i - 1];
@@ -332,15 +368,15 @@
       ['deepDive', 'deep-dive', { ru: 'Технические детали', en: 'Technical deep-dive' }],
       ['lessons', 'lessons', { ru: 'Выводы', en: 'Lessons learned' }],
       ['related', 'related', { ru: 'Связанное', en: 'Related' }],
-    ].filter(([key]) => c[key] && t(c[key]));
+    ].filter(([key]) => c[key] && t(c[key]) && (key !== 'related' || relatedHtml(t(c[key]))));
 
     const status = (c.translation || {})[state.lang] || 'missing';
     const notice = status !== 'missing' ? '' : (state.lang === 'ru'
       ? `<p class="notice">Перевод на русский готовится — сейчас показан английский оригинал кейса.</p>`
       : `<p class="notice">EN translation pending — showing the RU source.</p>`);
-    const translationNote = status === 'machine'
-      ? `<p class="empty-state" style="margin-top:1.2rem">перевод: AI-assisted, вычитка вручную ещё не сделана</p>`
-      : '';
+    // the translation status is data for the pipeline (generate.py warns about
+    // unreviewed RU), never a line on the page: "вычитка вручную ещё не сделана"
+    // told every client the case was machine output nobody had checked
 
     const figures = c.visuals || [];
     // the artefact that proves the case belongs in the case head: the sidebar copy
@@ -383,7 +419,7 @@
               ${sections.map(([key, id, label]) => `
                 <div class="case-section" id="${id}">
                   <h2>${escapeHtml(t(label))}</h2>
-                  ${mdToHtml(t(c[key]))}
+                  ${key === 'related' ? relatedHtml(t(c[key])) : mdToHtml(t(c[key]))}
                 </div>`).join('')}
             </div>
             <aside class="case-side">
@@ -406,7 +442,6 @@
               </div>` : ''}
             </aside>
           </div>
-          ${translationNote}
           <nav class="pager">
             ${prev ? `<a href="case.html?project=${prev.id}" data-ru="← ${escapeHtml(t(prev.title))}" data-en="← ${escapeHtml(t(prev.title))}">← ${escapeHtml(t(prev.title))}</a>` : '<span></span>'}
             ${next ? `<a href="case.html?project=${next.id}" data-ru="${escapeHtml(t(next.title))} →" data-en="${escapeHtml(t(next.title))} →">${escapeHtml(t(next.title))} →</a>` : '<span></span>'}

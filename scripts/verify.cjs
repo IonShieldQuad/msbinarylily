@@ -257,8 +257,19 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
           if (!el || !el.offsetParent || el.closest('script,style,code,pre,samp')) continue;
           prose += ' ' + n.textContent;
         }
-        return (prose.match(/\bADR\b|(?<!Arctic Code )\bvault\b|премортем|pre-mortem|vanilla static site|SemVer/gi) || []).slice(0, 4);
+        return (prose.match(/\bADR\b|(?<!Arctic Code )\bvault\b|премортем|pre-mortem|vanilla static site|SemVer|вычитка вручную|case-study-model|case-inventory|about-lily|модель кейс-стади|инвентарь кейсов/gi) || []).slice(0, 4);
       })(),
+      // the Related block is authored in the vault; a bullet with no case link is a
+      // note the visitor cannot open, so it must never ship
+      relatedDead: (() => {
+        const sec = document.querySelector('.case-section#related');
+        if (!sec) return [];
+        return [...sec.querySelectorAll('li')].filter((li) => !li.querySelector('a[href*="case.html"]'))
+          .map((li) => li.innerText.trim().slice(0, 50)).slice(0, 4);
+      })(),
+      // a card teaser cut mid-word ("…персонализированного отв") reads as a bug
+      cardTeasers: [...document.querySelectorAll('a.card[href*="case.html"] > p')]
+        .map((p) => p.textContent.trim()).filter((s) => s && !/[.!?…»)]$/.test(s)).slice(0, 3),
       // the type floor (>=12px) is a standing UI constraint, so it is a test
       smallText: (() => {
         const out = [];
@@ -554,6 +565,8 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
     if (f.h1Count !== 1) failures.push(`${r.name}: ${f.h1Count} <h1> (exactly one expected)`);
     if (f.literalMd.length) failures.push(`${r.name}: markdown markers in plain text — ${j(f.literalMd)}`);
     if (f.vocabulary.length) failures.push(`${r.name}: internal vocabulary in visible copy — ${j(f.vocabulary)}`);
+    if (f.relatedDead.length) failures.push(`${r.name}: related bullet(s) with nothing to open — ${j(f.relatedDead)}`);
+    if (f.cardTeasers.length) failures.push(`${r.name}: card teaser cut mid-word — ${j(f.cardTeasers)}`);
     // the shorthands a returning visitor takes for granted: the footer link row and
     // the case page's own way out to contact are both measured, not assumed
     if (f.footerTap !== null && f.footerTap !== undefined && f.footerTap < 24) {
