@@ -53,6 +53,11 @@ const pages = [
 
 const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 'about.html', 'contact.html'];
 
+/* The taxonomy the site groups by. The manifest is the contract, so the checks read
+   it and compare the rendered shelves against it — never the page against itself. */
+const CATEGORIES = ['engineering', 'design', 'automation', 'games'];
+const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.json'), 'utf8')).cases;
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
@@ -97,11 +102,42 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
       notice: [...document.querySelectorAll('.notice')].filter((el) => !el.hidden).map((el) => el.textContent.trim().slice(0, 50)).join(' | ') || null,
       caseText: (document.querySelector('.case-section .prose, .case-section p')?.textContent || '').slice(0, 80),
       groups: (() => {
-        const g = (id) => document.querySelectorAll(`#${id} .card`).length;
-        const client = document.getElementById('case-grid-client');
-        if (!client) return null;
-        return { client: g('case-grid-client'), depth: g('case-grid-depth'),
-                 clientVisible: !document.getElementById('group-client')?.hidden };
+        const shelves = [...document.querySelectorAll('[data-shelf]')];
+        if (!shelves.length) return null;
+        return {
+          cards: shelves.reduce((n, s) => n + s.querySelectorAll('.card').length, 0),
+          shelves: shelves.map((s) => ({
+            id: s.dataset.shelf, hidden: s.hidden, cards: s.querySelectorAll('.card').length,
+          })),
+        };
+      })(),
+      // the taxonomy as rendered: a card's label must name the shelf it sits on,
+      // and carry both languages (a label that exists only in RU is a half-translation)
+      cardCats: [...document.querySelectorAll('a.card[href*="case.html"]')].map((a) => {
+        const chip = a.querySelector('.card-cat');
+        return {
+          id: decodeURIComponent(a.getAttribute('href') || '').replace(/.*project=/, ''),
+          label: chip ? chip.textContent.trim() : '',
+          cat: chip ? chip.getAttribute('data-category') : null,
+          ru: chip ? chip.getAttribute('data-ru') : null,
+          en: chip ? chip.getAttribute('data-en') : null,
+        };
+      }),
+      // the case page's sidebar: its shelf chip, and the provenance block when the
+      // case has one (the kicker is bilingual, so either language resolves it)
+      caseTaxonomy: (() => {
+        const root = document.getElementById('case-root');
+        if (!root) return null;
+        const chip = root.querySelector('.case-side [data-category]');
+        const prov = [...root.querySelectorAll('.case-side .holo.clip')].find((b) =>
+          /когда написано|when written/.test(b.querySelector('.kicker')?.textContent || ''));
+        return {
+          category: chip ? chip.getAttribute('data-category') : null,
+          label: chip ? chip.textContent.trim() : '',
+          ru: chip ? chip.getAttribute('data-ru') : null,
+          en: chip ? chip.getAttribute('data-en') : null,
+          provenance: prov ? (prov.textContent || '').trim().length : 0,
+        };
       })(),
       formHidden: (() => {
         const b = document.getElementById('lead-form-block');
@@ -660,6 +696,58 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
     }
   }
   if (!navConsistent) failures.push('nav is not identical on every page');
+
+  /* ---- the shelves: category is data, the page is its projection ---- */
+  for (const c of manifestCases) {
+    if (!CATEGORIES.includes(c.category)) {
+      failures.push(`case ${c.id}: category ${j(c.category)} is not one of ${CATEGORIES.join(' / ')}`);
+    }
+    if (c.provenance && (!c.provenance.ru || !c.provenance.en)) {
+      failures.push(`case ${c.id}: provenance is missing a language — ${j(c.provenance)}`);
+    }
+  }
+  for (const r of report) {
+    const f = r.facts;
+    if (r.rel.startsWith('case.html?project=') && f.caseTitle && !/not found|не найден/i.test(f.caseTitle)) {
+      const id = new URLSearchParams(r.rel.split('?')[1]).get('project');
+      const c = manifestCases.find((x) => x.id === id);
+      if (c) {
+        const t = f.caseTaxonomy;
+        if (!t || t.category !== c.category) {
+          failures.push(`${r.name}: sidebar shelf chip ${j(t && t.category)} is not the manifest category ${j(c.category)}`);
+        } else {
+          if (!t.ru || !t.en) failures.push(`${r.name}: the sidebar shelf chip is not bilingual`);
+          if (!t.label) failures.push(`${r.name}: the sidebar shelf chip has no text`);
+          if (c.provenance && !(t.provenance > 40)) failures.push(`${r.name}: the case has provenance but the sidebar does not render it`);
+        }
+      }
+    }
+    if (r.name === 'index' || r.name === 'projects') {
+      // every case card teaches the taxonomy: a card without a bilingual shelf
+      // label would leave the front page flat, which is the change this pass made
+      const unlabelled = f.cardCats.filter((x) => !x.cat || !x.label || !x.ru || !x.en);
+      if (unlabelled.length) {
+        failures.push(`${r.name}: ${unlabelled.length} case card(s) without a bilingual shelf label — ${j(unlabelled.slice(0, 3).map((x) => x.id))}`);
+      }
+    }
+    if (r.name === 'projects') {
+      if (!f.groups) failures.push('projects: no category shelf rendered');
+      else {
+        if (f.groups.cards !== manifestCases.length) {
+          failures.push(`projects: ${f.groups.cards} card(s) on the shelves, ${manifestCases.length} case(s) in the manifest`);
+        }
+        const mislaid = f.cardCats.filter((x) => {
+          const c = manifestCases.find((k) => k.id === x.id);
+          return c && x.cat && c.category !== x.cat;
+        });
+        if (mislaid.length) failures.push(`projects: card(s) on a shelf their case does not belong to — ${j(mislaid.map((x) => x.id))}`);
+        const emptyShown = f.groups.shelves.filter((s) => !s.hidden && s.cards === 0);
+        if (emptyShown.length) failures.push(`projects: empty shelf rendered — ${j(emptyShown.map((s) => s.id))}`);
+        const fullHidden = f.groups.shelves.filter((s) => s.hidden && s.cards > 0);
+        if (fullHidden.length) failures.push(`projects: shelf hidden with cases on it — ${j(fullHidden.map((s) => s.id))}`);
+      }
+    }
+  }
 
   /* The footer row is navigation too, and nothing was checking it: index.html and
      case.html used to end that row with "проекты" while the other pages ended with

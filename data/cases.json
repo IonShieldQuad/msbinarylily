@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-10-31T16:56:06Z",
+    "generated_at": "2026-11-29T21:39:16Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
     "case_count": 9
@@ -12,6 +12,7 @@
       "order": 1,
       "featured": true,
       "audience": "client",
+      "category": "automation",
       "title": {
         "ru": "TG Aggregator",
         "en": "TG Aggregator"
@@ -142,6 +143,7 @@
       "order": 2,
       "featured": true,
       "audience": "client",
+      "category": "automation",
       "title": {
         "ru": "AI-агенты и автоматизация",
         "en": "AI Agents & Automation"
@@ -261,6 +263,7 @@
       "order": 3,
       "featured": true,
       "audience": "client",
+      "category": "games",
       "title": {
         "ru": "Lily's Innovations",
         "en": "Lily's Innovations"
@@ -354,6 +357,7 @@
       "order": 4,
       "featured": false,
       "audience": "client",
+      "category": "engineering",
       "title": {
         "ru": "Android-приложения",
         "en": "Android Apps"
@@ -470,6 +474,11 @@
       "order": 5,
       "featured": false,
       "audience": "depth",
+      "category": "engineering",
+      "provenance": {
+        "ru": "Написан в 2018–2019 годах для университетского курса по формальным языкам: первый коммит — октябрь 2018-го, код заканчивается в июле 2019-го, jar и логи запусков датированы тем же годом, а после этого меняли только README.",
+        "en": "Written in 2018–2019 for a university course on formal languages; the repository's first commit is from October 2018, its code stops in July 2019, the built jar and run logs carry that year's dates, and only a README update has been committed since."
+      },
       "title": {
         "ru": "Компилятор / Переводчик",
         "en": "Compiler / Translator"
@@ -579,6 +588,7 @@
       "order": 6,
       "featured": false,
       "audience": "depth",
+      "category": "engineering",
       "title": {
         "ru": "Нейросеть с нуля",
         "en": "Neural Net from Scratch"
@@ -674,6 +684,7 @@
       "order": 7,
       "featured": true,
       "audience": "depth",
+      "category": "engineering",
       "title": {
         "ru": "Процессор из NAND",
         "en": "CPU from NAND"
@@ -758,6 +769,7 @@
       "order": 8,
       "featured": false,
       "audience": "depth",
+      "category": "engineering",
       "title": {
         "ru": "Алгоритмы сжатия",
         "en": "Compression Algorithms"
@@ -857,6 +869,7 @@
       "order": 9,
       "featured": false,
       "audience": "depth",
+      "category": "engineering",
       "title": {
         "ru": "Визуализатор сортировок",
         "en": "Sorting Visualizer"

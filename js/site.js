@@ -264,6 +264,23 @@
     return theme ? theme.toUpperCase() : '';
   }
 
+  /* The shelves, in the order the projects page renders them. The manifest carries
+     the id; these labels are copy, so they live in both languages here. A shelf
+     with no case renders nothing at all — `design` is in the taxonomy and off the
+     page until a case lands on it, which is the honest state, not a bug. */
+  const CATEGORIES = [
+    { id: 'engineering', ru: 'инженерия', en: 'engineering' },
+    { id: 'design', ru: 'дизайн', en: 'design' },
+    { id: 'automation', ru: 'автоматизация', en: 'automation' },
+    { id: 'games', ru: 'игры', en: 'games' },
+  ];
+  const categoryOf = (id) => CATEGORIES.find((c) => c.id === id) || null;
+  function categoryChip(category, cls) {
+    const cat = categoryOf(category);
+    if (!cat) return '';
+    return `<span class="${cls}" data-category="${cat.id}" data-ru="${cat.ru}" data-en="${cat.en}">${cat[state.lang]}</span>`;
+  }
+
   /* ------------------------------------------------------------- rendering -- */
 
   function caseCard(c, index) {
@@ -271,9 +288,11 @@
     const overview = t(c.overview);
     const chips = (c.stack || []).slice(0, 4)
       .map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join('');
+    // the front page is where a visitor learns the taxonomy, so the card's small
+    // label is the shelf; the theme still drives the filter chips on projects
     const flag = c.featured
       ? `<span class="card-flag" data-ru="featured" data-en="featured">featured</span>`
-      : `<span class="chip">${themeLabel(c.theme)}</span>`;
+      : '';
     // an index card carries a thumbnail when the case has a visual: the first
     // figure's alt text is reused, so the image is described exactly once
     const first = (c.visuals || [])[0];
@@ -285,7 +304,7 @@
         ${thumb}
         <div class="card-top">
           <svg class="card-hex" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 7v10l-9 5.4L3 17V7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.4 16.8 9v5.2L12 16.9l-4.8-2.7V9z" fill="currentColor" opacity=".45"/></svg>
-          ${flag}
+          <span class="card-labels">${categoryChip(c.category, 'card-cat')}${flag}</span>
         </div>
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(teaser(overview, 210))}</p>
@@ -336,16 +355,21 @@
       return;
     }
 
-    // projects page: client-applicable work first, engineering depth after
-    [['client', 'case-grid-client', 'group-client'],
-     ['depth', 'case-grid-depth', 'group-depth']].forEach(([aud, gridId, groupId]) => {
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      const group = document.getElementById(groupId);
-      const subset = list.filter((c) => (c.audience || 'depth') === aud);
-      grid.innerHTML = subset.map(caseCard).join('') || empty;
-      if (group) group.hidden = subset.length === 0;
-    });
+    // projects page: one shelf per category, in the taxonomy's own order. A shelf
+    // with no case is hidden outright — no heading, no "coming soon" — so an empty
+    // category is invisible rather than advertised.
+    let shown = 0;
+    for (const cat of CATEGORIES) {
+      const grid = document.getElementById(`case-grid-${cat.id}`);
+      if (!grid) continue;
+      const subset = list.filter((c) => c.category === cat.id);
+      grid.innerHTML = subset.map(caseCard).join('');
+      shown += subset.length;
+      const shelf = grid.closest('[data-shelf]');
+      if (shelf) shelf.hidden = subset.length === 0;
+    }
+    const none = document.getElementById('projects-empty');
+    if (none) none.hidden = shown > 0;
     observeReveals();
   }
 
@@ -435,6 +459,10 @@
     // the artefact that proves the case belongs in the case head: the sidebar copy
     // of this list lands ~4,900px down a 390px phone, which reads as "no demo"
     const verifyLinks = (c.evidence || []).filter((e) => e.url);
+    const category = categoryChip(c.category, 'chip chip-neon');
+    // when the work was written, where artefacts support the claim — one sentence,
+    // from the case's own frontmatter, never inferred here
+    const provenance = t(c.provenance);
 
     host.innerHTML = `
       <section class="case-head">
@@ -476,10 +504,19 @@
                 </div>`).join('')}
             </div>
             <aside class="case-side">
+              ${category ? `<div class="holo clip case-meta">
+                <span class="kicker" data-ru="категория" data-en="category">категория</span>
+                ${category}
+              </div>` : ''}
               <div class="holo clip">
                 <p class="kicker">timeline</p>
                 <p>${escapeHtml(t(c.timeline))}</p>
               </div>
+              ${provenance ? `
+              <div class="holo clip">
+                <p class="kicker" data-ru="когда написано" data-en="when written">когда написано</p>
+                <p>${escapeHtml(provenance)}</p>
+              </div>` : ''}
               ${(c.evidence || []).length ? `
               <div>
                 <p class="kicker">evidence</p>

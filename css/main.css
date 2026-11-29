@@ -492,6 +492,28 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   text-transform: uppercase; color: var(--hot-ink);
   border: 1px solid var(--hot); padding: 0.2rem 0.45rem;
 }
+/* the card's taxonomy label: the shelf the case sits on, so a visitor learns the
+   four directions from the front page. Accent ink, not the fill blue — the fill is
+   only 3.62:1 as small text on the card. */
+.card-labels { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+.card-cat {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent-ink);
+  border: 1px solid var(--line); padding: 0.2rem 0.45rem;
+}
+.section-carbon .card-cat { color: var(--accent-bright); border-color: var(--line-dark); }
+
+/* the engineering shelf's one category-level date statement: a note under the
+   heading, quieter than the lede, never a badge */
+.shelf-note {
+  font-size: 0.95rem; line-height: 1.55; max-width: 70ch;
+  color: var(--ink-dim); margin: 0;
+}
+
+/* case sidebar: the category chip row is the first metadata block, padded like the
+   timeline and provenance blocks beside it so the sidebar keeps one left edge */
+.case-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.case-meta .kicker { margin: 0; }
 
 /* Price: on the services cards the number is the message, so it takes the display
    face at heading scale and the accent step that clears 4.5:1 on the card fill

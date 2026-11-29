@@ -61,9 +61,13 @@ const PAGES = [
 
       const m = await page.evaluate(() => {
         const de = document.documentElement;
-        const grid = document.getElementById('case-grid-client') || document.getElementById('case-grid')
-          || document.getElementById('featured-cases');
-        const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : 0;
+        // the projects page is grouped by category now, so every shelf is measured:
+        // the widest column count on the page is the one the phone has to hold
+        const grids = [...document.querySelectorAll('.case-grid')].filter((g) => g.querySelector('.card'));
+        const fallback = document.getElementById('case-grid') || document.getElementById('featured-cases');
+        if (fallback) grids.push(fallback);
+        const counts = grids.map((g) => getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length);
+        const cols = counts.length ? Math.max(...counts) : 0;
         const imgs = [...document.querySelectorAll('img')].map((i) => ({
           src: i.getAttribute('src'),
           w: Math.round(i.getBoundingClientRect().width),

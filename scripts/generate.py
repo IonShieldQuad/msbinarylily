@@ -12,6 +12,8 @@ against specs/case-study-model.md, and emits:
                       work when opened straight from disk (file:// blocks fetch)
 
 Exit codes: 0 = ok, 1 = validation warnings, 2 = validation errors.
+A case with no `category` frontmatter key, or one outside `CATEGORIES`, is a
+validation error: the projects page groups the manifest by that field.
 Idempotent: identical input produces byte-identical output (generated_at is the
 newest source mtime, never the wall clock).
 """
@@ -39,6 +41,11 @@ THEMES = {
     "ai", "lowlevel", "algorithms", "modding", "industrial",
     "mobile", "web", "graphics", "crypto", "tools",
 }
+
+# The site's shelves, in the order projects.html renders them. A case carries one
+# of these in its frontmatter; the theme above is the filter chip, this is the
+# shelf. `design` has no case yet on purpose — the shelf renders when one lands.
+CATEGORIES = ("engineering", "design", "automation", "games")
 
 # vault heading -> manifest field, and whether the field is required
 SECTION_MAP = [
@@ -354,6 +361,27 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
     if not isinstance(order, int):
         errors.append(f"{path.name}: case-order must be an integer")
 
+    # the shelf a case sits on: a data field, so adding a case stays a one-file
+    # vault edit and an unfiled case cannot ship silently
+    category = str(fm.get("category", "")).strip().lower()
+    if not category:
+        errors.append(
+            f"{path.name}: missing frontmatter key 'category' (one of: {', '.join(CATEGORIES)})")
+    elif category not in CATEGORIES:
+        errors.append(
+            f"{path.name}: unknown category '{category}' (allowed: {', '.join(CATEGORIES)})")
+
+    # when the work was actually written, one sentence, only where artefacts
+    # support it. Both languages or neither: the site is bilingual and a lone
+    # English sentence would sit on the RU page.
+    provenance = str(fm.get("provenance", "")).strip()
+    provenance_ru = str(fm.get("provenance-ru", "")).strip()
+    if provenance or provenance_ru:
+        if not (provenance and provenance_ru):
+            errors.append(
+                f"{path.name}: 'provenance' needs its RU pair 'provenance-ru' "
+                "(a one-language provenance would show English on the RU page)")
+
     found = sections(body)
     fields: dict[str, dict[str, str]] = {}
     for heading, field, required in SECTION_MAP:
@@ -414,6 +442,11 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
             "featured": bool(fm.get("featured", False)),
             # who a case speaks to: client-facing work sorts first on the site
             "audience": str(fm.get("audience", "depth")).strip() or "depth",
+            # the shelf the case sits on, and (only where artefacts support it) when
+            # it was written — the field a reader needs to date pre-assistant work
+            "category": category,
+            **({"provenance": {"ru": provenance_ru, "en": provenance}}
+               if provenance and provenance_ru else {}),
             "title": title_pair,
             "stack": stack,
             "evidence": evidence,

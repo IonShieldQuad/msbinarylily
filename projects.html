@@ -47,25 +47,36 @@
     <div class="wrap">
       <p class="kicker">PROJECTS</p>
       <h1 class="page-title" data-ru="Кейсы, а не список технологий" data-en="Cases, not a tech list">Кейсы, а не список технологий</h1>
-      <p class="lede" data-ru="Каждый кейс — задача, решения, стек и то, что получилось. Сначала то, что ближе всего к задачам клиентов, дальше — инженерная глубина и эксперименты. Фильтруйте по направлению." data-en="Each case is a problem, the decisions, the stack and the outcome. Work closest to client problems comes first; engineering depth and experiments follow. Filter by area.">Каждый кейс — задача, решения, стек и то, что получилось. Сначала то, что ближе к задачам клиентов, дальше — инженерная глубина.</p>
+      <p class="lede" data-ru="Каждый кейс — задача, решения, стек и то, что получилось. Кейсы разложены по полкам: инженерия, дизайн, автоматизация, игры; фильтр по направлению — выше." data-en="Each case is a problem, the decisions, the stack and the outcome. The cases sit on four shelves — engineering, design, automation, games; the area filter is above.">Каждый кейс — задача, решения, стек и то, что получилось. Кейсы разложены по полкам: инженерия, дизайн, автоматизация, игры; фильтр по направлению — выше.</p>
       <div class="chips" id="case-filters" style="margin-top:1.4rem" role="group" aria-label="Filters">
         <button class="chip chip-neon" type="button" data-filter="all" aria-pressed="true" data-ru="все" data-en="all">все</button>
       </div>
-      <div id="group-client" style="margin-top:2rem">
-        <p class="kicker" data-ru="для клиентов" data-en="for clients">для клиентов</p>
-        <h3 data-ru="Задачи, которые можно заказать" data-en="Work you can commission">Задачи, которые можно заказать</h3>
-        <div class="card-grid" id="case-grid-client" style="margin-top:1rem">
-          <p class="empty-state" data-ru="загрузка манифеста…" data-en="loading manifest…">загрузка манифеста…</p>
-        </div>
+      <div class="case-shelf" data-shelf="engineering" style="margin-top:2rem">
+        <p class="kicker" data-ru="01 · инженерия" data-en="01 · engineering">01 · инженерия</p>
+        <h3 data-ru="Собрано с нуля, без библиотеки, которая делает работу" data-en="Built from first principles, no library doing the work">Собрано с нуля, без библиотеки, которая делает работу</h3>
+        <p class="shelf-note" data-ru="Большая часть этих работ написана в 2017–2020 годах — до появления AI-ассистентов. Там, где даты можно проверить, это сказано в самом кейсе." data-en="Most of this shelf was written between 2017 and 2020, before AI coding assistants existed. Where the dates can be checked, the case says so.">Большая часть этих работ написана в 2017–2020 годах — до появления AI-ассистентов. Там, где даты можно проверить, это сказано в самом кейсе.</p>
+        <div class="card-grid case-grid" id="case-grid-engineering" data-category="engineering" style="margin-top:1.2rem"></div>
       </div>
 
-      <div id="group-depth" style="margin-top:3rem">
-        <p class="kicker" data-ru="инженерная глубина" data-en="engineering depth">инженерная глубина</p>
-        <h3 data-ru="То, что показывает, как я думаю" data-en="The work that shows how I think">То, что показывает, как я думаю</h3>
-        <div class="card-grid" id="case-grid-depth" style="margin-top:1rem">
-          <p class="empty-state" data-ru="загрузка манифеста…" data-en="loading manifest…">загрузка манифеста…</p>
-        </div>
+      <div class="case-shelf" data-shelf="design" style="margin-top:2.6rem">
+        <p class="kicker" data-ru="02 · дизайн" data-en="02 · design">02 · дизайн</p>
+        <h3 data-ru="Визуальные системы, а не украшение" data-en="Visual systems, not decoration">Визуальные системы, а не украшение</h3>
+        <div class="card-grid case-grid" id="case-grid-design" data-category="design" style="margin-top:1.2rem"></div>
       </div>
+
+      <div class="case-shelf" data-shelf="automation" style="margin-top:2.6rem">
+        <p class="kicker" data-ru="03 · автоматизация" data-en="03 · automation">03 · автоматизация</p>
+        <h3 data-ru="Пайплайны, которые работают без человека" data-en="Pipelines that run without a human">Пайплайны, которые работают без человека</h3>
+        <div class="card-grid case-grid" id="case-grid-automation" data-category="automation" style="margin-top:1.2rem"></div>
+      </div>
+
+      <div class="case-shelf" data-shelf="games" style="margin-top:2.6rem">
+        <p class="kicker" data-ru="04 · игры" data-en="04 · games">04 · игры</p>
+        <h3 data-ru="Моды, которые вышли к игрокам" data-en="Mods that shipped to players">Моды, которые вышли к игрокам</h3>
+        <div class="card-grid case-grid" id="case-grid-games" data-category="games" style="margin-top:1.2rem"></div>
+      </div>
+
+      <p class="empty-state" id="projects-empty" hidden data-ru="в этом направлении кейсов пока нет" data-en="no cases in this direction yet">в этом направлении кейсов пока нет</p>
       <p class="notice" data-manifest-note hidden>
         <span data-ru="Манифест не загрузился: откройте сайт через локальный сервер (python -m http.server) или проверьте data/cases.js." data-en="Manifest failed to load: serve the site (python -m http.server) or check data/cases.js.">Манифест не загрузился.</span>
       </p>
