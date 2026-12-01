@@ -45,6 +45,10 @@ const pages = [
   ['appendix-tg', 'tg-aggregator-architecture.html', 'ru-RU', 'ru'],
   ['index-static', 'index.html?static', 'ru-RU', 'ru'],
   ['index-en-browser', 'index.html', 'en-US', 'en'],
+  // a link can name the language it should open in: ?lang= outranks both the stored
+  // choice and the browser locale, and every in-site link has to keep carrying it
+  ['index-lang-en', 'index.html?lang=en', 'ru-RU', 'en'],
+  ['case-lang-ru', 'case.html?project=tg-aggregator&lang=ru', 'en-US', 'ru'],
 ];
 
 const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 'about.html', 'contact.html'];
@@ -67,7 +71,22 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
 
     const facts = await page.evaluate(() => ({
       lang: document.documentElement.lang,
-      navLinks: [...document.querySelectorAll('#site-nav a')].map((a) => a.getAttribute('href')),
+      navLinks: [...document.querySelectorAll('#site-nav a')]
+        // the language parameter is per visit, not part of the nav contract
+        .map((a) => (a.getAttribute('href') || '').replace(/[?&]lang=[^&#]*/, '')),
+      // when the URL names a language, no in-site link may drop it — that is how a
+      // shared link stays in its language one click deeper
+      langLeak: (() => {
+        const wanted = new URLSearchParams(location.search).get('lang');
+        if (!wanted) return null;
+        const lang = wanted.toLowerCase();
+        const keep = new RegExp('[?&]lang=' + lang + '(&|#|$)');
+        return [...document.querySelectorAll('a[href]')]
+          .map((a) => a.getAttribute('href') || '')
+          .filter((h) => h && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h))
+          .filter((h) => !keep.test(h))
+          .slice(0, 6);
+      })(),
       cards: document.querySelectorAll('.card').length,
       caseTitle: document.querySelector('#case-root h1')?.textContent?.trim() || null,
       sections: document.querySelectorAll('.case-section').length,
@@ -561,6 +580,9 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
     const f = r.facts;
     if (r.errors.length) failures.push(`${r.name}: ${r.errors.length} error(s) — ${r.errors[0]}`);
     if (f.lang !== r.wantLang) failures.push(`${r.name}: locale ${r.locale} loaded lang=${f.lang}, expected ${r.wantLang}`);
+    if (f.langLeak && f.langLeak.length) {
+      failures.push(`${r.name}: in-site link(s) dropped ?lang=${f.lang} — ${j(f.langLeak)}`);
+    }
     if (f.bodyCyrillic && f.bodyCyrillic.length) failures.push(`${r.name}: Cyrillic visible in a page loaded as English — ${j(f.bodyCyrillic)}`);
     if (f.h1Count !== 1) failures.push(`${r.name}: ${f.h1Count} <h1> (exactly one expected)`);
     if (f.literalMd.length) failures.push(`${r.name}: markdown markers in plain text — ${j(f.literalMd)}`);

@@ -10,8 +10,19 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const wantsStatic = new URLSearchParams(location.search).has('static');
 
+  /* A link may name the language it should open in: ?lang=en / ?lang=ru (case
+     insensitive). It outranks both the stored choice and the browser, and once the
+     URL carries it every in-site link keeps it, so a shared link stays in the
+     language it was shared in for the whole visit. */
+  const urlLang = (() => {
+    const raw = new URLSearchParams(location.search).get('lang');
+    const value = (raw || '').trim().toLowerCase();
+    return REQUIRED_LANG.has(value) ? value : null;
+  })();
+
   const state = {
     lang: 'ru',
+    linkLang: urlLang !== null,
     manifest: null,
     cases: [],
     filter: 'all',
@@ -26,6 +37,7 @@
     // nodes, and translating before them left that content in the source language
     renderDynamic();
     applyStatic();
+    localizeLinks();
     if (persist) {
       try { localStorage.setItem(STORE_KEY, lang); } catch (_) { /* private mode */ }
     }
@@ -77,6 +89,44 @@
       if (REQUIRED_LANG.has(saved)) return saved;
     } catch (_) { /* ignore */ }
     return detectLang();
+  }
+
+  /* The URL decides the language once it names one, so every anchor that stays on
+     this site has to carry it forward: a visitor who opens someone else's ?lang=en
+     link and then clicks "projects" would otherwise land back in their own
+     language. Off-site anchors, fragments and protocol links are left alone. */
+  function hrefWithLang(href) {
+    if (!state.linkLang || !href) return href;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return href;
+    const hashAt = href.indexOf('#');
+    const hash = hashAt >= 0 ? href.slice(hashAt) : '';
+    const bare = hashAt >= 0 ? href.slice(0, hashAt) : href;
+    const qAt = bare.indexOf('?');
+    const path = qAt >= 0 ? bare.slice(0, qAt) : bare;
+    const params = new URLSearchParams(qAt >= 0 ? bare.slice(qAt + 1) : '');
+    params.set('lang', state.lang);
+    return `${path}?${params.toString()}${hash}`;
+  }
+
+  function localizeLinks() {
+    if (!state.linkLang) return;
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute('href');
+      const next = hrefWithLang(href);
+      if (next !== href) a.setAttribute('href', next);
+    });
+  }
+
+  /* A click on the toggle is the moment the visitor decided, so the address bar is
+     brought in line with it — the URL that is then in the address bar is the one
+     worth sending to someone else. `static` and other parameters are kept. */
+  function syncUrlLang() {
+    if (!state.linkLang) return;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      history.replaceState(null, '', `${u.pathname}${u.search}${u.hash}`);
+    } catch (_) { /* file:// or a locked-down history API — links still carry it */ }
   }
 
   const t = (pair) => {
@@ -319,6 +369,9 @@
     const id = new URLSearchParams(location.search).get('project');
     const c = caseById(id);
     const caseUrl = (cid) => `${location.href.split('?')[0]}?project=${encodeURIComponent(cid)}`;
+    // anchors stay relative so the language parameter can ride along; only the
+    // canonical/og URL is built absolute
+    const caseHref = (cid) => `case.html?project=${encodeURIComponent(cid)}`;
     if (!c) {
       setMeta(state.lang === 'en' ? 'Case not found — MsBinaryLily' : 'Кейс не найден — MsBinaryLily',
         state.lang === 'en' ? 'No case with that id. All projects are on the projects page.' : 'Кейса с таким идентификатором нет. Все проекты — на странице проектов.',
@@ -351,7 +404,7 @@
           const key = slugOf(head);
           const target = state.cases.find((x) => x.id === key || slugOf(t(x.title)) === key);
           if (!target || target.id === c.id) return '';
-          return `<li><a href="${caseUrl(target.id)}">${escapeHtml(t(target.title))}</a>${rest ? ` — ${escapeHtml(rest)}` : ''}</li>`;
+          return `<li><a href="${caseHref(target.id)}">${escapeHtml(t(target.title))}</a>${rest ? ` — ${escapeHtml(rest)}` : ''}</li>`;
         })
         .filter(Boolean);
       return items.length ? `<ul>${items.join('')}</ul>` : '';
@@ -513,7 +566,11 @@
     }
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       // a click is an explicit choice, so it is the only thing worth storing
-      btn.addEventListener('click', () => applyLang(btn.dataset.langBtn, true));
+      btn.addEventListener('click', () => {
+        state.linkLang = true;
+        applyLang(btn.dataset.langBtn, true);
+        syncUrlLang();
+      });
     });
   }
 
@@ -521,7 +578,7 @@
     initChrome();
     // the markup copy (and the tab title) first, before the manifest is awaited:
     // a visitor whose browser says English must never see a frame of Russian
-    applyLang(storedLang(), false);
+    applyLang(urlLang || storedLang(), false);
     try {
       state.manifest = await loadManifest();
       state.cases = state.manifest.cases || [];
