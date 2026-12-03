@@ -5,7 +5,8 @@
     "cpu-from-nand": "No screenshot of the Turing Complete schematic exists on disk and the game cannot be driven headlessly; the ISA/datapath diagram is drawn from the design note the CPU was built from.",
     "lilys-innovations": "An in-game capture needs the game running with the mod loaded; the asset sheet is rendered from the mod's own shipped files instead.",
     "android-apps": "Planner's map screen renders blank without a Google Maps API key, so the map is not shown; the Room-backed list is shown instead.",
-    "tg-aggregator": "A real Telegram digest needs the live bot and a real account; the offline demo renders the same message shape from synthetic fixtures, which is publishable as-is."
+    "tg-aggregator": "A real Telegram digest needs the live bot and a real account; the offline demo renders the same message shape from synthetic fixtures, which is publishable as-is.",
+    "lilythium": "The desktop direction exists only as prototypes and no build runs, so no screenshot of a live desktop is shown; the kits gallery, a kit lab and the shipped Hermes skin carry the case."
   },
   "cases": {
     "tg-aggregator": {
@@ -301,6 +302,93 @@
           "caption": {
             "ru": "Страница-визуализация: 11 алгоритмов сортировки в 1D и 2D, чистый JavaScript без зависимостей.",
             "en": "The visualization page: 11 sorting algorithms in 1D and 2D, vanilla JavaScript with no dependencies."
+          }
+        }
+      ]
+    },
+    "lilythium": {
+      "thumb": "design-language/design-kits-gallery-thumb.webp",
+      "figures": [
+        {
+          "file": "design-language/design-kits-gallery.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Галерея design-kits: заголовок «Reusable UI themes», четыре счётчика (45 китов, 36 токенов, одна лаборатория, ноль шагов сборки), фильтры по тону, эпохе, настроению и применению и сетка карточек-превью.",
+            "en": "The design-kits gallery: the heading \"Reusable UI themes\", four counters (45 kits, 36 tokens, one lab, zero build step), filters by tone, era, mood and use, and a grid of preview cards."
+          },
+          "caption": {
+            "ru": "Галерея: каждый кит открывается в браузере, фильтры размечены по тону, эпохе и назначению.",
+            "en": "The gallery: every kit opens in the browser, and the filters are tagged by tone, era and intended use."
+          }
+        },
+        {
+          "file": "design-language/design-kits-lab.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Лаборатория кита Mainframe Access: фосфорно-зелёная панель с образцами типографики, кнопками, полями и состояниями статусов на чёрном фоне.",
+            "en": "The Mainframe Access kit lab: a phosphor-green panel of type specimens, buttons, fields and status states on black."
+          },
+          "caption": {
+            "ru": "Одна и та же лаборатория рендерит любой кит — разница только в tokens.css.",
+            "en": "The same lab renders every kit; only tokens.css changes."
+          }
+        },
+        {
+          "file": "design-language/hermes-skin-plates.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Фрагмент переписки в Hermes Desktop со скином LILYTHIUM: промпт в чёрной плате с яркой зелёной рамкой, вызов инструмента отдельной платой, строка «Thought» без рамки.",
+            "en": "A Hermes Desktop transcript with the LILYTHIUM skin: the prompt in a black plate with a bright green edge, a tool call as its own plate, and a bare \"Thought\" row."
+          },
+          "caption": {
+            "ru": "Порт на чужую поверхность: скин — один YAML-файл, платы рисуются customCSS внутри приложения, которое он не контролирует.",
+            "en": "The port onto someone else's surface: one YAML file, with the plates drawn by customCSS inside an app the skin does not control."
+          }
+        }
+      ]
+    },
+    "mediaarchive": {
+      "thumb": "media-archive/ma-filed-thumb.webp",
+      "figures": [
+        {
+          "file": "media-archive/ma-filed.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно MediaArchive: слева приёмник ссылок и карта архива, в центре сохранённая статья «Compile-time Options» с разделами «зачем оставили», сводка, пункты и цитаты, справа история за день.",
+            "en": "The MediaArchive window: the intake chute and archive map on the left, a filed \"Compile-time Options\" article in the centre with why-kept, summary, points and quotes, and the day's history on the right."
+          },
+          "caption": {
+            "ru": "Сохранённая запись: причина, по которой её оставили, сводка, пункты и цитаты — по ним видно, стоит ли открывать источник.",
+            "en": "A filed record: why it was kept, the summary, the points and the quotes that let a reader judge the source without opening it."
+          }
+        },
+        {
+          "file": "media-archive/ma-shell.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Тот же интерфейс на записи, которую не удалось прочитать: состояние NEEDS BROWSER, причина «the site refused the request (HTTP 403)», попытка 1 и кнопка повтора; в истории рядом видны FILED, PARTIAL и FAILED.",
+            "en": "The same interface on a record it could not read: the state NEEDS BROWSER, the reason \"the site refused the request (HTTP 403)\", attempt 1 and a retry control, with FILED, PARTIAL and FAILED records beside it in the history."
+          },
+          "caption": {
+            "ru": "Отказ — это состояние: окно объясняет, что произошло и что действительно поможет, вместо одинакового «ошибка».",
+            "en": "Failure is a state: the window says what happened and what would actually help, instead of one grey \"error\"."
+          }
+        }
+      ]
+    },
+    "attention-dashboard": {
+      "thumb": "attention-dashboard/attention-queue-thumb.webp",
+      "figures": [
+        {
+          "file": "attention-dashboard/attention-queue.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно Attention Dashboard: сверху счётчики очереди и источников, слева очередь входящего с метками RECAP, WATCH и PASS, справа выбранное видео с превью, оценкой релевантности 4/5, причиной и блоком сути.",
+            "en": "The Attention Dashboard window: queue and source counters on top, the inbound queue labelled RECAP, WATCH and PASS on the left, and the selected video on the right with its thumbnail, a relevance score of 4/5, the reason and the substance block."
+          },
+          "caption": {
+            "ru": "Очередь с уже принятыми решениями: вердикт, оценка с причиной и суть по транскрипту на одной строке.",
+            "en": "A queue with the decisions already taken: a verdict, a score with its reason and the substance from the transcript, one row at a time."
           }
         }
       ]

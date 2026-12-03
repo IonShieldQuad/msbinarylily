@@ -38,6 +38,9 @@ const pages = [
   ['case-cpu', 'case.html?project=cpu-from-nand', 'ru-RU', 'ru'],
   ['case-compression', 'case.html?project=compression-algorithms', 'ru-RU', 'ru'],
   ['case-sorting', 'case.html?project=sorting-visualizer', 'ru-RU', 'ru'],
+  ['case-lilythium', 'case.html?project=lilythium', 'ru-RU', 'ru'],
+  ['case-mediaarchive', 'case.html?project=mediaarchive', 'ru-RU', 'ru'],
+  ['case-attention', 'case.html?project=attention-dashboard', 'ru-RU', 'ru'],
   ['case-missing', 'case.html?project=does-not-exist', 'ru-RU', 'ru'],
   // the technical appendices are the public artefact two cases cite as evidence,
   // so they get the same gate as any other page
