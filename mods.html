@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="Mods — MsBinaryLily" data-desc-en="FTL: Multiverse addons on Hyperspace: Lily's Innovations, the roadmap, and mod commissions.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods — MsBinaryLily</title>
+<meta name="description" content="FTL: Multiverse addons on Hyperspace: Lily's Innovations, the roadmap, and mod commissions.">
+<link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.22 10.95 L16.95 3.43 L7.8 4.48 L7.8 4.98 L15.45 6.02 L18.58 13.05 Z" fill="#2fb8ff"/><circle cx="20.4" cy="12" r="2.7" fill="#2fb8ff"/><path d="M1.78 13.05 L7.05 20.57 L16.2 19.52 L16.2 19.02 L8.55 17.98 L5.42 10.95 Z" fill="#ff7059"/><circle cx="3.6" cy="12" r="2.7" fill="#ff7059"/><circle cx="12" cy="12" r="1.7" fill="#c2ccdb"/></svg>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">menu</span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">home</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">projects</a>
+      <a href="mods.html" aria-current="page" data-ru="моды" data-en="mods">mods</a>
+      <a href="services.html" data-ru="услуги" data-en="services">services</a>
+      <a href="laboratory.html" data-ru="лаборатория" data-en="laboratory">laboratory</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">about</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">contact</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">MODS · FTL: MULTIVERSE</p>
+      <h1 class="page-title">Mods people install and actually play</h1>
+      <p class="lede">I build addons for FTL: Multiverse on the Hyperspace framework — Lua on top of a closed game, no source access, no room for error in the API contracts. I'm in maintenance mode now: no big releases, but the mods stay alive and patched. Below: what exists, what I still want to build, and how you can support it.</p>
+      <div class="chips" style="margin-top:1.4rem">
+        <span class="chip chip-neon">12 Lua scripts</span>
+        <span class="chip">~9,000 lines</span>
+        <span class="chip">300+ players</span>
+        <span class="chip">37 releases</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-carbon">
+    <div class="wrap">
+      <p class="kicker">01 · what exists</p>
+      <h2>Released mods</h2>
+
+      <div class="card-grid" style="margin-top:1.4rem">
+
+        <a class="card clip ring" href="case.html?project=lilys-innovations">
+          <div class="card-top">
+            <svg class="card-hex" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 7v10l-9 5.4L3 17V7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.4 16.8 9v5.2L12 16.9l-4.8-2.7V9z" fill="currentColor" opacity=".45"/></svg>
+            <span class="card-labels">
+              <span class="chip card-cat">FTL: Multiverse</span>
+            </span>
+          </div>
+          <div class="card-thumb"><img src="assets/cases/lilys-innovations/lilys-innovations-assets.png" alt="Lily's Innovations — system icons and art" loading="lazy" decoding="async"></div>
+          <h3>Lily's Innovations</h3>
+          <p>An addon with new systems, weapons and a different feel in combat: a full expansion, not a one-off script. Installed by 300+ players, 37 releases on GitHub.</p>
+          <span class="card-cta">case study →</span>
+        </a>
+
+        <!-- TODO(Lily): cards for Lily's Beam Expansion (LBE) and LEC — duplicate the
+             <a class="card clip ring"> block above. Change: href, the card-thumb image,
+             the <h3> title, the <p> copy, and the platform chip. Images live in
+             assets/cases/<mod-id>/<file>.png — 16:10, at least 1200px wide. -->
+
+      </div>
+
+      <div class="hero-cta" style="margin-top:1.6rem">
+        <a class="btn" href="https://github.com/IonShieldQuad/lilys-innovations" rel="noopener noreferrer" target="_blank"><span>GitHub →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">02 · what's next</p>
+      <h2>Ideas I want to get to</h2>
+      <p class="shelf-note">This is the whole wish list, and I won't pretend it's small: together it adds up to a DLC's worth of content. My pace is a maintenance pace and I promise no dates. Donations buy hours in this list — a few a month, exactly as many as come out.</p>
+
+      <div class="prose" style="margin-top:1.6rem">
+
+        <h3>Lily's Innovations — systems and ships</h3>
+        <p>Three of these already have written specs — the design questions are answered and locked, implementation is what's missing:</p>
+        <ul>
+          <li><strong>ASMR — Automated Ship Maintenance Routines.</strong> Replaces your oxygen system: the ship has no air by default, and you keep your crew alive by aiming routines at rooms and holding them. Four routines — sustain, repair, harm, man — each taking a slot and a point of power, so keeping the air on costs you firepower, repairs or defences. The name is an acronym that got lucky.</li>
+          <li><strong>Subspace Redirector Array.</strong> An alternative to cloaking: a directional field shaped like your own shield bubble that catches incoming shots and beams, banks them, and fires the enemy's own weapons back at them. Running it costs energy, and an augment unlocks a flat planar field you place anywhere.</li>
+          <li><strong>Mecha.</strong> A transforming mech that flies to the enemy ship, fights in space, lands and does damage inside — an alternative to the teleporter, useless with real boarding, useful on auto-ships. Manned from a control room, six equipment slots, stats drawn from your crew's skills, piloting first.</li>
+          <li>Letting enemy ships use your own systems against you.</li>
+          <li>Ship packs.</li>
+        </ul>
+
+        <h3>Lily's Beam Expansion — weapons</h3>
+        <ul>
+          <li>More weapon types: beam bombs, beam missiles, beam drones (tanks included), deployable beam turrets, an expansion of the howitzer series, beam-guided swarm missiles, beam minelayers.</li>
+          <li>Unique and quest beams: kaleidoscope, kaleidogatling, casaba howitzer, particle and tachyon lances, a singularity beam, a super-chaos beam — and the one beam that can slay gods.</li>
+          <li>An alternative questline where my Lily beats the final boss and ascends as a goddess.</li>
+          <li>More ships.</li>
+        </ul>
+
+        <h3>Sectors and Exonet</h3>
+        <ul>
+          <li>Full sectors with their own questlines — for example a chaos-hazard sector full of anomalies where strange things happen.</li>
+          <li>An Exonet sector built around Yuri: Gundam-inspired, carrier-heavy, packed with ECM and mecha systems.</li>
+        </ul>
+
+        <h4>Exonet</h4>
+        <p>My technology: energy and data travel through "alternative space" — hyperspace — so part of the computation and power generation can be taken off the ship. That is what makes compact but powerful designs possible. There are also Exonet-augmented humans, able to draw that power directly — at the risk of overloading themselves.</p>
+
+      </div>
+
+      <p class="shelf-note" style="margin-top:1.6rem">The art for the systems and the mecha is not mine: that is <strong>Naimeron</strong>, and the plan is to have her on all of it. The beams are mine; the systems are hers.</p>
+    </div>
+  </section>
+
+  <section class="section-carbon">
+    <div class="wrap">
+      <p class="kicker">03 · support</p>
+      <h2>Support the mods</h2>
+      <p class="lede">The mods are free and stay free. Donations don't buy content and don't buy influence over the mod — they buy my time: hours that would otherwise go to other work, not to compatibility patches, bug fixes and the ideas above.</p>
+
+      <div class="hero-cta" style="margin-top:1.4rem">
+        <!-- TODO(Lily): put the Boosty link in href. It is a dead anchor right now. -->
+        <a class="btn btn-primary" href="#"><span>support on Boosty →</span></a>
+        <a class="btn" href="contact.html"><span>larger amount / crypto — ask</span></a>
+      </div>
+
+      <p class="shelf-note" style="margin-top:1.2rem">Not affiliated with FTL: Multiverse or its team. Donations go to me personally and are not a payment for anything: they are voluntary support.</p>
+    </div>
+  </section>
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">04 · commissions</p>
+      <h2>Code for your mod</h2>
+      <p class="lede">I take commissioned work on Lua for Hyperspace and FTL: Multiverse: new mechanics, systems, integration of your addon with others, and bug fixes in Lua you can't untangle yourself.</p>
+
+      <div class="prose" style="margin-top:1.2rem">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>item</th>
+                <th>how</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>I take</td>
+                <td>new mechanics and systems; addon-to-addon integration; Lua bug fixing and refactoring; architecture review before an addon gets big</td>
+              </tr>
+              <tr>
+                <td>I don't take</td>
+                <td>art and animation (not my craft); translations; cheats and cracking; work without an agreed spec and a reference for how it should play</td>
+              </tr>
+              <tr>
+                <td>rate</td>
+                <td>TODO: per-task or hourly price + minimum order</td>
+              </tr>
+              <tr>
+                <td>turnaround</td>
+                <td>TODO: from N days, depends on scope; agreed before I start</td>
+              </tr>
+              <tr>
+                <td>slots</td>
+                <td>TODO: 1–2 tasks at a time, so I don't miss deadlines</td>
+              </tr>
+              <tr>
+                <td>payment</td>
+                <td>Boosty, or crypto for larger amounts; half up front, half on delivery</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hero-cta" style="margin-top:1.4rem">
+        <a class="btn btn-primary" href="contact.html"><span>talk about a commission →</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta">Lilia Grinina · Tambov, Russia · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html">contact</a>
+      </div>
+    </div>
+    <p class="footer-meta">© 2026 Lilia Grinina · hand-built</p>
+  </div>
+</footer>
+
+<script src="js/ambient.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
