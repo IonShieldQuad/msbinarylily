@@ -39,13 +39,13 @@ DEFAULT_ASSETS = Path(__file__).resolve().parent.parent / "assets" / "cases"
 
 THEMES = {
     "ai", "lowlevel", "algorithms", "modding", "industrial",
-    "mobile", "web", "graphics", "crypto", "tools",
+    "mobile", "web", "graphics", "crypto", "tools", "automation",
 }
 
 # The site's shelves, in the order projects.html renders them. A case carries one
 # of these in its frontmatter; the theme above is the filter chip, this is the
 # shelf. `design` has no case yet on purpose — the shelf renders when one lands.
-CATEGORIES = ("engineering", "design", "automation", "games")
+CATEGORIES = ("automation", "design", "technical")
 
 # vault heading -> manifest field, and whether the field is required
 SECTION_MAP = [

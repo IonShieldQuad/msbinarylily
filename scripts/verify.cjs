@@ -29,6 +29,7 @@ const pages = [
   ['laboratory', 'laboratory.html', 'ru-RU', 'ru'],
   ['lab-current-field', 'lab-current-field.html', 'ru-RU', 'ru'],
   ['contact', 'contact.html', 'ru-RU', 'ru'],
+  ['case-n8n', 'case.html?project=n8n-workflows', 'ru-RU', 'ru'],
   ['case-tg', 'case.html?project=tg-aggregator', 'ru-RU', 'ru'],
   ['case-ai', 'case.html?project=ai-agents-automation', 'ru-RU', 'ru'],
   ['case-mod', 'case.html?project=lilys-innovations', 'ru-RU', 'ru'],
@@ -46,6 +47,7 @@ const pages = [
   // so they get the same gate as any other page
   ['appendix-symphony', 'symphony-cpu.html', 'ru-RU', 'ru'],
   ['appendix-tg', 'tg-aggregator-architecture.html', 'ru-RU', 'ru'],
+  ['appendix-n8n', 'n8n-workflows.html', 'ru-RU', 'ru'],
   ['index-static', 'index.html?static', 'ru-RU', 'ru'],
   ['index-en-browser', 'index.html', 'en-US', 'en'],
   // a link can name the language it should open in: ?lang= outranks both the stored
@@ -54,11 +56,11 @@ const pages = [
   ['case-lang-ru', 'case.html?project=tg-aggregator&lang=ru', 'en-US', 'ru'],
 ];
 
-const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 'about.html', 'contact.html'];
+const NAV = ['index.html', 'projects.html', 'services.html', 'mods.html', 'laboratory.html', 'about.html', 'contact.html'];
 
 /* The taxonomy the site groups by. The manifest is the contract, so the checks read
    it and compare the rendered shelves against it — never the page against itself. */
-const CATEGORIES = ['engineering', 'design', 'automation', 'games'];
+const CATEGORIES = ['automation', 'design', 'technical'];
 const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.json'), 'utf8')).cases;
 
 (async () => {
@@ -76,6 +78,19 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
 
     await page.goto(url(rel), { waitUntil: 'load' });
     await page.waitForTimeout(3200);
+    // figures below the fold carry loading="lazy": a screenshot that is not
+    // scrolled to has no naturalWidth yet, and "did not load" must mean the file
+    // is broken, not that this harness never looked that far down the page
+    await page.evaluate(async () => {
+      const imgs = [...document.querySelectorAll('.case-figure img')];
+      imgs.forEach((i) => { i.loading = 'eager'; });
+      await Promise.all(imgs.map((i) => (i.complete && i.naturalWidth > 0 ? null : new Promise((done) => {
+        i.addEventListener('load', done, { once: true });
+        i.addEventListener('error', done, { once: true });
+        setTimeout(done, 5000);
+      }))));
+    });
+    await page.waitForTimeout(250);
 
     const facts = await page.evaluate(() => ({
       lang: document.documentElement.lang,

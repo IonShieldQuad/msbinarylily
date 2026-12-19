@@ -9,6 +9,83 @@
     "lilythium": "The desktop direction exists only as prototypes and no build runs, so no screenshot of a live desktop is shown; the kits gallery, a kit lab and the shipped Hermes skin carry the case."
   },
   "cases": {
+    "n8n-workflows": {
+      "thumb": "n8n-workflows/n8n-workflows-thumb.webp",
+      "figures": [
+        {
+          "file": "n8n-workflows/01-canvas-rag.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Холст n8n: сценарий поиска по базе знаний из трёх цветных рамок — IN «вопрос, пользователь, права», CORE «фильтр прав, поиск, порог, ответ» и OUT «журнал и ответ пользователю», между ними узлы-код, ветвление на ответ и отказ и два HTTP-узла.",
+            "en": "The n8n canvas: a knowledge-base search flow in three coloured frames — IN (question, user, rights), CORE (rights filter, search, threshold, answer) and OUT (journal and reply to the user) — with code nodes, a branch to an answer or a refusal, and two HTTP nodes."
+          },
+          "caption": {
+            "ru": "Один из одиннадцати сценариев целиком: права фильтруются до поиска, а когда совпадений нет, процесс не выдумывает ответ, а честно отказывает.",
+            "en": "One of the eleven flows end to end: rights are filtered before retrieval, and when nothing matches the flow refuses instead of inventing an answer."
+          }
+        },
+        {
+          "file": "n8n-workflows/02-validation-ok.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла CORE_Валидация_Ответа: слева JavaScript, который разбирает ответ модели и проверяет допустимые значения, справа вывод JSON с полями outcome: ok, category: complaint, priority: high, validation_errors: пустой список, errors_count: 0.",
+            "en": "The CORE_Валидация_Ответа node window: on the left the JavaScript that parses the model reply and checks allowed values, on the right the JSON output with outcome: ok, category: complaint, priority: high, validation_errors empty, errors_count: 0."
+          },
+          "caption": {
+            "ru": "Ответ модели разбирает код, а не доверие к промпту: тот же узел дал ok, fallback и manual на трёх разных ответах одного и того же вызова.",
+            "en": "The model's reply is parsed by code rather than trusted from the prompt: the same node produced ok, fallback and manual from three different replies to one call."
+          }
+        },
+        {
+          "file": "n8n-workflows/03-incident-card.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла CORE_Контекст_ошибки_(модуль): слева вход с падением платёжного шлюза 503 и заказом на 1500 ₽, в центре параметры вызова подсценария по ID, справа результат — карточка инцидента с полями kind: transient, severity: critical, retryable: true, requires_human: true, готовым tech_text и business_text.",
+            "en": "The CORE_Контекст_ошибки_(модуль) node window: on the left the input with a 503 payment-gateway failure and a 1500 RUB order, in the middle the parameters of the sub-workflow call, on the right the result — an incident card with kind: transient, severity: critical, retryable: true, requires_human: true, and ready tech_text and business_text."
+          },
+          "caption": {
+            "ru": "Сбой превращается в две карточки с одним correlation_id: технике — узел, код и число попыток, бизнесу — что случилось с заказом и что сделать за 30 минут. Данные тестовые, шлюз — локальный мок.",
+            "en": "A failure becomes two cards sharing one correlation_id: for engineering the node, code and attempt count; for the business what happened to the order and what to do within 30 minutes. The data is a fixture and the gateway is a local mock."
+          }
+        },
+        {
+          "file": "n8n-workflows/04-handover-passport.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Ответ вебхука передачи: HTTP 200, Content-Type text/markdown, 12034 символа, ниже отрендеренный заголовок «Пакет передачи автоматизации — Реестр изменений проекта» и таблица «Паспорт автоматизации» из двух колонок: поле и значение — название, workflow ID, платформа, окружение, цель, триггеры, нормальный результат, критичные узлы.",
+            "en": "The handover webhook response: HTTP 200, Content-Type text/markdown, 12,034 characters, then the rendered heading and a two-column automation passport table — scenario name, workflow ID, platform, environment, purpose, triggers, normal result, critical nodes."
+          },
+          "caption": {
+            "ru": "Пакет передачи, собранный генератором из экспорта чужого сценария: паспорт, карта узлов, плейбук сбоев и чек-лист, который сам себя отмечает.",
+            "en": "A handover package generated from another workflow's export: passport, node map, failure playbook and a checklist that ticks itself."
+          }
+        },
+        {
+          "file": "n8n-workflows/05-audit-verdict.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Ответ вебхука аудита: сценарий «как обычно» получает 0 из 100, уровень «красный», 9 замечаний, 3 критические",
+            "en": "The audit webhook's answer: the 'business as usual' build scores 0 out of 100, level red, 9 findings, 3 critical"
+          },
+          "caption": {
+            "ru": "Аудит той же задачи, собранной «как обычно»: 0 из 100, уровень «красный», 9 замечаний, 3 из них критические (execution 727).",
+            "en": "The audit of the same task built 'the usual way': 0 out of 100, level red, 9 findings, 3 of them critical (execution 727)."
+          }
+        },
+        {
+          "file": "n8n-workflows/06-audit-green.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Ответ вебхука аудита после исправлений: 90 из 100, уровень «зелёный», 5 замечаний, ни одного критического",
+            "en": "The audit webhook's answer after the fixes: 90 out of 100, level green, 5 findings, none critical"
+          },
+          "caption": {
+            "ru": "Тот же сценарий после исправлений: 90 из 100, уровень «зелёный», 5 замечаний, ни одного критического (execution 729). Локальная сборка — 94 из 100.",
+            "en": "The same scenario after the fixes: 90 out of 100, level green, 5 findings, none critical (execution 729). The local build scores 94 out of 100."
+          }
+        }
+      ]
+    },
     "tg-aggregator": {
       "thumb": "tg-aggregator/tg-aggregator-digest.png",
       "figures": [

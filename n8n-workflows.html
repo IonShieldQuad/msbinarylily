@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="n8n: одиннадцать сценариев и правило в каждом" data-title-en="n8n: eleven scenarios and the rule in each" data-desc-ru="Приложение к кейсу n8n: одиннадцать сценариев курса — что именно каждый держит сверх темы урока, чем это проверено и как устроен аудит сборок." data-desc-en="Appendix to the n8n case: eleven course scenarios — what each one enforces beyond its lesson, how it was checked, and how the build audit works.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n: одиннадцать сценариев и правило в каждом</title>
+<meta name="description" content="Приложение к кейсу n8n: одиннадцать сценариев курса — что именно каждый держит сверх темы урока, чем это проверено и как устроен аудит сборок.">
+<link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c10">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.22 10.95 L16.95 3.43 L7.8 4.48 L7.8 4.98 L15.45 6.02 L18.58 13.05 Z" fill="#2fb8ff"/><circle cx="20.4" cy="12" r="2.7" fill="#2fb8ff"/><path d="M1.78 13.05 L7.05 20.57 L16.2 19.52 L16.2 19.02 L8.55 17.98 L5.42 10.95 Z" fill="#ff7059"/><circle cx="3.6" cy="12" r="2.7" fill="#ff7059"/><circle cx="12" cy="12" r="1.7" fill="#c2ccdb"/></svg>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="mods.html" data-ru="моды" data-en="mods">моды</a>
+      <a href="laboratory.html" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker" data-ru="приложение к кейсу · n8n-сценарии" data-en="case appendix · n8n workflows">приложение к кейсу · n8n-сценарии</p>
+      <h1 class="page-title" data-ru="n8n: одиннадцать сценариев и правило в каждом" data-en="n8n: eleven scenarios and the rule in each">n8n: одиннадцать сценариев и правило в каждом</h1>
+      <p class="lede" data-ru="Одиннадцать сценариев, собранных на курсе. Сами сценарии лежат в закрытом учебном репозитории; здесь — то, что можно проверить без него: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок." data-en="Eleven workflows built for a course. The workflows themselves live in a private course repository; what is here is the part you can check without it: which rule each flow enforces beyond its lesson, what supports that claim, and what the build audit returned.">Одиннадцать сценариев, собранных на курсе. Сами сценарии лежат в закрытом учебном репозитории; здесь — то, что можно проверить без него: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок.</p>
+
+      <div class="case-body" style="margin-top:2.2rem">
+        <div class="prose prose-wide">
+          <nav class="appendix-contents" aria-label="Contents">
+            <p class="kicker" data-ru="содержание" data-en="contents">содержание</p>
+            <ol>
+              <li><a href="#eleven" data-ru="одиннадцать сценариев" data-en="eleven scenarios">одиннадцать сценариев</a></li>
+              <li><a href="#checks" data-ru="чем это проверяется" data-en="what checks it">чем это проверяется</a></li>
+              <li><a href="#audit" data-ru="аудит безопасности" data-en="security audit">аудит безопасности</a></li>
+              <li><a href="#limits" data-ru="чего здесь нет" data-en="what is not here">чего здесь нет</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="eleven" data-ru="Одиннадцать сценариев" data-en="Eleven scenarios">Одиннадцать сценариев</h2>
+          <p data-ru="Задание каждого урока просило один работающий сценарий. Колонка «сверх задания» — то, что добавлено к теме: повторный запуск, ветка отказа, проверка ответа модели. Последняя колонка называет прогон, на котором это видно." data-en="Each lesson asked for one working workflow. The «beyond the lesson» column is what was added on top of the topic: a repeated run, a failure branch, a check on the model's reply. The last column names the run where it shows.">Задание каждого урока просило один работающий сценарий. Колонка «сверх задания» — то, что добавлено к теме: повторный запуск, ветка отказа, проверка ответа модели. Последняя колонка называет прогон, на котором это видно.</p>
+          <div class="table-wrap"><table>
+<thead>
+<tr>
+<th data-ru="Урок" data-en="Lesson">Урок</th>
+<th data-ru="Тема" data-en="Topic">Тема</th>
+<th data-ru="Сверх задания" data-en="Beyond the lesson">Сверх задания</th>
+<th data-ru="Чем проверено" data-en="What checked it">Чем проверено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NPr01</code></td>
+<td data-ru="Архитектура процесса" data-en="Architecture of a process">Архитектура процесса</td>
+<td data-ru="IN → CORE → OUT и подсценарии с явными входами" data-en="IN → CORE → OUT and sub-workflows with explicit inputs">IN → CORE → OUT и подсценарии с явными входами</td>
+<td data-ru="схема на холсте, рамки-заметки с контрактом и структура, проходящая проверку" data-en="the canvas, sticky frames carrying the contract, and a structure check that passes">схема на холсте, рамки-заметки с контрактом и структура, проходящая проверку</td>
+</tr>
+<tr>
+<td><code>NPr02</code></td>
+<td data-ru="Состояние процесса" data-en="Process state">Состояние процесса</td>
+<td data-ru="строка процесса пишется до внешнего вызова; пять исходов повторного запуска" data-en="the process row is written before the external call; five outcomes for a re-run">строка процесса пишется до внешнего вызова; пять исходов повторного запуска</td>
+<td data-ru="живой прогон: первый запуск, сбой, повтор, дозавершение" data-en="live run: first start, failure, repeat, resumption">живой прогон: первый запуск, сбой, повтор, дозавершение</td>
+</tr>
+<tr>
+<td><code>NPr03</code></td>
+<td data-ru="Защита от дублей" data-en="Duplicate protection">Защита от дублей</td>
+<td data-ru="event_key захватывается до действия; повтор получает 409" data-en="event_key is claimed before the action; a repeat gets 409">event_key захватывается до действия; повтор получает 409</td>
+<td data-ru="живой прогон: дубль 409 и два пересекающихся исполнения" data-en="live run: duplicate 409 and two overlapping executions">живой прогон: дубль 409 и два пересекающихся исполнения</td>
+</tr>
+<tr>
+<td><code>NPr04</code></td>
+<td data-ru="Временные сбои" data-en="Transient failures">Временные сбои</td>
+<td data-ru="пауза 5 → 15 → 45 с с разбросом, потолок на попытки и общее ожидание" data-en="backoff 5 → 15 → 45 s with jitter, a ceiling on attempts and total wait">пауза 5 → 15 → 45 с с разбросом, потолок на попытки и общее ожидание</td>
+<td data-ru="живой прогон: 503 → повторы → 202 «в режиме»" data-en="live run: 503 → retries → 202 accepted">живой прогон: 503 → повторы → 202 «в режиме»</td>
+</tr>
+<tr>
+<td><code>NPr05</code></td>
+<td data-ru="Наблюдаемость" data-en="Observability">Наблюдаемость</td>
+<td data-ru="один обработчик ошибок собирает карточку для техники и для бизнеса с общим correlation_id" data-en="one error handler builds a card for engineering and for the business, sharing a correlation_id">один обработчик ошибок собирает карточку для техники и для бизнеса с общим correlation_id</td>
+<td data-ru="живой прогон: инцидент 503 и два адресата уведомления" data-en="live run: a 503 incident and two notification targets">живой прогон: инцидент 503 и два адресата уведомления</td>
+</tr>
+<tr>
+<td><code>NPr06</code></td>
+<td data-ru="API как система" data-en="An API as a system">API как система</td>
+<td data-ru="пагинация с условием остановки, 429 с Retry-After, 422 со списком нарушений контракта" data-en="pagination with a stop condition, 429 honoured with Retry-After, 422 with the list of contract violations">пагинация с условием остановки, 429 с Retry-After, 422 со списком нарушений контракта</td>
+<td data-ru="живой прогон: цикл по страницам и оба ответа-отказа" data-en="live run: the page loop and both refusal responses">живой прогон: цикл по страницам и оба ответа-отказа</td>
+</tr>
+<tr>
+<td><code>NPr07</code></td>
+<td data-ru="Конвейер данных" data-en="Data pipeline">Конвейер данных</td>
+<td data-ru="clean / review / quarantine, у записи fixes[], issues[] и blockers[], курсор после записи порции" data-en="clean / review / quarantine, each record carries fixes[], issues[] and blockers[], the cursor moves after a batch is written">clean / review / quarantine, у записи fixes[], issues[] и blockers[], курсор после записи порции</td>
+<td data-ru="живой прогон: порция, три ветки, инкремент курсора" data-en="live run: one batch, three branches, cursor increment">живой прогон: порция, три ветки, инкремент курсора</td>
+</tr>
+<tr>
+<td><code>NPr08</code></td>
+<td data-ru="ИИ как сервис" data-en="AI as a service">ИИ как сервис</td>
+<td data-ru="ответ модели проверяется по полям; три исхода ok / fallback / manual, почта и телефон вырезаны до промпта" data-en="the model reply is validated field by field; three outcomes ok / fallback / manual, email and phone stripped before the prompt">ответ модели проверяется по полям; три исхода ok / fallback / manual, почта и телефон вырезаны до промпта</td>
+<td data-ru="14 живых исполнений (642–655), все три исхода" data-en="14 live executions (642–655), all three outcomes">14 живых исполнений (642–655), все три исхода</td>
+</tr>
+<tr>
+<td><code>NPr09</code></td>
+<td data-ru="Поиск по базе знаний" data-en="Knowledge-base search">Поиск по базе знаний</td>
+<td data-ru="фильтр по роли и отделу до оценки, порог и top_k, честный отказ при отсутствии совпадений" data-en="role and department filter before scoring, a threshold and top_k, an honest refusal when nothing matches">фильтр по роли и отделу до оценки, порог и top_k, честный отказ при отсутствии совпадений</td>
+<td data-ru="исполнения 671–679: ответ, отказ и отказ по правам" data-en="executions 671–679: an answer, a refusal, and a refusal by rights">исполнения 671–679: ответ, отказ и отказ по правам</td>
+</tr>
+<tr>
+<td><code>NPr10</code></td>
+<td data-ru="Безопасность" data-en="Security">Безопасность</td>
+<td data-ru="секреты только в Credentials, небрежная сборка как контрпример, аудит по экспорту" data-en="secrets only in Credentials, a careless build kept as a counterexample, an audit that reads an export">секреты только в Credentials, небрежная сборка как контрпример, аудит по экспорту</td>
+<td data-ru="живой прогон аудита: 0 → 90 → 94 из 100" data-en="live audit: 0 → 90 → 94 out of 100">живой прогон аудита: 0 → 90 → 94 из 100</td>
+</tr>
+<tr>
+<td><code>NPr11</code></td>
+<td data-ru="Передача" data-en="Handover">Передача</td>
+<td data-ru="вебхук отдаёт пакет передачи по экспорту другого сценария" data-en="a webhook returns a handover package generated from another workflow&#x27;s export">вебхук отдаёт пакет передачи по экспорту другого сценария</td>
+<td data-ru="исполнения 680, 689–691: пакет на 12 034 символа" data-en="executions 680, 689–691: a package of 12,034 characters">исполнения 680, 689–691: пакет на 12 034 символа</td>
+</tr>
+</tbody>
+</table></div>
+
+          <h2 id="checks" data-ru="Чем это проверяется" data-en="What checks it">Чем это проверяется</h2>
+          <ul>
+            <li data-ru="Скрипт check_workflows.py проверяет у каждого сценария слои, обработчик ошибок и запускает node --check на каждом узле Code. В репозитории проходят все 40 файлов сценариев." data-en="check_workflows.py checks the layers and the error handler of every flow and runs node --check on every Code node. All 40 workflow files in the repository pass.">Скрипт check_workflows.py проверяет у каждого сценария слои, обработчик ошибок и запускает node --check на каждом узле Code. В репозитории проходят все 40 файлов сценариев.</li>
+            <li data-ru="Каждый сценарий загружен в локальный контейнер n8n 2.29.10 и выполнен. Рядом с экспортом урока лежит ответ вебхука: код HTTP, время, размер тела и номер исполнения." data-en="Every workflow was imported into a local n8n 2.29.10 container and executed. Next to each lesson's export sits the webhook response: HTTP status, duration, body size and execution id.">Каждый сценарий загружен в локальный контейнер n8n 2.29.10 и выполнен. Рядом с экспортом урока лежит ответ вебхука: код HTTP, время, размер тела и номер исполнения.</li>
+            <li data-ru="Сценарии уроков NPr — это 35 файлов, 385 узлов, 139 узлов Code на 5 296 строк JavaScript и 75 рамок-заметок с контрактом прямо на холсте." data-en="The NPr lesson workflows are 35 files: 385 nodes, 139 Code nodes holding 5,296 lines of JavaScript, and 75 sticky frames carrying the contract on the canvas.">Сценарии уроков NPr — это 35 файлов, 385 узлов, 139 узлов Code на 5 296 строк JavaScript и 75 рамок-заметок с контрактом прямо на холсте.</li>
+            <li data-ru="Внешние сервисы — детерминированные заглушки: этап модели по запросу отвечает хорошо, текстом или неоднозначным JSON, платёжный шлюз — локальный мок с отказом 503, журнал — jsonplaceholder. Иначе плохой путь не снял бы ни один скриншот." data-en="External services are deterministic stand-ins: the model stage answers well, in prose, or with ambiguous JSON on request; the payment gateway is a local mock that fails with 503; the journal is jsonplaceholder. Without them none of the bad paths would exist to photograph.">Внешние сервисы — детерминированные заглушки: этап модели по запросу отвечает хорошо, текстом или неоднозначным JSON, платёжный шлюз — локальный мок с отказом 503, журнал — jsonplaceholder. Иначе плохой путь не снял бы ни один скриншот.</li>
+          </ul>
+
+          <h2 id="audit" data-ru="Аудит безопасности" data-en="Security audit">Аудит безопасности</h2>
+          <p data-ru="Подсценарий аудита читает экспорт сценария и считает оценку: секреты вне Credentials, персональные данные в журнале или ответе, токены в узлах. Одну и ту же проверку прогнали по трём сборкам одного урока — небрежной «как обычно», основной и локальной вариации." data-en="The audit sub-workflow reads a workflow's export and returns a score: secrets outside Credentials, personal data in a journal or a reply, tokens in nodes. The same check was run against three builds of one lesson — the careless «as usual» one, the main one, and a local variation.">Подсценарий аудита читает экспорт сценария и считает оценку: секреты вне Credentials, персональные данные в журнале или ответе, токены в узлах. Одну и ту же проверку прогнали по трём сборкам одного урока — небрежной «как обычно», основной и локальной вариации.</p>
+          <div class="table-wrap"><table>
+<thead>
+<tr>
+<th data-ru="Сборка" data-en="Build">Сборка</th>
+<th data-ru="Оценка" data-en="Score">Оценка</th>
+<th data-ru="Уровень" data-en="Level">Уровень</th>
+<th data-ru="Находок" data-en="Findings">Находок</th>
+<th data-ru="Критичных" data-en="Critical">Критичных</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-ru="«Как обычно» — токен в Set, ПДн в журнале" data-en="«As usual» — token in a Set node, personal data in the journal">«Как обычно» — токен в Set, ПДн в журнале</td><td>0 / 100</td><td data-ru="красный" data-en="red">красный</td><td>9</td><td>3</td></tr>
+<tr><td data-ru="Основной сценарий NPr10" data-en="The main NPr10 workflow">Основной сценарий NPr10</td><td>90 / 100</td><td data-ru="зелёный" data-en="green">зелёный</td><td>5</td><td>0</td></tr>
+<tr><td data-ru="Локальная вариация" data-en="Local variation">Локальная вариация</td><td>94 / 100</td><td data-ru="зелёный" data-en="green">зелёный</td><td>3</td><td>0</td></tr>
+</tbody>
+</table></div>
+
+          <h2 id="limits" data-ru="Чего здесь нет" data-en="What is not here">Чего здесь нет</h2>
+          <p data-ru="Сами сценарии, конспекты уроков и скрипты сборки в открытый доступ не выкладываются: это учебный репозиторий. Здесь нет и живого демо — сценариям нужен контейнер n8n и локальные моки. Что можно сделать: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел." data-en="The workflows themselves, the lesson notes and the build scripts are not published: this is a course repository. There is no live demo here either — the flows need an n8n container and the local mocks. What can be done: show the export, run a flow with you watching, or walk through a particular node.">Сами сценарии, конспекты уроков и скрипты сборки в открытый доступ не выкладываются: это учебный репозиторий. Здесь нет и живого демо — сценариям нужен контейнер n8n и локальные моки. Что можно сделать: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел.</p>
+
+          <p class="footer-meta" style="margin-top:2rem" data-ru="Вопрос по сценариям или нужен разбор — напишите." data-en="Questions about the flows, or you want a walkthrough — get in touch.">Вопрос по сценариям или нужен разбор — напишите.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="contact.html" data-ru="написать" data-en="get in touch"><span data-ru="написать" data-en="get in touch">написать</span></a>
+            <a class="btn" href="projects.html" data-ru="все кейсы" data-en="all cases"><span data-ru="все кейсы" data-en="all cases">все кейсы</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
