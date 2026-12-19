@@ -724,8 +724,24 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 /* case visuals: the artefact gallery sits between the case head and the body, so
    the first thing a reader meets is the evidence, not a wall of copy */
 .case-gallery-band { padding-block: clamp(1.6rem, 4vw, 2.6rem); }
-.case-gallery { display: grid; gap: var(--gap); }
+/* align-items keeps a short figure's caption under its own image instead of
+   at the row bottom: two figures of different heights share one row */
+.case-gallery { display: grid; gap: var(--gap); align-items: start; }
 .case-figure { margin: 0; display: grid; gap: 0.6rem; }
+.case-figure-open { display: block; position: relative; cursor: zoom-in; }
+.case-figure-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* the screenshot is a thumbnail of itself at column width; this says so */
+.case-figure-open::after {
+  content: attr(data-open);
+  position: absolute; right: 0.6rem; bottom: 0.6rem;
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1; letter-spacing: 0.04em;
+  padding: 0.4rem 0.6rem; border-radius: 999px;
+  background: rgba(8, 10, 14, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+  opacity: 0; transition: opacity 0.18s ease;
+}
+.case-figure-open:hover::after,
+.case-figure-open:focus-visible::after { opacity: 1; }
+@media (hover: none) { .case-figure-open::after { opacity: 0.92; } }
 .case-figure img {
   width: 100%; height: auto;
   border: 1px solid var(--line);
@@ -736,12 +752,11 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   letter-spacing: 0.02em; color: var(--ink-dim); max-width: 76ch;
 }
 @media (min-width: 900px) {
-  /* two per row at desktop, never three: a screenshot under ~400px wide stops
-     being readable, and the point of the gallery is that a reader can look at it */
-  .case-gallery { grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); }
-  /* one figure alone must not stretch to 1180px: a 1280px capture stays readable
-     at its own width instead of being upscaled */
-  .case-figure:only-child { max-width: 900px; }
+  /* one figure per row at desktop. Two per row meant ~430px each, where a code
+     window or a canvas is decoration rather than evidence; a reader who wants
+     the original pixels clicks the figure */
+  .case-gallery { grid-template-columns: minmax(0, 1fr); gap: calc(var(--gap) * 1.5); }
+  .case-figure { max-width: 1040px; }
 }
 
 /* --------------------------------------------------------------- timeline -- */

@@ -260,8 +260,12 @@
     return state.cases.find((c) => c.id === id) || null;
   }
 
+  /* one theme id does not survive toUpperCase(): `lowlevel` reads as a
+     misspelling, so the label is spelled here and the rest stay derived */
+  const THEME_LABELS = { lowlevel: 'LOW-LEVEL' };
   function themeLabel(theme) {
-    return theme ? theme.toUpperCase() : '';
+    if (!theme) return '';
+    return THEME_LABELS[theme] || theme.toUpperCase();
   }
 
   /* The shelves, in the order the projects page renders them. The manifest carries
@@ -269,10 +273,9 @@
      with no case renders nothing at all — `design` is in the taxonomy and off the
      page until a case lands on it, which is the honest state, not a bug. */
   const CATEGORIES = [
-    { id: 'engineering', ru: 'инженерия', en: 'engineering' },
-    { id: 'design', ru: 'дизайн', en: 'design' },
     { id: 'automation', ru: 'автоматизация', en: 'automation' },
-    { id: 'games', ru: 'игры', en: 'games' },
+    { id: 'design', ru: 'веб и дизайн', en: 'web & design' },
+    { id: 'technical', ru: 'технические работы', en: 'technical work' },
   ];
   const categoryOf = (id) => CATEGORIES.find((c) => c.id === id) || null;
   function categoryChip(category, cls) {
@@ -291,7 +294,7 @@
     // the front page is where a visitor learns the taxonomy, so the card's small
     // label is the shelf; the theme still drives the filter chips on projects
     const flag = c.featured
-      ? `<span class="card-flag" data-ru="featured" data-en="featured">featured</span>`
+      ? `<span class="card-flag" data-ru="избранное" data-en="featured">избранное</span>`
       : '';
     // an index card carries a thumbnail when the case has a visual: the first
     // figure's alt text is reused, so the image is described exactly once
@@ -378,8 +381,13 @@
   function figureBlock(fig, index) {
     const alt = t(fig.alt);
     const caption = t(fig.caption);
+    // a workflow canvas or a code window is unreadable at column width; the
+    // figure opens its own file so the reader can actually look at the evidence
+    const open = state.lang === 'en' ? 'Open the full-size image' : 'Открыть в полном размере';
     return `<figure class="case-figure">
-            <img src="${escapeHtml(fig.src)}" alt="${escapeHtml(alt)}" ${index === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async">
+            <a class="case-figure-open" data-open="${open}" href="${escapeHtml(fig.src)}" target="_blank" rel="noopener noreferrer" title="${open}">
+              <img src="${escapeHtml(fig.src)}" alt="${escapeHtml(alt)}" ${index === 0 ? 'loading="eager"' : 'loading="lazy"'} decoding="async">
+            </a>
             ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
           </figure>`;
   }
@@ -549,7 +557,16 @@
       </section>`;
   }
 
+  /* the hero states how many cases are documented; that number lives in the
+     manifest, so it is written from there rather than typed into the markup */
+  function applyCaseCount() {
+    const n = (state.cases || []).length;
+    if (!n) return;
+    document.querySelectorAll('[data-case-count]').forEach((el) => { el.textContent = String(n); });
+  }
+
   function renderDynamic() {
+    applyCaseCount();
     renderFeatured();
     renderProjects();
     renderFilterChips();
