@@ -205,7 +205,7 @@ const caseProbe = () => {
       text: a.querySelector('h3').innerText.trim(), href: a.getAttribute('href'),
     })));
     out.journey.cards = cards;
-    await page.click('#case-grid-client a.card');
+    await page.click('.case-shelf:not([hidden]) a.card');
     await page.waitForLoadState('load');
     await page.waitForTimeout(1200);
     await note('open-case');
