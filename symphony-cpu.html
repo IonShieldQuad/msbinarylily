@@ -51,7 +51,7 @@
 
       <div class="case-body" style="margin-top:2.2rem">
         <div class="prose prose-wide">
-          <p class="footer-meta" data-ru="Исходный технический документ, поэтому ниже он на английском. Публичного репозитория нет: процессор существует внутри игры Turing Complete как схема, а не как код. Схему и запись прогона можно показать по запросу." data-en="This is the original technical document, so it stays in English throughout. There is no public repository: the CPU exists as a circuit inside the game Turing Complete, not as a codebase. The schematic and a run can be shown on request.">Исходный технический документ, поэтому ниже он на английском. Публичного репозитория нет: процессор существует внутри игры Turing Complete как схема, а не как код. Схему и запись прогона можно показать по запросу.</p>
+          <p class="footer-meta" data-ru="Исходный технический документ, поэтому ниже он на английском. Процессор существует внутри игры Turing Complete как схема, а не как код: схему и запись прогона покажу по запросу." data-en="This is the original technical document, so it stays in English throughout. The CPU exists as a circuit inside the game Turing Complete, not as a codebase; the schematic and a run can be shown on request.">Исходный технический документ, поэтому ниже он на английском. Процессор существует внутри игры Turing Complete как схема, а не как код: схему и запись прогона покажу по запросу.</p>
           <nav class="appendix-contents" aria-label="Contents">
             <p class="kicker" data-ru="содержание" data-en="contents">содержание</p>
             <ol>
@@ -559,7 +559,7 @@ pop r6
 
 ret
 
-out r7   ; note: trailing line from the original session; harmless dead code
+out r7   ; unused
 </code></pre>
 <h3>Letter Capitalizer</h3>
 <p>Capitalizes the first letter of each word. The key trick is the ASCII bit toggle: uppercase and lowercase letters differ by exactly one bit (<code>0b00100000</code>), so <code>xor r1, r1, 0b00100000</code> flips case in a single instruction. A small state machine (<code>r2</code> remembers whether we just saw a space) ensures only the first letter of a word is capitalized.</p>

@@ -47,7 +47,7 @@
     <div class="wrap">
       <p class="kicker" data-ru="приложение к кейсу · n8n-сценарии" data-en="case appendix · n8n workflows">приложение к кейсу · n8n-сценарии</p>
       <h1 class="page-title" data-ru="n8n: одиннадцать сценариев и правило в каждом" data-en="n8n: eleven scenarios and the rule in each">n8n: одиннадцать сценариев и правило в каждом</h1>
-      <p class="lede" data-ru="Одиннадцать сценариев, собранных на курсе. Сами сценарии лежат в закрытом учебном репозитории; здесь — то, что можно проверить без него: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок." data-en="Eleven workflows built for a course. The workflows themselves live in a private course repository; what is here is the part you can check without it: which rule each flow enforces beyond its lesson, what supports that claim, and what the build audit returned.">Одиннадцать сценариев, собранных на курсе. Сами сценарии лежат в закрытом учебном репозитории; здесь — то, что можно проверить без него: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок.</p>
+      <p class="lede" data-ru="Одиннадцать сценариев n8n. Здесь — что можно проверить: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок. Сами сценарии лежат в закрытом учебном репозитории." data-en="Eleven n8n workflows. What is here is the part you can check: which rule each flow enforces beyond its lesson, what supports that claim, and what the build audit returned. The workflows themselves live in a private course repository.">Одиннадцать сценариев n8n. Здесь — что можно проверить: какое правило держит каждый сценарий сверх темы урока, чем это подтверждено и что показал аудит сборок. Сами сценарии лежат в закрытом учебном репозитории.</p>
 
       <div class="case-body" style="margin-top:2.2rem">
         <div class="prose prose-wide">
@@ -57,7 +57,7 @@
               <li><a href="#eleven" data-ru="одиннадцать сценариев" data-en="eleven scenarios">одиннадцать сценариев</a></li>
               <li><a href="#checks" data-ru="чем это проверяется" data-en="what checks it">чем это проверяется</a></li>
               <li><a href="#audit" data-ru="аудит безопасности" data-en="security audit">аудит безопасности</a></li>
-              <li><a href="#limits" data-ru="чего здесь нет" data-en="what is not here">чего здесь нет</a></li>
+              <li><a href="#limits" data-ru="доступ" data-en="access">доступ</a></li>
             </ol>
           </nav>
 
@@ -124,7 +124,7 @@
 <tr>
 <td><code>NPr09</code></td>
 <td data-ru="Поиск по базе знаний" data-en="Knowledge-base search">Поиск по базе знаний</td>
-<td data-ru="фильтр по роли и отделу до оценки, порог и top_k, честный отказ при отсутствии совпадений" data-en="role and department filter before scoring, a threshold and top_k, an honest refusal when nothing matches">фильтр по роли и отделу до оценки, порог и top_k, честный отказ при отсутствии совпадений</td>
+<td data-ru="фильтр по роли и отделу до оценки, порог и top_k, отказ, когда совпадений нет" data-en="role and department filter before scoring, a threshold and top_k, a refusal when nothing matches">фильтр по роли и отделу до оценки, порог и top_k, отказ, когда совпадений нет</td>
 <td data-ru="исполнения 671–679: ответ, отказ и отказ по правам" data-en="executions 671–679: an answer, a refusal, and a refusal by rights">исполнения 671–679: ответ, отказ и отказ по правам</td>
 </tr>
 <tr>
@@ -169,8 +169,8 @@
 </tbody>
 </table></div>
 
-          <h2 id="limits" data-ru="Чего здесь нет" data-en="What is not here">Чего здесь нет</h2>
-          <p data-ru="Сами сценарии, конспекты уроков и скрипты сборки в открытый доступ не выкладываются: это учебный репозиторий. Здесь нет и живого демо — сценариям нужен контейнер n8n и локальные моки. Что можно сделать: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел." data-en="The workflows themselves, the lesson notes and the build scripts are not published: this is a course repository. There is no live demo here either — the flows need an n8n container and the local mocks. What can be done: show the export, run a flow with you watching, or walk through a particular node.">Сами сценарии, конспекты уроков и скрипты сборки в открытый доступ не выкладываются: это учебный репозиторий. Здесь нет и живого демо — сценариям нужен контейнер n8n и локальные моки. Что можно сделать: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел.</p>
+          <h2 id="limits" data-ru="Доступ" data-en="Access">Доступ</h2>
+          <p data-ru="Сами сценарии, конспекты уроков и скрипты сборки — в закрытом учебном репозитории. Живого демо нет: сценариям нужен контейнер n8n и локальные моки. Что можно: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел." data-en="The workflows, the lesson notes and the build scripts are in a private course repository. There is no live demo, since the flows need an n8n container and the local mocks. What you can do: see the export, run a flow with you watching, or walk through a particular node.">Сами сценарии, конспекты уроков и скрипты сборки — в закрытом учебном репозитории. Живого демо нет: сценариям нужен контейнер n8n и локальные моки. Что можно: показать экспорт, прогнать сценарий при вас или разобрать конкретный узел.</p>
 
           <p class="footer-meta" style="margin-top:2rem" data-ru="Вопрос по сценариям или нужен разбор — напишите." data-en="Questions about the flows, or you want a walkthrough — get in touch.">Вопрос по сценариям или нужен разбор — напишите.</p>
           <div class="hero-cta">

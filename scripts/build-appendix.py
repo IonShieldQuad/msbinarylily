@@ -52,13 +52,12 @@ PAGES = [
                    "encodings, registers, jumps, memory access, and the five programs "
                    "written in its assembly and run on the machine itself.",
         "note_ru": "Исходный технический документ, поэтому ниже он на английском. "
-                   "Публичного репозитория нет: процессор существует внутри игры "
-                   "Turing Complete как схема, а не как код. Схему и запись прогона "
-                   "можно показать по запросу.",
+                   "Процессор существует внутри игры Turing Complete как схема, а "
+                   "не как код: схему и запись прогона покажу по запросу.",
         "note_en": "This is the original technical document, so it stays in English "
-                   "throughout. There is no public repository: the CPU exists as a "
-                   "circuit inside the game Turing Complete, not as a codebase. The "
-                   "schematic and a run can be shown on request.",
+                   "throughout. The CPU exists as a circuit inside the game Turing "
+                   "Complete, not as a codebase; the schematic and a run can be "
+                   "shown on request.",
         "sources": [
             ("portfolio-site/notes/symphony-isa.md", None),
             ("portfolio-site/notes/symphony-programs.md", None),
@@ -84,15 +83,14 @@ PAGES = [
                    "contract (output schema, decision rule, versioning, cost budget), "
                    "and the Telegram rate-limit policy for the read and send paths.",
         "note_ru": "Документ публикуется в оригинале, на английском. Код сервиса "
-                   "приватный — он работает с сессией аккаунта и списком "
-                   "каналов команды, поэтому в открытый доступ не выкладывается. "
-                   "Публично то, что можно проверить и прочитать: проектные решения. "
-                   "Разбор кода и прогон — по запросу.",
+                   "приватный: он работает с сессией аккаунта и списком каналов "
+                   "команды. Публично — то, что можно проверить и прочитать: "
+                   "проектные решения; разбор кода и прогон — по запросу.",
         "note_en": "The document is published as written, in English. The service's "
                    "code is private: it runs against a team's account session and "
-                   "channel list, so it is not published. What is public is the part "
-                   "a client can actually read and check — the design. A code "
-                   "walkthrough and a live run are available on request.",
+                   "channel list. What is public is the part you can check — the "
+                   "design; a code walkthrough and a live run are available on "
+                   "request.",
         "sources": [
             ("tg-aggregator/specs/system-architecture.md", "System architecture"),
             ("tg-aggregator/specs/ai-contract.md", "AI contract"),
