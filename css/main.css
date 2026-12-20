@@ -511,9 +511,10 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 }
 
 /* case sidebar: the category chip row is the first metadata block, padded like the
-   timeline and provenance blocks beside it so the sidebar keeps one left edge */
-.case-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
-.case-meta .kicker { margin: 0; }
+   timeline and provenance blocks beside it so the sidebar keeps one left edge.
+   `.case-meta` is the line under the case title, so the sidebar block is `.case-cat`. */
+.case-cat { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.case-cat .kicker { margin: 0; }
 
 /* Price: on the services cards the number is the message, so it takes the display
    face at heading scale and the accent step that clears 4.5:1 on the card fill
@@ -685,6 +686,21 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .case-head .chip { border-color: var(--line-dark); color: var(--text-on-dark-dim); }
 .case-head .chip-neon { border-color: var(--accent); color: var(--accent-bright); }
 .case-head .chips { margin-top: 1rem; }
+/* the one line under the case title: who did the work · when · on what. Values
+   only, so it reads as a caption, not a form; the separators are decoration. */
+.case-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.55rem;
+  margin-top: 0.7rem;
+  font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55;
+  color: var(--text-on-dark-dim);
+}
+.case-meta-sep { color: var(--line-dark); }
+/* on a phone the dots end up dangling at the ends of wrapped lines, so the items
+   drop the separators and sit one per row instead */
+@media (max-width: 639px) {
+  .case-meta { display: grid; gap: 0.15rem; }
+  .case-meta-sep { display: none; }
+}
 /* The proof of the case is one click from the head. The same links also live in
    .case-side, but on a 390px phone that sidebar lands ~4,900px down, so a client
    who wants to check the work before reading had to scroll six screens for it. */

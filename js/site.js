@@ -472,11 +472,26 @@
     // from the case's own frontmatter, never inferred here
     const provenance = t(c.provenance);
 
+    // the one line under the title that says what the reader is looking at:
+    // who did the work, when, on what. Role and period are frontmatter fields
+    // carried by the manifest (the `role` section is prose and the timeline is
+    // dates); the stack is its first few entries — the full list is the chip
+    // row below the lede.
+    const metaPairs = [c.roleShort, c.period].filter((pair) => pair && pair.ru && pair.en);
+    const metaSpans = metaPairs.map((pair) =>
+      `<span data-ru="${escapeHtml(pair.ru)}" data-en="${escapeHtml(pair.en)}">${escapeHtml(t(pair))}</span>`);
+    const stackShort = (c.stack || []).slice(0, 3).join(', ');
+    if (stackShort) metaSpans.push(`<span>${escapeHtml(stackShort)}</span>`);
+    const caseMeta = metaSpans.length
+      ? `<p class="case-meta">${metaSpans.join('<span class="case-meta-sep" aria-hidden="true">·</span>')}</p>`
+      : '';
+
     host.innerHTML = `
       <section class="case-head">
         <div class="wrap">
           <p class="kicker">${themeLabel(c.theme)} · ${state.lang === 'en' ? 'case' : 'кейс'}</p>
           <h1>${escapeHtml(t(c.title))}</h1>
+          ${caseMeta}
           ${verifyLinks.length ? `
           <p class="case-verify">
             <span class="kicker" data-ru="проверить" data-en="verify">проверить</span>
@@ -512,7 +527,7 @@
                 </div>`).join('')}
             </div>
             <aside class="case-side">
-              ${category ? `<div class="holo clip case-meta">
+              ${category ? `<div class="holo clip case-cat">
                 <span class="kicker" data-ru="категория" data-en="category">категория</span>
                 ${category}
               </div>` : ''}

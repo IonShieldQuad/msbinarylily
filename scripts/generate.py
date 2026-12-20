@@ -382,6 +382,23 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
                 f"{path.name}: 'provenance' needs its RU pair 'provenance-ru' "
                 "(a one-language provenance would show English on the RU page)")
 
+    # the meta line under the case title: short role, period, stack. Both
+    # languages are frontmatter fields (the `role` section is prose, and a
+    # timeline can run to three dates), so the manifest carries the line and
+    # the renderer only lays it out.
+    role_short = str(fm.get("case-role-short", "")).strip()
+    role_short_ru = str(fm.get("case-role-short-ru", "")).strip()
+    if not (role_short and role_short_ru):
+        errors.append(
+            f"{path.name}: 'case-role-short' and 'case-role-short-ru' are both required "
+            "(the role in the meta line under the case title, both languages)")
+    period = str(fm.get("case-period", "")).strip()
+    period_ru = str(fm.get("case-period-ru", "")).strip()
+    if not (period and period_ru):
+        errors.append(
+            f"{path.name}: 'case-period' and 'case-period-ru' are both required "
+            "(the period in the meta line under the case title, both languages)")
+
     found = sections(body)
     fields: dict[str, dict[str, str]] = {}
     for heading, field, required in SECTION_MAP:
@@ -448,6 +465,10 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
             **({"provenance": {"ru": provenance_ru, "en": provenance}}
                if provenance and provenance_ru else {}),
             "title": title_pair,
+            # the one line under the case title: role · period · stack (stack is
+            # the manifest's own list; the renderer shows its first few entries)
+            "roleShort": {"ru": role_short_ru, "en": role_short},
+            "period": {"ru": period_ru, "en": period},
             "stack": stack,
             "evidence": evidence,
             "status": str(fm.get("status", "draft")),

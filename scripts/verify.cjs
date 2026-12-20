@@ -195,6 +195,24 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
           outsideDocs: links.filter((a) => !/^https?:\/\//.test(a.getAttribute('href') || '')).length,
         };
       })(),
+      // the line under the case title: role · period · stack. Role and period
+      // are frontmatter pairs carried by the manifest; a case page without it
+      // (or with either language missing) is back to a bare label.
+      caseMeta: (() => {
+        const el = document.querySelector('.case-head .case-meta');
+        if (!el) return null;
+        const h1 = el.closest('.case-head')?.querySelector('h1');
+        const pairs = [...el.querySelectorAll('[data-ru][data-en]')].map((s) => ({
+          ru: (s.getAttribute('data-ru') || '').trim(),
+          en: (s.getAttribute('data-en') || '').trim(),
+          text: (s.textContent || '').trim(),
+        }));
+        return {
+          text: (el.textContent || '').replace(/\s+/g, ' ').trim(),
+          pairs,
+          afterH1: !!(h1 && (h1.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        };
+      })(),
       vaultWording: /в заметках хранилища|\(vault note\)/.test(document.body.innerText),
       heroCoverage: (() => {
         const hero = document.querySelector('.hero');
@@ -379,6 +397,7 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
           ['.case-head .lede', 'var(--text-on-dark-dim)', 'var(--carbon)'],
           ['.case-head .chip', 'var(--text-on-dark-dim)', 'var(--carbon)'],
           ['.case-head .kicker', 'var(--accent-bright)', 'var(--carbon)'],
+          ['.case-meta', 'var(--text-on-dark-dim)', 'var(--carbon)'],
           ['.section-carbon .kicker', 'var(--accent-bright)', 'var(--carbon)'],
           ['.holo.ring .footer-meta', 'var(--text-on-dark-dim)', 'var(--line-dark)'],
           ['.holo.ring .chip:not(.chip-neon)', 'var(--text-on-dark-dim)', 'var(--line-dark)'],
@@ -679,6 +698,24 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
       }
     }
     if (f.vaultWording) failures.push(`${r.name}: "(в заметках хранилища)"/"(vault note)" — internal storage wording on a client-facing page`);
+    // the meta line under the case title: role and period must be on the page in
+    // the language being shown, under the title, and the manifest must carry both
+    if (r.name.startsWith('case-') && r.name !== 'case-missing' && f.caseTitle && !/not found|не найден/i.test(f.caseTitle)) {
+      const m = f.caseMeta;
+      if (!m) failures.push(`${r.name}: no .case-meta line under the case title`);
+      else {
+        if (!m.text) failures.push(`${r.name}: .case-meta is empty`);
+        if (!m.afterH1) failures.push(`${r.name}: .case-meta is not under the <h1>`);
+        if (m.pairs.length < 2) failures.push(`${r.name}: .case-meta carries ${m.pairs.length} bilingual field(s) (role and period expected)`);
+        for (const p of m.pairs) {
+          if (!p.ru || !p.en) {
+            failures.push(`${r.name}: .case-meta field missing a language — ru=${j(p.ru)} en=${j(p.en)}`);
+          } else if (p.text !== (r.wantLang === 'ru' ? p.ru : p.en)) {
+            failures.push(`${r.name}: .case-meta shows ${j(p.text)} on a lang=${r.wantLang} page (expected ${j(r.wantLang === 'ru' ? p.ru : p.en)})`);
+          }
+        }
+      }
+    }
     if (f.hero && f.hero.present) {
       if (!f.hero.halo) failures.push(`${r.name}: hero mark has no dark pocket (.hero-visual-halo)`);
       if (f.hero.logoLoaded !== true) failures.push(`${r.name}: hero mark did not load (naturalWidth ${f.hero.logoLoaded})`);
@@ -722,6 +759,12 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
     }
     if (c.provenance && (!c.provenance.ru || !c.provenance.en)) {
       failures.push(`case ${c.id}: provenance is missing a language — ${j(c.provenance)}`);
+    }
+    if (!c.roleShort || !c.roleShort.ru || !c.roleShort.en) {
+      failures.push(`case ${c.id}: roleShort (the meta line under the title) is missing a language — ${j(c.roleShort)}`);
+    }
+    if (!c.period || !c.period.ru || !c.period.en) {
+      failures.push(`case ${c.id}: period (the meta line under the title) is missing a language — ${j(c.period)}`);
     }
   }
   for (const r of report) {
