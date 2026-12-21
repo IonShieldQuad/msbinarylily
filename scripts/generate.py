@@ -139,8 +139,22 @@ def delink(text: str) -> str:
 
 
 def stack_list(text: str) -> list[str]:
+    # Split on commas, but never inside parentheses: "Canvas (no libraries,
+    # no build step)" is one chip, not a chip with an unclosed bracket.
     flat = text.replace("\n", " ")
-    return [s.strip() for s in re.split(r"[,\n]", flat) if s.strip() and len(s.strip()) < 40]
+    items, buf, depth = [], [], 0
+    for ch in flat:
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        if ch == "," and depth == 0:
+            items.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    items.append("".join(buf))
+    return [s.strip() for s in items if s.strip() and len(s.strip()) < 40]
 
 
 CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
