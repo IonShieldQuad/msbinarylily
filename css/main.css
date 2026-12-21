@@ -241,6 +241,10 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .btn-primary:hover::before {
   background: linear-gradient(180deg, #7cc9ff 0%, #46a8ff 48%, #2594fa 100%);
 }
+/* .section-carbon a is more specific than .btn-primary and repainted a primary
+   label light (--ink) on its own blue face — 1.66:1. Keep the dark label there. */
+.section-carbon a.btn-primary { color: #03101e; }
+.section-carbon a.btn-primary:hover { color: #02101f; }
 .btn:focus-visible {
   outline: none;
   text-decoration: underline;
