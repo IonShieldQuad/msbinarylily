@@ -475,7 +475,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .caps { display: grid; gap: 0.45rem; margin-top: 1.15rem; }
 .caps-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
 .caps-k {
-  flex: none; min-width: 4.9rem;
+  flex: none; min-width: 3.75rem; /* 60px, matching theme-lab-a8; 4.9rem wrapped the models row at 900-1440 */
   font-family: var(--font-mono); font-size: 0.75rem; line-height: 1;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot-ink);
 }
@@ -510,7 +510,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 }
 .hero-stats span {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.05em; line-height: 1.25;
-  color: var(--dim);
+  color: var(--ink);
 }
 .hero-stats i {
   font-family: var(--font-body); font-style: normal; font-size: 0.75rem; line-height: 1.25;
