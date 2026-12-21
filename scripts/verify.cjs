@@ -446,8 +446,15 @@ const gradProfile = (s) => {
         const thumb = card ? card.querySelector('.card-thumb') : null;
         const cards = card && card.classList.contains('ring') ? {
           rim: cardCS.backgroundColor, rimAlpha: alpha(cardCS.backgroundColor),
+          rimImage: img(cardCS),                 // the hover tube: none at rest
           face: img(cardB), faceSpot: /radial-gradient/.test(img(cardB) || ''),
-          tube: img(cardA), tubeRest: parseFloat(cardA.opacity),
+          faceInset: parseFloat(cardB.top),
+          faceClip: cardB.clipPath,
+          cardClip: cardCS.clipPath,
+          tubePseudo: cardA ? {
+            content: cardA.content, image: img(cardA),
+            mask: cardA.maskImage || cardA.webkitMaskImage || 'none',
+          } : null,
           thumbGloss: thumb ? img(getComputedStyle(thumb, '::after')) : null,
         } : null;
 
@@ -690,12 +697,15 @@ const gradProfile = (s) => {
         await page.mouse.move(cb.x + cb.width * 0.42, cb.y + cb.height * 0.42);
         await page.waitForTimeout(550);
         facts.cardHover = await cardEl.evaluate((el) => {
-          const cs = getComputedStyle(el), a = getComputedStyle(el, '::after'), b = getComputedStyle(el, '::before');
+          const cs = getComputedStyle(el), b = getComputedStyle(el, '::before');
           return {
             spot: (cs.getPropertyValue('--spot') || '').trim(),
             mx: (el.style.getPropertyValue('--mx') || '').trim(),
             my: (el.style.getPropertyValue('--my') || '').trim(),
-            tubeOpacity: parseFloat(a.opacity),
+            tube: cs.backgroundImage,
+            faceInset: parseFloat(b.top),
+            faceClip: b.clipPath,
+            cardClip: cs.clipPath,
             face: b.backgroundImage,
             transform: cs.transform,
             filter: cs.filter,
@@ -704,8 +714,8 @@ const gradProfile = (s) => {
         await page.mouse.move(2, 2);
         await page.waitForTimeout(500);
         facts.cardAfter = await cardEl.evaluate((el) => {
-          const cs = getComputedStyle(el), a = getComputedStyle(el, '::after');
-          return { spot: (cs.getPropertyValue('--spot') || '').trim(), tubeOpacity: parseFloat(a.opacity) };
+          const cs = getComputedStyle(el);
+          return { spot: (cs.getPropertyValue('--spot') || '').trim(), tube: cs.backgroundImage };
         });
       }
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -1284,21 +1294,37 @@ const gradProfile = (s) => {
     // Sunset card material: hairline rim, layered face, hover tube + spotlight, gloss, lift
     if (th.cards) {
       const c = th.cards;
+      const cutOf = (s) => { const m = /polygon\(\s*([\d.]+)px/.exec(s || ''); return m ? parseFloat(m[1]) : NaN; };
+      const diagRim = (cardClip, faceClip, inset) => {
+        const cc = cutOf(cardClip), fc = cutOf(faceClip);
+        return [cc, fc, inset].every(Number.isFinite) ? (fc + 2 * inset - cc) / Math.SQRT2 : NaN;
+      };
       if (!(c.rimAlpha > 0)) failures.push(`${r.name}: card has no rim (background-color ${j(c.rim)})`);
+      if (c.rimImage) failures.push(`${r.name}: card hover tube is visible at rest (${j(c.rimImage)})`);
       if (!c.faceSpot) failures.push(`${r.name}: card face has no pointer spotlight radial-gradient`);
       if (!/linear-gradient/.test(c.face || '')) failures.push(`${r.name}: card face is not a layered dark gradient`);
-      if (!/linear-gradient/.test(c.tube || '')) failures.push(`${r.name}: card hover tube is ${j(c.tube)} (expected a gradient ring)`);
-      if (!(c.tubeRest <= 0.1)) failures.push(`${r.name}: card hover tube is visible at rest (opacity ${c.tubeRest})`);
+      if (!(c.faceInset > 0.8 && c.faceInset < 1.2)) failures.push(`${r.name}: card face inset is ${j(c.faceInset)}px at rest (expected the 1px hairline rim)`);
+      const restDiag = diagRim(c.cardClip, c.faceClip, c.faceInset);
+      if (!(restDiag >= 0.8 && restDiag <= 1.2)) failures.push(`${r.name}: card diagonal rim is ${j(restDiag)}px at rest (expected ~1px on both 45° edges)`);
+      if (c.tubePseudo && (c.tubePseudo.content !== 'none' || c.tubePseudo.image)) {
+        failures.push(`${r.name}: card paints a ::after tube layer (${j(c.tubePseudo.image)}) — the rim must be the clipped element itself, not a rectangular mask ring`);
+      }
       if (c.thumbGloss !== null && !/linear-gradient/.test(c.thumbGloss || '')) failures.push(`${r.name}: card thumb has no gloss sweep`);
       if (f.cardHover) {
         const hv = f.cardHover;
-        if (!(hv.tubeOpacity > 0.5)) failures.push(`${r.name}: card hover does not light the gradient tube (opacity ${hv.tubeOpacity})`);
+        if (!/linear-gradient/.test(hv.tube || '')) failures.push(`${r.name}: card hover tube is ${j(hv.tube)} (expected a gradient)`);
+        else if (!(/rgb\(47,\s*155,\s*255\)/.test(hv.tube) && /rgb\(255,\s*61,\s*94\)/.test(hv.tube))) {
+          failures.push(`${r.name}: card hover tube is not the blue→red gradient (${j(hv.tube)})`);
+        }
+        if (!(Math.abs(hv.faceInset - 1.5) <= 0.15)) failures.push(`${r.name}: card face inset is ${j(hv.faceInset)}px on hover (expected the 1.5px tube)`);
+        const hovDiag = diagRim(hv.cardClip, hv.faceClip, hv.faceInset);
+        if (!(hovDiag >= 1.2 && hovDiag <= 1.8)) failures.push(`${r.name}: card diagonal tube is ${j(hovDiag)}px on hover (expected ~1.5px on both 45° edges)`);
         if (!(parseFloat(hv.spot) >= 0.9)) failures.push(`${r.name}: card hover does not raise --spot (${j(hv.spot)})`);
         if (!/radial-gradient/.test(hv.face || '')) failures.push(`${r.name}: card face lost its spotlight while hovered`);
         if (hv.transform === 'none') failures.push(`${r.name}: card does not lift on hover`);
         if (!/drop-shadow/.test(hv.filter || '')) failures.push(`${r.name}: card hover has no glow/shadow`);
         if (!hv.mx || !hv.my) failures.push(`${r.name}: card pointer spotlight did not track the cursor (--mx ${j(hv.mx)}, --my ${j(hv.my)})`);
-        if (f.cardAfter && f.cardAfter.tubeOpacity > 0.1) failures.push(`${r.name}: card tube stays lit after the pointer leaves`);
+        if (f.cardAfter && f.cardAfter.tube && f.cardAfter.tube !== 'none') failures.push(`${r.name}: card tube stays lit after the pointer leaves (${j(f.cardAfter.tube)})`);
       }
     }
 

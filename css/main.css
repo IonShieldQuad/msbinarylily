@@ -8,6 +8,9 @@
 @property --spot { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --mx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 @property --my { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+/* the card rim width: 1px hairline at rest, 1.5px gradient tube on hover/focus;
+   registered so the face inset + chamfer cut animate with it instead of snapping */
+@property --rim { syntax: "<length>"; inherits: true; initial-value: 1px; }
 
 :root {
   /* surfaces — theme-lab-a8 "neon rain": one dark plate the whole site sits on */
@@ -607,37 +610,44 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   transition: transform 0.3s var(--ease), filter 0.3s var(--ease), background-color 0.3s var(--ease), --spot 0.3s var(--ease);
 }
 /* Sunset material: dark face + hairline rim like every panel in the theme. The
-   element paints the rim, the face sits on ::before one pixel in (nothing uses a
-   border), and the gradient tube on ::after only exists while the card is
-   hovered / focused. --mx/--my come from js/hover.js; --spot fades via @property. */
-.card.ring { background-color: rgba(255, 255, 255, 0.14) !important; }
+   element itself paints the rim — a 1px hairline at rest, the blue -> red tube
+   on hover / focus within — and is clipped to the chamfer polygon; the face
+   sits on ::before inset by --rim, with its chamfer cut (--cutin) compensated
+   for the inset so the rim keeps the same thickness across both 45° diagonals
+   (offsetting a 45° cut by 1px on each axis would only give 1/√2 px). Nothing
+   is drawn with a border or a rectangular mask ring, so the tube cannot lose
+   its corners. --mx/--my come from js/hover.js; --spot fades via @property. */
+.card.ring {
+  --rim: 1px;
+  --cutin: calc(16px - 0.5858 * var(--rim));   /* 16 + rim*(√2 - 2): uniform rim on the diagonals */
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
 .card.ring::before {
-  inset: 1px; z-index: 0;
+  inset: var(--rim); z-index: 0;
   background:
     radial-gradient(320px 240px at var(--mx, 50%) var(--my, 0%), rgba(47, 155, 255, calc(0.17 * var(--spot, 0))), transparent 70%),
     radial-gradient(240px 200px at 100% 100%, rgba(255, 61, 94, calc(0.13 * var(--spot, 0))), transparent 70%),
     linear-gradient(180deg, #0f1829 0%, #0a101c 100%);
   clip-path: polygon(var(--cutin) 0, 100% 0, 100% calc(100% - var(--cutin)), calc(100% - var(--cutin)) 100%, 0 100%, 0 var(--cutin));
+  transition: inset 0.3s var(--ease), clip-path 0.3s var(--ease);
 }
-/* the tube: a 1.5px masked gradient rim, blue -> red, off at rest */
-.card.ring::after {
-  inset: 0; z-index: 3; padding: 1.5px;
-  background: linear-gradient(118deg, #2f9bff 0%, #64bcff 28%, #ff5a6e 62%, #ff3d5e 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0; transition: opacity 0.3s var(--ease);
+/* the thumbnail sits inside the face polygon: at the top-left chamfer its
+   rectangle would otherwise paint over the rim band behind it (the rim is the
+   element's own background, beneath the children) */
+.card.ring .card-thumb {
+  clip-path: polygon(var(--cutin) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cutin));
 }
+/* the tube is the element background above; no pseudo-element ring */
+.card.ring::after { content: none; }
 .card:hover, .card:focus-visible {
   transform: translateY(-4px);
   filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(47, 155, 255, 0.16));
 }
 .card.ring:hover, .card.ring:focus-visible, .card.ring:focus-within {
-  background-color: rgba(255, 255, 255, 0.30) !important;
+  --rim: 1.5px;
   --spot: 1;
+  background-image: linear-gradient(118deg, #2f9bff 0%, #64bcff 28%, #ff5a6e 62%, #ff3d5e 100%) !important;
 }
-.card.ring:hover::after, .card.ring:focus-visible::after, .card.ring:focus-within::after { opacity: 0.92; }
 .card:hover h3, .card:focus-visible h3 { text-shadow: 0 0 18px rgba(47, 155, 255, 0.35); }
 /* the hex stays top-left; the labels keep to its right and wrap inside themselves
    (shelf name over flag) when the card is too narrow to hold both on one line —
@@ -763,15 +773,15 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .section-carbon .card-flag { color: var(--hot); }
 
 /* the card thumbnail is the case's own visual, bled to the card edge (the card's
-   padding is 1.3rem 1.3rem 1.5rem), stopping 1px short of it on top/left/right:
-   that 1px is the card's own rgba(255,255,255,.14) rim showing through, so the
-   hairline outline stays continuous around the thumbnail zone (it used to be
-   painted over and the card's border broke at both sides of the image). A fixed
+   padding is 1.3rem 1.3rem 1.5rem), stopping --rim short of it on top/left/right:
+   that band is the card's own hairline (1px) / hover tube (1.5px) showing
+   through, so the outline stays continuous around the thumbnail zone (it used
+   to be painted over and the card's border broke at both sides of the image). A fixed
    16:10 box means the grid never reflows when a screenshot of a different height
    loads. */
 .card-thumb {
   position: relative;
-  margin: calc(-1.3rem + 1px) calc(-1.3rem + 1px) 0;
+  margin: calc(-1.3rem + var(--rim, 1px)) calc(-1.3rem + var(--rim, 1px)) 0;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
   aspect-ratio: 16 / 10;
@@ -1143,6 +1153,7 @@ main > :not(.conduits) { position: relative; z-index: 1; }
   html { scroll-behavior: auto; }
   .ticker-track { animation: none; }
   .card, .btn { transition: none; }
+  .card.ring::before { transition: none; }
   .card:hover, .card:focus-visible { transform: none; }
   .card-thumb img { transition: none; }
   .card-thumb::before { display: none; }
