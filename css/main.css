@@ -301,23 +301,21 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .nav a:hover { color: var(--text-on-dark); background: rgba(47, 184, 255, 0.1); }
 .nav a[aria-current="page"] { color: var(--accent-bright); background: rgba(47, 184, 255, 0.12); }
 
-/* the language switch: a plain 1px border is cut off along the clip-path chamfers,
-   so the frame is a clipped fill inset by 1px of padding instead — complete rim on
-   every side, including the two diagonals, with both halves sitting inside it */
+/* the language switch: a real 1px border on a rounded box. The chamfered clip
+   cut the border at both diagonals and the 1px-padding fill trick still left the
+   rim open along them — a rounded box keeps the rim complete on every side */
 .lang {
-  --lang-clip: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   --lang-line: #3d4553;
-  --lang-surface: rgba(11, 12, 16, 0.92);
   position: relative; display: inline-flex; margin-left: 0.4rem;
-  clip-path: var(--lang-clip);
-  background: var(--lang-line);
-  padding: 1px;
+  background: rgba(11, 12, 16, 0.92);
+  border: 1px solid var(--lang-line);
+  border-radius: 6px;
+  overflow: hidden;
 }
-.lang > button { position: relative; z-index: 1; }
 .lang button {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
-  background: var(--lang-surface); color: var(--text-on-dark-dim);
-  border: 0; padding: 0.5rem 0.6rem; cursor: pointer;
+  background: transparent; color: var(--text-on-dark-dim);
+  border: 0; padding: 0.45rem 0.62rem; cursor: pointer;
 }
 .lang button:hover { color: var(--text-on-dark); }
 .lang button[aria-pressed="true"] { background: var(--accent); color: #04121a; }
