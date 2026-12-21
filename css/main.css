@@ -4,61 +4,27 @@
 
 /* ---------------------------------------------------------------- tokens -- */
 :root {
-  /* surfaces */
-  --panel: #f5f7fa;
-  --panel-2: #ffffff;
-  --carbon: #0b0c10;
-  --carbon-2: #13151c;
-  --ink: #10141a;
-  --ink-dim: #4a545f;
-  --line: #dce1e8;
-  --line-dark: #2a2f3a;
-  --text-on-dark: #e6ebf2;
-  --text-on-dark-dim: #9aa6b4;
+  /* surfaces — theme-lab-a8 "neon rain": one dark plate the whole site sits on */
+  --bg: #04060a;
+  --panel: #080d16;
+  --ink: #e3ecf8;
+  --dim: #8b9ab0;
+  --line: #1a2434;
+  --line2: #243247;
 
-  /* accent: ONE blue family, one hue. The old cyan→violet hologlow is gone — a
-     gradient that changes hue reads as decoration with no job, and the violet half
-     had no meaning anywhere on the page. Measured, so each surface takes the step
-     that clears 4.5:1 on it: #2f7bff is 5.02:1 on --carbon but only 3.45:1 on
-     --line-dark and 3.62:1 on --panel, so small text never uses it directly. */
-  --accent: #2fb8ff;          /* one blue, tuned cyan-ward: hue 200°, against the plate pole's 218°
-                                 and inside the hero artwork's own 180–210° band */
-  --accent-bright: #7cc8ff;   /* small text on the DARK surfaces (10.76:1 carbon, 7.38:1 line-dark) */
-  --accent-ink: #0b64a8;      /* small text on the LIGHT surfaces (5.75:1 panel, 4.70:1 line) —
-                                 this is the darkest the cyan side can go and still clear --line */
-  --accent-deep: #1f7cff;     /* the blue end of the gradient, and hover (5.01:1 on carbon) */
-  --accent-soft: rgba(47, 184, 255, 0.16);
+  /* accents — one blue family in two measured steps, the hot pole as the
+     secondary and the error colour and nothing else. Blue replaces red in an
+     element; the two never share an edge (they sit 1.13:1 apart in luminance,
+     so adjacent they vibrate). */
+  --accent: #2f9bff;          /* fills, borders, rings */
+  --bright: #8fd0ff;          /* small text and accent details on the dark surfaces */
+  --hot: #ff3d5e;             /* the hot pole: featured flag and the error state */
+  --hot-ink: #ff9ab0;         /* the same pole as text on a panel */
 
-  /* secondary: the hot pole, and nothing else. It is the error colour, so it appears
-     only where something IS wrong or needs attention. Never as a neighbour of the
-     accent — the two sit within 1.13:1 of each other in luminance, so a shared edge
-     vibrates rather than separates; they belong in different elements. */
-  --hot: #ff7059;             /* on dark surfaces (7.18:1 on carbon). Hue 8° rather than 350°
-                                 and saturation 65% rather than 76%, so it reads as a glow
-                                 instead of a warning lamp */
-  --hot-ink: #b83024;         /* the same warm hue as text on a light surface (5.61:1 panel, 4.58:1 line) */
-  --hot-soft: rgba(255, 112, 89, 0.12);
-
-  /* kept as aliases so every existing rule keeps working while the names migrate */
-  --neon-cyan: var(--accent);
-  --neon-violet: var(--accent-deep);
-  --neon-soft: var(--accent-soft);
-  --neon-ink: var(--accent-ink);
-  /* the accent gradient sweeps cyan → blue on purpose: a stop of pure cyan at one
-     end and a blue at the other, passing through the accent. Used as clipped text on
-     the dark surfaces (wordmark, .holo-text), so every stop clears 4.5:1 on carbon —
-     12.7:1 at the cyan end, 5.01:1 at the blue end. */
-  --holo-cyan: #2ce4ff;
-  --hologlow: linear-gradient(135deg, var(--holo-cyan) 0%, var(--accent) 48%, var(--accent-deep) 100%);
-
-  /* binary duality: a cold pole and a hot pole, meeting at violet.
-     Used as an accent language (wordmark, ambience, emblem) — not as UI paint. */
-  --pole-cold: #2f7bff;
-  --pole-hot: #ff3d5e;
-  --binary: linear-gradient(90deg, #1f5dff 0%, #7c4dff 46%, #ff2e4d 100%);
-  /* deliberately unused as a surface wash — the poles show up in the board's
-     energy and nowhere else; kept as tokens so the motif stays documented */
-  --binary-soft: linear-gradient(90deg, rgba(31, 156, 255, 0.10) 0%, rgba(31, 156, 255, 0.08) 50%, rgba(255, 46, 77, 0.10) 100%);
+  /* the two-colour energy gradient: blue, violet as the bridge, red. Used as
+     clipped text on the dark surfaces (wordmark, .holo-text, .binary-text). */
+  --hologlow: linear-gradient(90deg, #2f9bff, #7c5cff 50%, #ff3d5e);
+  --binary: linear-gradient(90deg, #2f9bff, #7c5cff 50%, #ff3d5e);
 
   /* type */
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -93,23 +59,29 @@ body {
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--carbon);
+  /* the one plate every transparent section lets through: two very quiet pole
+     glows and a 56px rule grid over --bg (theme-lab-a8) */
+  background:
+    radial-gradient(60% 46% at 50% -12%, rgba(47, 155, 255, 0.18), transparent 70%),
+    radial-gradient(38% 40% at 102% 16%, rgba(255, 61, 94, 0.12), transparent 70%),
+    repeating-linear-gradient(to right, rgba(47, 155, 255, 0.045) 0 1px, transparent 1px 56px),
+    var(--bg);
 }
 
 img, svg, canvas { max-width: 100%; display: block; }
 
 a { color: inherit; }
 
-::selection { background: var(--accent); color: #04121a; }
+::selection { background: var(--accent); color: var(--bg); }
 
 :focus-visible {
-  outline: 2px solid var(--neon-cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 .skip-link {
   position: absolute; left: -999px; top: 0; z-index: 100;
-  background: var(--accent); color: #04121a; padding: 0.6rem 1rem;
+  background: var(--accent); color: var(--bg); padding: 0.6rem 1rem;
   font-family: var(--font-mono); font-size: 0.8rem;
 }
 .skip-link:focus { left: 0.5rem; top: 0.5rem; }
@@ -138,7 +110,7 @@ a { color: inherit; }
   clip-path: var(--ring-clip, var(--clip));
 }
 .ring::before { inset: 0; background: var(--ring-color, var(--line)); }
-.ring::after { inset: 1px; background: var(--ring-surface, var(--panel-2)); }
+.ring::after { inset: 1px; background: var(--ring-surface, var(--panel)); }
 .ring > * { position: relative; z-index: 1; }
 
 .kicker {
@@ -146,13 +118,13 @@ a { color: inherit; }
   font-size: var(--step-label);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  color: var(--dim);
   margin: 0 0 0.6rem;
 }
 /* dark-surface contexts: the class that exists in the markup is `section-carbon`,
    so the kicker switch has to be keyed on it (and on the case head) — the old
    `.carbon` / `.on-carbon` selectors never matched anything */
-.section-carbon .kicker, .hero .kicker, .case-head .kicker { color: var(--accent-bright); }
+.section-carbon .kicker, .hero .kicker, .case-head .kicker { color: var(--bright); }
 
 .holo-text {
   background: var(--hologlow);
@@ -161,10 +133,9 @@ a { color: inherit; }
   color: transparent;
 }
 
-/* the wordmark keeps the existing cool accent; the cold/hot poles are reserved
-   for the energy in the board, so the page never shouts in two colours at once */
+/* the wordmark carries the two-colour gradient: blue → violet bridge → red */
 .binary-text {
-  background: var(--hologlow);
+  background: var(--binary);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -173,9 +144,9 @@ a { color: inherit; }
 .hairline { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 section { padding-block: clamp(3.2rem, 8vw, 6rem); }
-.section-panel { background: var(--panel); color: var(--ink); }
-.section-carbon { background: var(--carbon); color: var(--text-on-dark); }
-.section-carbon a { color: var(--text-on-dark); }
+.section-panel { background: transparent; color: var(--ink); }
+.section-carbon { background: transparent; color: var(--ink); }
+.section-carbon a { color: var(--ink); }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; margin: 0 0 0.7rem; }
 h2 { font-size: var(--step-h2); letter-spacing: -0.01em; }
@@ -183,8 +154,8 @@ h3 { font-size: var(--step-h3); }
 /* a page's own top heading is an <h1>: keep the section-title scale so promoting
    it from <h2> does not resize the page */
 h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
-.lede { font-size: 1.06rem; max-width: 62ch; color: var(--ink-dim); }
-.section-carbon .lede { color: var(--text-on-dark-dim); }
+.lede { font-size: 1.06rem; max-width: 62ch; color: var(--dim); }
+.section-carbon .lede { color: var(--dim); }
 
 /* ---------------------------------------------------------------- buttons -- */
 .btn {
@@ -225,28 +196,28 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   min-height: 44px;
   padding: 0.7rem 1.2rem;
 }
-.btn:hover { --ring-color: var(--neon-cyan); filter: drop-shadow(0 0 10px var(--neon-soft)); }
+.btn:hover { --ring-color: var(--accent); filter: drop-shadow(0 0 10px rgba(47, 155, 255, 0.16)); }
 .btn-primary {
   --ring-color: rgba(255, 255, 255, 0.38);   /* a real rim, so the cut corner reads stroked */
   /* a shade, not a rainbow: the board is the spectacle, the button is a control */
-  --ring-surface: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
-  color: #04121a;
+  --ring-surface: linear-gradient(180deg, var(--bright) 0%, var(--accent) 100%);
+  color: var(--bg);
   font-weight: 500;
 }
-.btn-primary:hover { filter: drop-shadow(0 0 16px rgba(47, 184, 255, 0.42)); }
+.btn-primary:hover { filter: drop-shadow(0 0 16px rgba(47, 155, 255, 0.42)); }
 .hero .btn, .section-carbon .btn {
-  --btn-fg: var(--text-on-dark);
-  --ring-color: var(--text-on-dark);
-  --ring-surface: var(--carbon);   /* the button plate sits on the carbon surface */
+  --btn-fg: var(--ink);
+  --ring-color: var(--ink);
+  --ring-surface: var(--bg);   /* the button plate sits on the body plate */
 }
 /* the primary keeps its gradient plate and dark label on dark surfaces too */
-.hero .btn { --ring-color: rgba(47, 184, 255, 0.5); }   /* ghost stays on-palette */
+.hero .btn { --ring-color: rgba(47, 155, 255, 0.5); }   /* ghost stays on-palette */
 .hero .btn-primary, .section-carbon .btn-primary {
   --ring-color: rgba(255, 255, 255, 0.38);
-  --ring-surface: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
-  color: #04121a;
+  --ring-surface: linear-gradient(180deg, var(--bright) 0%, var(--accent) 100%);
+  color: var(--bg);
 }
-.btn-ghost { border-color: var(--line-dark); }
+.btn-ghost { border-color: var(--line2); }
 
 /* ------------------------------------------------------------------ chips -- */
 .chip {
@@ -257,21 +228,21 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   text-transform: uppercase;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--line);
-  color: var(--ink-dim);
+  color: var(--dim);
   white-space: nowrap;
 }
-.chip-neon { border-color: var(--accent); color: var(--accent-ink); }
-.section-carbon .chip { border-color: var(--line-dark); color: var(--text-on-dark-dim); }
-.section-carbon .chip-neon { border-color: var(--accent); color: var(--accent-bright); }
+.chip-neon { border-color: var(--accent); color: var(--bright); }
+.section-carbon .chip { border-color: var(--line2); color: var(--dim); }
+.section-carbon .chip-neon { border-color: var(--accent); color: var(--bright); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 /* ----------------------------------------------------------------- header -- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(11, 12, 16, 0.58);
+  background: rgba(4, 6, 10, 0.58);
   backdrop-filter: blur(16px) saturate(1.35);
-  border-bottom: 1px solid var(--line-dark);
-  color: var(--text-on-dark);
+  border-bottom: 1px solid var(--line2);
+  color: var(--ink);
 }
 .header-inner {
   display: flex; align-items: center; gap: 1rem;
@@ -294,36 +265,36 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .nav a {
   font-family: var(--font-mono);
   font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase;
-  text-decoration: none; color: var(--text-on-dark-dim);
+  text-decoration: none; color: var(--dim);
   padding: 0.55rem 0.7rem;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
-.nav a:hover { color: var(--text-on-dark); background: rgba(47, 184, 255, 0.1); }
-.nav a[aria-current="page"] { color: var(--accent-bright); background: rgba(47, 184, 255, 0.12); }
+.nav a:hover { color: var(--ink); background: rgba(47, 155, 255, 0.1); }
+.nav a[aria-current="page"] { color: var(--bright); background: rgba(47, 155, 255, 0.12); }
 
 /* the language switch: a real 1px border on a rounded box. The chamfered clip
    cut the border at both diagonals and the 1px-padding fill trick still left the
    rim open along them — a rounded box keeps the rim complete on every side */
 .lang {
-  --lang-line: #3d4553;
+  --lang-line: var(--line2);
   position: relative; display: inline-flex; margin-left: 0.4rem;
-  background: rgba(11, 12, 16, 0.92);
+  background: rgba(4, 6, 10, 0.92);
   border: 1px solid var(--lang-line);
   border-radius: 6px;
   overflow: hidden;
 }
 .lang button {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
-  background: transparent; color: var(--text-on-dark-dim);
+  background: transparent; color: var(--dim);
   border: 0; padding: 0.45rem 0.62rem; cursor: pointer;
 }
-.lang button:hover { color: var(--text-on-dark); }
-.lang button[aria-pressed="true"] { background: var(--accent); color: #04121a; }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
 .nav-toggle {
   display: none; margin-left: auto;
-  background: transparent; color: var(--text-on-dark);
-  border: 1px solid var(--line-dark); min-height: 44px; padding: 0.55rem 0.9rem;
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--line2); min-height: 44px; padding: 0.55rem 0.9rem;
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em;
   text-transform: uppercase; cursor: pointer;
 }
@@ -331,7 +302,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 /* ------------------------------------------------------------------- hero -- */
 .hero {
   position: relative; overflow: hidden;
-  background: var(--carbon); color: var(--text-on-dark);
+  background: var(--bg); color: var(--ink);
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
   /* a hero that fills the first screen: header height + one viewport */
   min-height: calc(100vh - var(--header-h));
@@ -348,8 +319,8 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(100deg,
-    rgba(11, 12, 16, 0.95) 0%, rgba(11, 12, 16, 0.88) 30%, rgba(11, 12, 16, 0.72) 46%,
-    rgba(11, 12, 16, 0.34) 64%, rgba(11, 12, 16, 0.08) 80%, rgba(11, 12, 16, 0) 90%);
+    rgba(4, 6, 10, 0.95) 0%, rgba(4, 6, 10, 0.88) 30%, rgba(4, 6, 10, 0.72) 46%,
+    rgba(4, 6, 10, 0.34) 64%, rgba(4, 6, 10, 0.08) 80%, rgba(4, 6, 10, 0) 90%);
 }
 /* A scrim cannot guarantee contrast over a moving, faceted plate (measured: the
    plate still peaks near p99 90 under the copy), so the glyphs keep a dark edge — a
@@ -357,7 +328,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
    turned the copy into a smudge, so there is no blur radius at all: one pixel of
    offset, recoloured to the plate's blue-black rather than to a neutral black. */
 .hero h1, .hero .kicker, .hero .lede, .hero-stats b, .hero-stats span, .hero-cta .btn span {
-  text-shadow: 0 1px 0 rgba(4, 9, 18, 0.95);
+  text-shadow: 0 1px 0 rgba(4, 6, 10, 0.95);
 }
 /* the gradient-clipped wordmark must not carry the halo: its glyphs are
    transparent, so a text-shadow paints a dark copy OF the word behind it and the
@@ -365,7 +336,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .hero h1 .binary-text { text-shadow: none; }
 @media (max-width: 899px) {
   .hero::after {
-    background: linear-gradient(180deg, rgba(11, 12, 16, 0.62) 0%, rgba(11, 12, 16, 0.82) 100%);
+    background: linear-gradient(180deg, rgba(4, 6, 10, 0.62) 0%, rgba(4, 6, 10, 0.82) 100%);
   }
 }
 /* while the ambience is live it paints the same scrim into its plate layer,
@@ -377,12 +348,12 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
     /* greeble grid: fine rules + a coarser cell so the backdrop reads as structure */
     /* a black board, not a colour field: faint structure plus two very quiet
        glows. Colour belongs to the energy, not to the ground. */
-    repeating-linear-gradient(to right, rgba(47, 184, 255, 0.05) 0 1px, transparent 1px 96px),
-    repeating-linear-gradient(to bottom, rgba(47, 184, 255, 0.05) 0 1px, transparent 1px 96px),
-    repeating-linear-gradient(to right, rgba(226, 238, 248, 0.014) 0 1px, transparent 1px 24px),
-    linear-gradient(180deg, #0b0c10 0%, #0d0f15 55%, #0b0c10 100%),
-    radial-gradient(38% 46% at 82% 16%, rgba(31, 156, 255, 0.10), transparent 72%),
-    radial-gradient(40% 48% at 8% 88%, rgba(47, 184, 255, 0.07), transparent 74%);
+    repeating-linear-gradient(to right, rgba(47, 155, 255, 0.05) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, rgba(47, 155, 255, 0.05) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to right, rgba(227, 236, 248, 0.014) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, var(--bg) 0%, var(--panel) 55%, var(--bg) 100%),
+    radial-gradient(38% 46% at 82% 16%, rgba(47, 155, 255, 0.10), transparent 72%),
+    radial-gradient(40% 48% at 8% 88%, rgba(47, 155, 255, 0.07), transparent 74%);
   opacity: 1;
 }
 .hero > .wrap { position: relative; z-index: 1; }
@@ -395,7 +366,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   margin: 0 0 1rem;
 }
 .hero h1 .holo-text { padding-inline: 0.03em; }
-.hero .lede { color: #c4cdd9; }
+.hero .lede { color: var(--ink); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
 
 /* credibility strip: fills the hero's lower band with facts, not decoration */
@@ -403,17 +374,17 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   display: flex; flex-wrap: wrap; gap: clamp(1.2rem, 4vw, 2.6rem);
   margin-top: clamp(1.8rem, 4vw, 2.6rem);
   padding-top: 1.4rem;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line2);
 }
 .hero-stats div { display: grid; gap: 0.15rem; }
 .hero-stats b {
   font-family: var(--font-tech);
   font-size: 1.5rem; font-weight: 600; line-height: 1;
-  color: var(--text-on-dark);
+  color: var(--ink);
 }
 .hero-stats span {
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
-  color: var(--text-on-dark-dim);
+  color: var(--dim);
 }
 /* The hero mark is a painted cut-out that sits on the animated plate rather than
    replacing it: the halo keeps a dark pocket under the artwork so the mark stays
@@ -426,8 +397,8 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .hero-visual-halo {
   position: absolute; inset: -20% -12%;
   background: radial-gradient(58% 54% at 50% 50%,
-    rgba(11, 12, 16, 0.9) 0%, rgba(11, 12, 16, 0.84) 48%, rgba(11, 12, 16, 0.5) 72%,
-    rgba(11, 12, 16, 0.16) 88%, rgba(11, 12, 16, 0) 100%);
+    rgba(4, 6, 10, 0.9) 0%, rgba(4, 6, 10, 0.84) 48%, rgba(4, 6, 10, 0.5) 72%,
+    rgba(4, 6, 10, 0.16) 88%, rgba(4, 6, 10, 0) 100%);
   pointer-events: none;
 }
 /* The mark stays readable by EMITTING light, not by hiding the plate: the drop
@@ -436,7 +407,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .hero-logo {
   position: relative; width: 100%; height: auto; opacity: 0.99;
   filter: brightness(1.07) contrast(1.05) saturate(1.06)
-          drop-shadow(0 0 14px rgba(47, 184, 255, 0.38)) drop-shadow(0 0 34px rgba(255, 61, 94, 0.20));
+          drop-shadow(0 0 14px rgba(47, 155, 255, 0.38)) drop-shadow(0 0 34px rgba(255, 61, 94, 0.20));
 }
 @media (min-width: 900px) {
   .hero-visual { justify-self: end; width: min(520px, 41vw); }
@@ -444,15 +415,15 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 
 /* ----------------------------------------------------------------- ticker -- */
 .ticker {
-  border-block: 1px solid var(--line-dark);
-  background: var(--carbon-2);
+  border-block: 1px solid var(--line2);
+  background: var(--panel);
   overflow: hidden;
   padding-block: 0.7rem;
 }
 .ticker-track {
   display: flex; gap: 2.2rem; width: max-content;
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-on-dark-dim);
+  text-transform: uppercase; color: var(--dim);
   animation: marquee 34s linear infinite;
 }
 .ticker-track span::after { content: " ◆"; color: var(--accent); }
@@ -465,7 +436,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 }
 .card {
   --ring-color: var(--line);
-  --ring-surface: var(--panel-2);
+  --ring-surface: var(--panel);
   position: relative;
   display: flex; flex-direction: column; gap: 0.7rem;
   padding: 1.3rem 1.3rem 1.5rem;
@@ -476,14 +447,14 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .card:hover {
   --ring-color: var(--accent);
   transform: translateY(-3px);
-  filter: drop-shadow(0 10px 24px rgba(11, 12, 16, 0.16));
+  filter: drop-shadow(0 10px 24px rgba(4, 6, 10, 0.16));
 }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 /* the card's hex glyph is structure, not accent: coloured, it made three competing
    colours in one card row (glyph, flag, chips) */
-.card-hex { width: 26px; height: 26px; color: var(--ink-dim); }
+.card-hex { width: 26px; height: 26px; color: var(--dim); }
 .card h3 { margin: 0; }
-.card p { margin: 0; color: var(--ink-dim); font-size: 0.94rem; }
+.card p { margin: 0; color: var(--dim); font-size: 0.94rem; }
 .card .chips { margin-top: auto; padding-top: 0.6rem; }
 .card-flag {
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
@@ -496,16 +467,16 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .card-labels { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
 .card-cat {
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--accent-ink);
+  text-transform: uppercase; color: var(--bright);
   border: 1px solid var(--line); padding: 0.2rem 0.45rem;
 }
-.section-carbon .card-cat { color: var(--accent-bright); border-color: var(--line-dark); }
+.section-carbon .card-cat { color: var(--bright); border-color: var(--line2); }
 
 /* the engineering shelf's one category-level date statement: a note under the
    heading, quieter than the lede, never a badge */
 .shelf-note {
   font-size: 0.95rem; line-height: 1.55; max-width: 70ch;
-  color: var(--ink-dim); margin: 0;
+  color: var(--dim); margin: 0;
 }
 
 /* case sidebar: the category chip row is the first metadata block, padded like the
@@ -522,28 +493,28 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .price-line { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.1rem 0 0; }
 .price-from {
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--ink-dim);
+  text-transform: uppercase; color: var(--dim);
 }
 .price-num {
   font-family: var(--font-display); font-size: 1.45rem; font-weight: 600;
-  letter-spacing: -0.01em; color: var(--accent-ink);
+  letter-spacing: -0.01em; color: var(--bright);
 }
-.section-carbon .price-from { color: var(--text-on-dark-dim); }
-.section-carbon .price-num { color: var(--accent-bright); }
+.section-carbon .price-from { color: var(--dim); }
+.section-carbon .price-num { color: var(--bright); }
 
 /* who the package suits: a labelled line rather than a bullet, because it is the
    thing  "does this page describe me"  is actually answered from */
 .card-fit { display: grid; gap: 0.2rem; }
 .card-fit-label {
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--ink-dim);
+  text-transform: uppercase; color: var(--dim);
 }
 
 /* the explicit exclusions live in the same card as the price, above the next step,
    so "what am I not buying" never needs a second page */
 .card-scope {
   font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5;
-  color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 0.6rem;
+  color: var(--dim); border-top: 1px solid var(--line); padding-top: 0.6rem;
 }
 
 /* the per-package next step: a text link, 44px tall so it is as tappable as a
@@ -551,9 +522,9 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .card-cta {
   display: inline-flex; align-items: center; min-height: 44px;
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em;
-  text-transform: uppercase; text-decoration: none; color: var(--accent-ink);
+  text-transform: uppercase; text-decoration: none; color: var(--bright);
 }
-.card-cta:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.card-cta:hover { color: var(--bright); text-decoration: underline; text-underline-offset: 3px; }
 
 /* the includes list keeps one rhythm across all three packages */
 .card .plain-list { gap: 0.4rem; font-size: 0.92rem; }
@@ -568,14 +539,14 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 }
 .price-strip-label {
   font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--ink-dim);
+  color: var(--dim);
 }
 .price-strip-item {
   display: inline-flex; align-items: baseline; gap: 0.35rem;
-  text-decoration: none; color: var(--ink-dim);
+  text-decoration: none; color: var(--dim);
   border-bottom: 1px solid var(--line); padding-bottom: 0.15rem;
 }
-.price-strip-item:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.price-strip-item:hover { color: var(--bright); border-bottom-color: var(--accent); }
 .price-strip .price-num { font-size: 1.05rem; }
 
 /* on a phone the strip is a price list, not a row: three packages side by side do
@@ -588,9 +559,9 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   .price-strip-item { display: grid; grid-template-columns: 1fr auto auto; gap: 0.35rem; align-items: baseline; }
 }
 
-.section-carbon .card { --ring-color: var(--line-dark); --ring-surface: var(--carbon-2); color: var(--text-on-dark); }
-.section-carbon .card-hex { color: var(--text-on-dark-dim); }
-.section-carbon .card p { color: var(--text-on-dark-dim); }
+.section-carbon .card { --ring-color: var(--line2); --ring-surface: var(--panel); color: var(--ink); }
+.section-carbon .card-hex { color: var(--dim); }
+.section-carbon .card p { color: var(--dim); }
 .section-carbon .card-flag { color: var(--hot); }
 
 /* the card thumbnail is the case's own visual, bled to the card edge (the card's
@@ -599,19 +570,19 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .card-thumb {
   margin: -1.3rem -1.3rem 0;
   border-bottom: 1px solid var(--line);
-  background: var(--carbon-2);
+  background: var(--panel);
   aspect-ratio: 16 / 10;
   overflow: hidden;
 }
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.section-carbon .card-thumb { border-bottom-color: var(--line-dark); }
+.section-carbon .card-thumb { border-bottom-color: var(--line2); }
 
 /* --------------------------------------------------------------- holo block -- */
 .holo {
-  --ring-color: var(--line-dark);
+  --ring-color: var(--line2);
   --ring-surface:
     repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
-    linear-gradient(150deg, rgba(31, 156, 255, 0.16), rgba(47, 184, 255, 0.08));
+    linear-gradient(150deg, rgba(47, 155, 255, 0.16), rgba(47, 155, 255, 0.08));
   position: relative;
   padding: clamp(1.1rem, 3vw, 1.8rem);
   backdrop-filter: blur(6px);
@@ -620,10 +591,10 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
    plate: a `.holo.ring` block sits on a dark surface and takes the dark-surface
    tokens. A bare `.holo` has no plate at all (the case sidebar uses it), so it
    must keep inheriting whatever surface its section provides. */
-.holo.ring { color: var(--text-on-dark); }
-.holo.ring .kicker, .holo.ring .lede, .holo.ring .footer-meta, .holo.ring p { color: var(--text-on-dark-dim); }
-.holo.ring .chip { color: var(--text-on-dark-dim); }
-.holo.ring .chip-neon { color: var(--accent-bright); }
+.holo.ring { color: var(--ink); }
+.holo.ring .kicker, .holo.ring .lede, .holo.ring .footer-meta, .holo.ring p { color: var(--dim); }
+.holo.ring .chip { color: var(--dim); }
+.holo.ring .chip-neon { color: var(--bright); }
 
 /* ------------------------------------------------------------------- lists -- */
 .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
@@ -638,7 +609,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .prose li { margin-bottom: 0.35rem; }
 .prose code {
   font-family: var(--font-mono); font-size: 0.86em;
-  background: rgba(47, 184, 255, 0.1); padding: 0.1em 0.35em;
+  background: rgba(47, 155, 255, 0.1); padding: 0.1em 0.35em;
 }
 .prose h4 { font-family: var(--font-display); margin: 1.4rem 0 0.5rem; }
 
@@ -651,7 +622,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .prose-wide { max-width: 96ch; min-width: 0; }
 .prose-wide h2 {
   font-family: var(--font-mono); font-size: 1.05rem; font-weight: 500;
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-dim);
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim);
   margin: 2.4rem 0 0.9rem; padding-top: 1rem; border-top: 1px solid var(--line);
 }
 .prose-wide h2:first-of-type { margin-top: 0.6rem; }
@@ -661,13 +632,13 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .prose th, .prose td { text-align: left; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th {
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
   white-space: nowrap;
 }
 .prose td code, .prose th code { white-space: nowrap; }
 .prose pre {
   overflow-x: auto; margin: 0 0 1.2rem; padding: 0.85rem 1rem;
-  background: var(--carbon); color: var(--text-on-dark);
+  background: var(--bg); color: var(--ink);
   font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.45;
 }
 .prose pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
@@ -677,12 +648,12 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .appendix-contents a { font-family: var(--font-mono); font-size: 0.84rem; }
 
 /* -------------------------------------------------------------- case page -- */
-.case-head { background: var(--carbon); color: var(--text-on-dark); padding-block: clamp(2rem, 5vw, 3.4rem); }
-/* the case head is a carbon band, so its children need the dark-surface tokens —
-   the light-surface defaults left the lede and the chips at ~2.5:1 */
-.case-head .lede { color: var(--text-on-dark-dim); }
-.case-head .chip { border-color: var(--line-dark); color: var(--text-on-dark-dim); }
-.case-head .chip-neon { border-color: var(--accent); color: var(--accent-bright); }
+.case-head { background: transparent; color: var(--ink); padding-block: clamp(2rem, 5vw, 3.4rem); }
+/* the case head sits on the body plate, so its children take the dark-surface tokens —
+   the old light-surface defaults left the lede and the chips at ~2.5:1 */
+.case-head .lede { color: var(--dim); }
+.case-head .chip { border-color: var(--line2); color: var(--dim); }
+.case-head .chip-neon { border-color: var(--accent); color: var(--bright); }
 .case-head .chips { margin-top: 1rem; }
 /* the one line under the case title: who did the work · when · on what. Values
    only, so it reads as a caption, not a form; the separators are decoration. */
@@ -690,9 +661,9 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.55rem;
   margin-top: 0.7rem;
   font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55;
-  color: var(--text-on-dark-dim);
+  color: var(--dim);
 }
-.case-meta-sep { color: var(--line-dark); }
+.case-meta-sep { color: var(--line2); }
 /* on a phone the dots end up dangling at the ends of wrapped lines, so the items
    drop the separators and sit one per row instead */
 @media (max-width: 639px) {
@@ -705,25 +676,25 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .case-verify {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.55rem;
   margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.5;
-  color: var(--text-on-dark-dim);
+  color: var(--dim);
 }
-.case-verify .kicker { margin: 0; color: var(--text-on-dark-dim); }
+.case-verify .kicker { margin: 0; color: var(--dim); }
 .case-verify a {
-  color: var(--accent-bright); text-decoration: underline;
+  color: var(--bright); text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: 0.16em;
   padding-block: 0.15rem;   /* 14.4px text + padding = a 24px tap target */
 }
-.case-verify a:hover { color: var(--text-on-dark); }
-.case-verify-sep { color: var(--line-dark); }
+.case-verify a:hover { color: var(--ink); }
+.case-verify-sep { color: var(--line2); }
 .case-body { display: grid; gap: clamp(1.6rem, 4vw, 2.6rem); }
 .case-section h2 {
   font-size: 1.05rem; font-family: var(--font-mono); font-weight: 500;
   letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--ink-dim); margin-bottom: 0.7rem;
+  color: var(--dim); margin-bottom: 0.7rem;
 }
 .case-stat {
   display: grid; gap: 0.4rem;
-  border-left: 2px solid var(--neon-cyan);
+  border-left: 2px solid var(--accent);
   padding-left: 1rem;
 }
 .evidence { display: grid; gap: 0.45rem; list-style: none; padding: 0; margin: 0; }
@@ -733,7 +704,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 /* a pager link is a real target: 20px of line box fails WCAG 2.2 AA 2.5.8 (24x24),
    and it is the only way on from a case besides the nav */
 .pager a { display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.3rem; }
-.pager a:hover { color: var(--accent-ink); }
+.pager a:hover { color: var(--bright); }
 
 /* case visuals: the artefact gallery sits between the case head and the body, so
    the first thing a reader meets is the evidence, not a wall of copy */
@@ -750,7 +721,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   position: absolute; right: 0.6rem; bottom: 0.6rem;
   font-family: var(--font-mono); font-size: 0.75rem; line-height: 1; letter-spacing: 0.04em;
   padding: 0.4rem 0.6rem; border-radius: 999px;
-  background: rgba(8, 10, 14, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(4, 6, 10, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
   opacity: 0; transition: opacity 0.18s ease;
 }
 .case-figure-open:hover::after,
@@ -759,11 +730,11 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .case-figure img {
   width: 100%; height: auto;
   border: 1px solid var(--line);
-  background: var(--panel-2);
+  background: var(--panel);
 }
 .case-figure figcaption {
   font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55;
-  letter-spacing: 0.02em; color: var(--ink-dim); max-width: 76ch;
+  letter-spacing: 0.02em; color: var(--dim); max-width: 76ch;
 }
 @media (min-width: 900px) {
   /* one figure per row at desktop. Two per row meant ~430px each, where a code
@@ -776,57 +747,57 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 /* --------------------------------------------------------------- timeline -- */
 .timeline { display: grid; gap: 1.1rem; }
 .timeline-item { display: grid; gap: 0.25rem; border-left: 1px solid var(--line); padding-left: 1rem; }
-.timeline-item time { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-dim); text-transform: uppercase; }
+.timeline-item time { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--dim); text-transform: uppercase; }
 
 /* ------------------------------------------------------------------- misc -- */
 .capacity-note {
   font-family: var(--font-mono); font-size: 0.8rem;
-  border: 1px dashed var(--accent); color: var(--accent-ink);
+  border: 1px dashed var(--accent); color: var(--bright);
   padding: 0.6rem 0.8rem;
 }
 .notice {
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em;
-  border-left: 2px solid var(--accent); background: rgba(47, 184, 255, 0.06);
+  border-left: 2px solid var(--accent); background: rgba(47, 155, 255, 0.06);
   padding: 0.55rem 0.8rem; margin: 0 0 1.2rem;
 }
 /* The lead form has always set note.dataset.kind ('error' | 'ok' | 'info') and no rule
    ever read it, so a failed send looked exactly like a successful one — that is the role
    red is for. The note sits inside the dark holo plate, so it takes the dark-surface step. */
-#lead-form-note { color: var(--text-on-dark-dim); }
+#lead-form-note { color: var(--dim); }
 #lead-form-note[data-kind="error"] { color: var(--hot); }
-#lead-form-note[data-kind="ok"] { color: var(--accent-bright); }
+#lead-form-note[data-kind="ok"] { color: var(--bright); }
 
-.empty-state { font-family: var(--font-mono); font-size: 0.84rem; color: var(--ink-dim); }
+.empty-state { font-family: var(--font-mono); font-size: 0.84rem; color: var(--dim); }
 
 /* -------------------------------------------------------------- lab stage -- */
 /* An experiment shown on its own: the same plate as the hero, without the copy
    sitting on top of it. */
 .lab-stage {
   position: relative; overflow: hidden; margin-top: 2rem;
-  background: var(--carbon); border: 1px solid var(--line-dark);
+  background: var(--bg); border: 1px solid var(--line2);
   height: clamp(340px, 58vh, 640px);
 }
 .lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lab-badge {
   position: absolute; left: 0; bottom: 0; z-index: 1;
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-on-dark-dim);
-  background: rgba(11, 12, 16, 0.74);
-  border-top: 1px solid var(--line-dark); border-right: 1px solid var(--line-dark);
+  text-transform: uppercase; color: var(--dim);
+  background: rgba(4, 6, 10, 0.74);
+  border-top: 1px solid var(--line2); border-right: 1px solid var(--line2);
   padding: 0.45rem 0.7rem;
 }
 .lab-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
-/* the controls row sits on the light panel, not on the dark stage, so it takes the
-   light-surface tokens (it was styled for the carbon plate and read at ~1.7:1) */
+/* the controls row sits on the body plate, not on the dark stage, so it takes the
+   dark-surface tokens (it was styled for a dark plate and read at ~1.7:1 on light) */
 .lab-controls button {
   font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em;
-  text-transform: uppercase; background: transparent; color: var(--ink-dim);
+  text-transform: uppercase; background: transparent; color: var(--dim);
   border: 1px solid var(--line); padding: 0.55rem 0.85rem; cursor: pointer;
   clip-path: var(--clip-btn);
 }
-.lab-controls button:hover { color: var(--ink); border-color: var(--neon-cyan); }
-.lab-controls button[aria-pressed="true"] { background: var(--accent); color: #04121a; border-color: var(--accent); }
-.lab-controls button[data-act] { border-color: var(--accent); color: var(--accent-ink); }
+.lab-controls button:hover { color: var(--ink); border-color: var(--accent); }
+.lab-controls button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.lab-controls button[data-act] { border-color: var(--accent); color: var(--bright); }
 .lab-spec { display: grid; gap: var(--gap); margin-top: 2.4rem; }
 @media (min-width: 900px) { .lab-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -834,10 +805,10 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .reveal.is-visible { opacity: 1; transform: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
 
 /* ----------------------------------------------------------------- footer -- */
-.site-footer { background: var(--carbon-2); color: var(--text-on-dark-dim); padding-block: 2.4rem; border-top: 1px solid var(--line-dark); }
+.site-footer { background: var(--panel); color: var(--dim); padding-block: 2.4rem; border-top: 1px solid var(--line2); }
 .footer-grid { display: grid; gap: 1.4rem; }
-.site-footer a { color: var(--text-on-dark); text-decoration: none; }
-.site-footer a:hover { color: var(--accent-bright); }
+.site-footer a { color: var(--ink); text-decoration: none; }
+.site-footer a:hover { color: var(--bright); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 /* the footer's link row measures 20px tall on a phone — give each link a 24px+
    hit area so it clears WCAG 2.2 AA 2.5.8 without changing the type */
@@ -861,11 +832,11 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   .nav {
     display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
     flex-direction: column; align-items: stretch; gap: 0;
-    background: rgba(11, 12, 16, 0.97); border-bottom: 1px solid var(--line-dark);
+    background: rgba(4, 6, 10, 0.97); border-bottom: 1px solid var(--line2);
     padding: 0.5rem 1rem 1rem;
   }
   .nav.is-open { display: flex; }
-  .nav a { padding: 0.9rem 0.4rem; border-bottom: 1px solid var(--line-dark); }
+  .nav a { padding: 0.9rem 0.4rem; border-bottom: 1px solid var(--line2); }
   .lang { margin: 0.7rem 0 0; align-self: flex-start; }
   .nav-toggle { display: block; }
 }
