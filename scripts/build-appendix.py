@@ -175,6 +175,7 @@ def shell(page: dict, content: str, contents: list[tuple[str, str]]) -> str:
     head = about.split("</head>")[0]
     header = re.search(r'(<a class="skip-link".*?</header>)', about, re.S).group(1)
     footer = re.search(r"(<footer class=\"site-footer\">.*?</footer>)", about, re.S).group(1)
+    scripts = re.search(r"(<script[^>]*>.*?</body>)", about, re.S).group(1)
 
     esc = lambda s: html.escape(s, quote=True)
     contents_html = ""
@@ -222,9 +223,7 @@ def shell(page: dict, content: str, contents: list[tuple[str, str]]) -> str:
 </main>
 """
     return (head + "</head>\n<body>\n" + header + "\n\n" + main + "\n" + footer +
-            '\n\n<script src="data/cases.js"></script>\n'
-            '<script src="js/ambient.js"></script>\n'
-            '<script src="js/site.js"></script>\n</body>\n</html>\n')
+            "\n\n" + scripts + "\n</html>\n")
 
 
 def check_vocabulary(name: str, page: str) -> list[str]:

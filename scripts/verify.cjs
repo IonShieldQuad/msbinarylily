@@ -63,7 +63,7 @@ const pages = [
   ['case-lang-ru', 'case.html?project=tg-aggregator&lang=ru', 'en-US', 'ru'],
 ];
 
-const NAV = ['index.html', 'projects.html', 'services.html', 'mods.html', 'laboratory.html', 'about.html', 'contact.html'];
+const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 'about.html', 'contact.html'];
 
 /* The taxonomy the site groups by. The manifest is the contract, so the checks read
    it and compare the rendered shelves against it — never the page against itself. */
