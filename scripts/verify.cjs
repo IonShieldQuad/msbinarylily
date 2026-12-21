@@ -2,13 +2,20 @@
    collects console/page errors and failed requests, asserts the manifest-driven
    rendering, flips the RU/EN toggle, and writes desktop + mobile screenshots.
 
-   Run:  NODE_PATH=<hermes-agent>/node_modules node scripts/verify.cjs [baseUrl]
+   Run:  node scripts/verify.cjs [baseUrl]        (playwright-core from the repo or
+   ~/node_modules; NODE_PATH=<dir> also works)
    Default baseUrl is the file:// path of this repo (that is the "double-click
    index.html" case, which must work without a web server). */
 
 const path = require('path');
 const fs = require('fs');
-const { chromium } = require('playwright-core');
+const os = require('os');
+let chromium;
+try {
+  ({ chromium } = require('playwright-core'));
+} catch (e) {
+  ({ chromium } = require(path.join(os.homedir(), 'node_modules', 'playwright-core')));
+}
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = process.env.SHOT_DIR || path.join(ROOT, 'shots');
@@ -63,12 +70,50 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'mods.html', 'labor
 const CATEGORIES = ['automation', 'design', 'technical'];
 const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.json'), 'utf8')).cases;
 
+/* The approved theme-lab-a8 palette and material contract. Tokens are asserted
+   exact: an old value (#2fb8ff accent, #ff7059 hot, #0b0c10 ground) must fail. */
+const CSS_SRC = fs.readFileSync(path.join(ROOT, 'css', 'main.css'), 'utf8');
+const MARK_SRC = fs.readFileSync(path.join(ROOT, 'js', 'mark.js'), 'utf8');
+const THEME = {
+  bg: '#04060a', panel: '#080d16', ink: '#e3ecf8', dim: '#8b9ab0',
+  line: '#1a2434', line2: '#243247', accent: '#2f9bff', bright: '#8fd0ff',
+  hot: '#ff3d5e', hotInk: '#ff9ab0',
+};
+const BINARY_STOPS = ['#2f9bff', '#7c5cff', '#ff3d5e'];
+const ONLY = process.env.VERIFY_ONLY ? process.env.VERIFY_ONLY.split(',') : null;
+
+/* Parse a linear-gradient() into its angle and colour stops (hex only). Handles
+   both `#2f9bff, #7c5cff 50%, #ff3d5e` and the verbose `#2f9bff 0%, … 100%`. */
+const gradProfile = (s) => {
+  const str = String(s || '').trim();
+  if (!/^linear-gradient\(/i.test(str)) return null;
+  const inner = str.slice(str.indexOf('(') + 1, str.lastIndexOf(')'));
+  const angle = (inner.match(/^\s*(-?[\d.]+deg)/) || [])[1] || null;
+  const parts = [];
+  let depth = 0, cur = '';
+  for (const ch of inner) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch;
+  }
+  parts.push(cur);
+  const stops = [];
+  for (const part of parts) {
+    const hex = (part.match(/#[0-9a-f]{6}/i) || [])[0];
+    if (!hex) continue;
+    const m = part.match(/(\d+(?:\.\d+)?)%/);
+    stops.push({ hex: hex.toLowerCase(), pos: m ? Number(m[1]) : null });
+  }
+  return { angle, stops };
+};
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const report = [];
 
   for (const [name, rel, locale, wantLang] of pages) {
+    if (ONLY && !ONLY.includes(name)) continue;
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, locale });
     const page = await context.newPage();
     const errors = [];
@@ -277,38 +322,163 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
       icons: [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')]
         .map((l) => l.getAttribute('href')),
       themeColor: document.head.querySelector('meta[name="theme-color"]')?.content || null,
+      // the header mark is the infall canvas painter (js/mark.js), not an inline
+      // SVG: the probe reads the canvas element and samples its painted pixels
       brandMark: (() => {
+        const cv = document.querySelector('.brand canvas.brand-mark') || document.querySelector('.brand canvas');
         const svg = document.querySelector('.brand svg');
-        if (!svg) return null;
-        // every element, not just path/circle: the poles are painted by <g fill> wrappers,
-        // so reading leaves only would report the neutral core and call the mark uncoloured
-        const shapes = [...svg.querySelectorAll('*')];
-        const colours = shapes.flatMap((x) => [x.getAttribute('stroke'), x.getAttribute('fill')])
-          .filter((c) => c && c !== 'none');
+        if (!cv) return svg ? { tag: 'svg', hasDataMark: false, w: 0, h: 0, lit: 0, blue: 0, red: 0 } : null;
+        const box = cv.getBoundingClientRect();
+        let lit = 0, blue = 0, red = 0;
+        try {
+          const g = cv.getContext('2d');
+          if (g && cv.width && cv.height) {
+            const d = g.getImageData(0, 0, cv.width, cv.height).data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i + 3] < 40) continue;
+              lit++;
+              if (d[i + 2] > d[i] + 24) blue++;
+              else if (d[i] > d[i + 2] + 24) red++;
+            }
+          }
+        } catch (e) { /* a tainted canvas is a failure the lit count will show */ }
         return {
-          colours: [...new Set(colours)],
-          carriesOldCyan: svg.outerHTML.includes('#00e5ff'),
-          box: svg.getAttribute('viewBox'),
+          tag: cv.tagName.toLowerCase(),
+          hasDataMark: cv.hasAttribute('data-mark'),
+          w: Math.round(box.width), h: Math.round(box.height),
+          backing: [cv.width, cv.height],
+          lit, blue, red,
         };
       })(),
       palette: (() => {
         const cs = getComputedStyle(document.documentElement);
-        const v = (k) => (cs.getPropertyValue(k) || '').trim();
-        // the gradient is specified as cyan → blue, so the hue of each stop is the check
-        const hueOf = (hex) => {
-          const h = hex.replace('#', '');
-          const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-          const mx = Math.max(...c), mn = Math.min(...c), d = mx - mn;
-          if (!d) return 0;
-          const hh = mx === c[0] ? 60 * (((c[1] - c[2]) / d) % 6)
-                   : mx === c[1] ? 60 * ((c[2] - c[0]) / d + 2)
-                   : 60 * ((c[0] - c[1]) / d + 4);
-          return Math.round((hh + 360) % 360);
+        const v = (k) => (cs.getPropertyValue(k) || '').trim().toLowerCase();
+        const paintEl = document.querySelector('.binary-text') || document.querySelector('.brand-name b') || document.querySelector('.holo-text');
+        return {
+          bg: v('--bg'), panel: v('--panel'), ink: v('--ink'), dim: v('--dim'),
+          line: v('--line'), line2: v('--line2'),
+          accent: v('--accent'), bright: v('--bright'),
+          hot: v('--hot'), hotInk: v('--hot-ink'),
+          holo: v('--hologlow'), binary: v('--binary'),
+          binaryPaint: paintEl ? getComputedStyle(paintEl).backgroundImage : null,
+          binaryPaintOn: paintEl ? (paintEl.className || paintEl.tagName.toLowerCase()) : null,
         };
-        const holo = v('--hologlow');
-        return { accent: v('--accent'), bright: v('--accent-bright'), ink: v('--accent-ink'),
-                 hot: v('--hot'), hotInk: v('--hot-ink'), holo,
-                 holoStops: (holo.match(/#[0-9a-f]{6}/gi) || []).map((x) => ({ hex: x.toLowerCase(), hue: hueOf(x) })) };
+      })(),
+      theme: (() => {
+        const q = (sel) => document.querySelector(sel);
+        const css = (sel, pe) => { const el = q(sel); return el ? getComputedStyle(el, pe || null) : null; };
+        const alpha = (v) => {
+          const m = String(v || '').match(/rgba?\(([^)]+)\)/);
+          if (!m) return 0;
+          const p = m[1].split(',').map(Number);
+          return p.length > 3 ? p[3] : 1;
+        };
+        const clear = (v) => alpha(v) === 0;
+        const painted = (c) => !!c && (c.backgroundImage !== 'none' || alpha(c.backgroundColor) > 0);
+        const img = (c) => (c && c.backgroundImage && c.backgroundImage !== 'none' ? c.backgroundImage : null);
+
+        // the one ground plate: body keeps an opaque --bg colour and a covered
+        // gradient (on body itself or its fixed ::before plate)
+        const bodyCS = getComputedStyle(document.body);
+        const bodyBefore = getComputedStyle(document.body, '::before');
+        const ground = { color: bodyCS.backgroundColor, img: img(bodyCS) || img(bodyBefore) };
+
+        const sections = ['.section-panel', '.section-carbon', '.case-head'].map((sel) => {
+          const c = css(sel);
+          return c ? { sel, clear: clear(c.backgroundColor) && !img(c) } : null;
+        }).filter(Boolean);
+
+        // button: chamfered rim + face inset 1px, no CSS border
+        const btn = q('.btn');
+        const btnCS = btn ? getComputedStyle(btn) : null;
+        const btnB = btn ? getComputedStyle(btn, '::before') : null;
+        const btnA = btn ? getComputedStyle(btn, '::after') : null;
+        const inset1 = (c) => !!c && c.content !== 'none' &&
+          [c.top, c.left, c.right, c.bottom].every((v) => Math.abs(parseFloat(v) - 1) < 0.5);
+        const button = btnCS ? {
+          border: [btnCS.borderTopWidth, btnCS.borderRightWidth, btnCS.borderBottomWidth, btnCS.borderLeftWidth],
+          clip: btnCS.clipPath,
+          layers: [painted(btnCS) ? 'self' : null, painted(btnB) ? '::before' : null, painted(btnA) ? '::after' : null].filter(Boolean),
+          faceInset: inset1(btnB) || inset1(btnA),
+          gradient: /gradient/.test([btnCS.backgroundImage, btnB.backgroundImage, btnA.backgroundImage].join(' ')),
+        } : null;
+
+        const hdr = css('.site-header');
+        const header = hdr ? {
+          position: hdr.position, top: hdr.top, z: parseInt(hdr.zIndex, 10) || 0,
+          backdrop: hdr.backdropFilter || hdr.webkitBackdropFilter || 'none',
+          bg: hdr.backgroundColor, alpha: alpha(hdr.backgroundColor),
+        } : null;
+
+        const navLink = q('#site-nav a:not([aria-current="page"])');
+        const ul = navLink ? getComputedStyle(navLink, '::after') : null;
+        const cur = q('#site-nav a[aria-current="page"]');
+        const curCS = cur ? getComputedStyle(cur) : null;
+        const curB = cur ? getComputedStyle(cur, '::before') : null;
+        const nav = navLink ? {
+          underline: img(ul),
+          underlineRest: ul.opacity,
+          hasCurrent: !!curCS,
+          curClip: curCS ? curCS.clipPath : null,
+          curFace: painted(curB) || painted(curCS),
+        } : null;
+
+        const lang = q('.lang');
+        const toggle = q('.nav-toggle');
+        const lBtns = lang ? [...lang.querySelectorAll('button')] : [];
+        const lOn = lang ? lang.querySelector('button[aria-pressed="true"]') : null;
+        const lOff = lang ? lang.querySelector('button[aria-pressed="false"]') : null;
+        const langCS = lang ? getComputedStyle(lang) : null;
+        const langInfo = lang ? {
+          inNav: !!(lang.closest('.nav') || lang.closest('#site-nav')),
+          beforeToggle: !!(toggle && (lang.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          cells: lBtns.length,
+          pressedFill: lOn ? painted(getComputedStyle(lOn)) : false,
+          distinct: !!(lOn && lOff && (getComputedStyle(lOn).backgroundImage !== getComputedStyle(lOff).backgroundImage
+            || getComputedStyle(lOn).backgroundColor !== getComputedStyle(lOff).backgroundColor)),
+          frame: !!langCS && (/polygon/.test(langCS.clipPath) || parseFloat(langCS.borderTopWidth) > 0 || parseFloat(langCS.borderTopLeftRadius) >= 4),
+        } : null;
+
+        const card = q('.card.ring') || q('.card');
+        const cardCS = card ? getComputedStyle(card) : null;
+        const cardB = card ? getComputedStyle(card, '::before') : null;
+        const cardA = card ? getComputedStyle(card, '::after') : null;
+        const thumb = card ? card.querySelector('.card-thumb') : null;
+        const cards = card && card.classList.contains('ring') ? {
+          rim: cardCS.backgroundColor, rimAlpha: alpha(cardCS.backgroundColor),
+          face: img(cardB), faceSpot: /radial-gradient/.test(img(cardB) || ''),
+          tube: img(cardA), tubeRest: parseFloat(cardA.opacity),
+          thumbGloss: thumb ? img(getComputedStyle(thumb, '::after')) : null,
+        } : null;
+
+        const chip = css('.chip');
+        const chipInfo = chip ? {
+          radius: [chip.borderTopLeftRadius, chip.borderTopRightRadius, chip.borderBottomRightRadius, chip.borderBottomLeftRadius],
+        } : null;
+
+        const footer = css('.site-footer');
+        const conduits = css('.conduits');
+        const footerInfo = footer ? {
+          position: footer.position, z: parseInt(footer.zIndex, 10) || 0,
+          conduitZ: conduits ? (parseInt(conduits.zIndex, 10) || 0) : null,
+        } : null;
+
+        const specs = css('.specs');
+        const caps = css('.caps');
+        const stats = css('.hero-stats');
+        const statB = css('.hero-stats b', '::after');
+        const heroBits = (specs || caps || stats) ? {
+          specs: specs ? specs.display : null,
+          caps: caps ? caps.display : null,
+          stats: stats ? stats.display : null,
+          statDividers: (() => {
+            const hs = q('.hero-stats');
+            return hs ? [...hs.children].filter((d) => parseFloat(getComputedStyle(d).borderLeftWidth) > 0).length : null;
+          })(),
+          statUnderline: painted(statB),
+        } : null;
+
+        return { ground, sections, button, header, nav, lang: langInfo, cards, chip: chipInfo, footer: footerInfo, hero: heroBits };
       })(),
       ambience: null,
       cyrillic: (() => {
@@ -375,9 +545,11 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
         }
         return [...new Set(out)].slice(0, 6);
       })(),
-      /* Every surface pair that broke contrast once: the label must BE the token for
-         that surface and must clear 4.5:1 on it. Pairs whose surface is painted by a
-         gradient are checked against the ring colour, which is the layer underneath. */
+      /* Every surface pair that broke contrast once: the label must BE one of the
+         tokens that surface carries and must clear 4.5:1 on it. Token names are the
+         theme-lab-a8 set (--bg --panel --ink --dim --line --line2 --accent --bright
+         --hot --hot-ink). .card-flag may legitimately be --hot-ink on the card face
+         or --hot inside .section-carbon; either is accepted against the card ground. */
       contrastPairs: (() => {
         const lum = (rgb) => {
           const s = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
@@ -394,30 +566,31 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
         };
         const ratio = (a, b) => Math.round(((Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)) * 100) / 100;
         const pairs = [
-          ['.case-head .lede', 'var(--text-on-dark-dim)', 'var(--carbon)'],
-          ['.case-head .chip', 'var(--text-on-dark-dim)', 'var(--carbon)'],
-          ['.case-head .kicker', 'var(--accent-bright)', 'var(--carbon)'],
-          ['.case-meta', 'var(--text-on-dark-dim)', 'var(--carbon)'],
-          ['.section-carbon .kicker', 'var(--accent-bright)', 'var(--carbon)'],
-          ['.holo.ring .footer-meta', 'var(--text-on-dark-dim)', 'var(--line-dark)'],
-          ['.holo.ring .chip:not(.chip-neon)', 'var(--text-on-dark-dim)', 'var(--line-dark)'],
-          ['.lab-controls button:not([aria-pressed="true"]):not([data-act])', 'var(--ink-dim)', 'var(--panel)'],
-          ['.card-flag', 'var(--hot-ink)', 'var(--line)'],
-          ['.chip-neon[data-filter]', 'var(--accent-ink)', 'var(--panel)'],
-          ['.holo.ring .chip-neon', 'var(--accent-bright)', 'var(--line-dark)'],
-          ['.section-carbon .chip-neon', 'var(--accent-bright)', 'var(--carbon)'],
-          ['.lab-badge', 'var(--text-on-dark-dim)', 'var(--carbon)'],
+          ['.case-head .lede', ['var(--dim)'], 'var(--bg)'],
+          ['.case-head .chip', ['var(--dim)'], 'var(--bg)'],
+          ['.case-head .kicker', ['var(--bright)'], 'var(--bg)'],
+          ['.case-meta', ['var(--dim)'], 'var(--bg)'],
+          ['.section-carbon .kicker', ['var(--bright)'], 'var(--bg)'],
+          ['.holo.ring .footer-meta', ['var(--dim)'], 'var(--line2)'],
+          ['.holo.ring .chip:not(.chip-neon)', ['var(--dim)'], 'var(--line2)'],
+          ['.lab-controls button:not([aria-pressed="true"]):not([data-act])', ['var(--dim)'], 'var(--panel)'],
+          ['.card-flag', ['var(--hot-ink)', 'var(--hot)'], 'var(--panel)'],
+          ['.chip-neon[data-filter]', ['var(--bright)'], 'var(--panel)'],
+          ['.holo.ring .chip-neon', ['var(--bright)'], 'var(--line2)'],
+          ['.section-carbon .chip-neon', ['var(--bright)'], 'var(--bg)'],
+          ['.lab-badge', ['var(--dim)'], 'var(--bg)'],
         ];
         const out = [];
-        for (const [sel, fgExpr, bgExpr] of pairs) {
+        for (const [sel, fgExprs, bgExpr] of pairs) {
           const el = document.querySelector(sel);
           if (!el) continue;
           const fg = toRgb(getComputedStyle(el).color);
           if (!fg) continue;
+          const accepts = fgExprs.map((e) => toRgb(e));
           out.push({
             sel,
             ratio: ratio(fg, toRgb(bgExpr)),
-            tokenOk: fg.join() === toRgb(fgExpr).join(),
+            tokenOk: accepts.some((a) => a && a.join() === fg.join()),
           });
         }
         return out;
@@ -438,15 +611,24 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
         const surface = (el) => {
           let n = el;
           while (n && n !== document.documentElement) {
+            // an opaque background-color at this node wins, even when the same node
+            // (or its pseudo) also carries a gradient: body paints --bg plus its
+            // plate, .hero paints --bg under its scrim
+            let gradient = false;
             for (const pe of ['::after', '::before', null]) {
               const cs = getComputedStyle(n, pe);
-              if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+              if (pe && cs.content === 'none') continue;
               const c = parse(cs.backgroundColor);
               if (c && c.a > 0.85) return c.rgb;
+              if (cs.backgroundImage && cs.backgroundImage !== 'none') gradient = true;
             }
+            // only a node painted by a transparent/translucent gradient layer is
+            // unscorable — a glass header or a Sunset card face cannot be told apart
+            // from the plate behind it by colour alone
+            if (gradient) return null;
             n = n.parentElement;
           }
-          return [11, 12, 16];
+          return [4, 6, 10];   // --bg #04060a, the one ground plate
         };
         const out = [];
         const seen = new Set();
@@ -474,6 +656,90 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
         return out.slice(0, 6);
       })(),
     }));
+
+    // theme interactions: the bar must hold when scrolled, a card must answer the
+    // pointer with its tube + spotlight + lift, and a button must light on hover
+    facts.themeHover = await page.evaluate(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const h = document.documentElement;
+      const prev = h.style.scrollBehavior;
+      h.style.scrollBehavior = 'auto';
+      const maxY = Math.max(0, h.scrollHeight - window.innerHeight);
+      window.scrollTo(0, Math.min(1200, maxY));
+      await wait(150);
+      const hdr = document.querySelector('.site-header');
+      const top = hdr ? Math.round(hdr.getBoundingClientRect().top) : null;
+      const scrolled = Math.round(window.scrollY);
+      window.scrollTo(0, 0);
+      h.style.scrollBehavior = prev;
+      await wait(80);
+      return { stickyTop: top, scrolled, scrollable: maxY > 100 };
+    });
+    const cardEl = await page.$('.card.ring');
+    if (cardEl) {
+      await cardEl.evaluate((el) => {
+        const h = document.documentElement, prev = h.style.scrollBehavior;
+        h.style.scrollBehavior = 'auto';
+        const r = el.getBoundingClientRect();
+        window.scrollTo(0, Math.max(0, r.top + window.scrollY - 200));
+        h.style.scrollBehavior = prev;
+      });
+      await page.waitForTimeout(350);
+      const cb = await cardEl.boundingBox();
+      if (cb) {
+        await page.mouse.move(cb.x + cb.width * 0.42, cb.y + cb.height * 0.42);
+        await page.waitForTimeout(550);
+        facts.cardHover = await cardEl.evaluate((el) => {
+          const cs = getComputedStyle(el), a = getComputedStyle(el, '::after'), b = getComputedStyle(el, '::before');
+          return {
+            spot: (cs.getPropertyValue('--spot') || '').trim(),
+            mx: (el.style.getPropertyValue('--mx') || '').trim(),
+            my: (el.style.getPropertyValue('--my') || '').trim(),
+            tubeOpacity: parseFloat(a.opacity),
+            face: b.backgroundImage,
+            transform: cs.transform,
+            filter: cs.filter,
+          };
+        });
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(500);
+        facts.cardAfter = await cardEl.evaluate((el) => {
+          const cs = getComputedStyle(el), a = getComputedStyle(el, '::after');
+          return { spot: (cs.getPropertyValue('--spot') || '').trim(), tubeOpacity: parseFloat(a.opacity) };
+        });
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(100);
+    }
+    const btnEl = await page.$('.btn');
+    if (btnEl) {
+      await btnEl.evaluate((el) => {
+        const h = document.documentElement, prev = h.style.scrollBehavior;
+        h.style.scrollBehavior = 'auto';
+        const r = el.getBoundingClientRect();
+        window.scrollTo(0, Math.max(0, r.top + window.scrollY - 200));
+        h.style.scrollBehavior = prev;
+      });
+      await page.waitForTimeout(350);
+      const snap = (el) => {
+        const cs = getComputedStyle(el), b = getComputedStyle(el, '::before'), a = getComputedStyle(el, '::after');
+        return { bg: cs.backgroundImage, color: cs.color, filter: cs.filter, face: b.backgroundImage, rim2: a.backgroundImage };
+      };
+      const rest = await btnEl.evaluate(snap);
+      const bb = await btnEl.boundingBox();
+      if (bb) {
+        await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
+        await page.waitForTimeout(500);
+        const hot = await btnEl.evaluate(snap);
+        await page.mouse.move(2, 2);
+        facts.btnHover = {
+          changed: rest.bg !== hot.bg || rest.face !== hot.face || rest.rim2 !== hot.rim2 || rest.filter !== hot.filter || rest.color !== hot.color,
+          filter: hot.filter,
+          bg: hot.bg,
+        };
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
 
     // prove the ambience reacts to the pointer instead of merely existing
     facts.ambience = await page.evaluate(async () => {
@@ -872,32 +1138,169 @@ const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.
     if (!fs.existsSync(path.join(ROOT, f))) failures.push(`missing icon file ${f}`);
   }
   const EXPECTED_ICONS = ['assets/emblem.svg', 'assets/favicon-32.png', 'assets/favicon-16.png', 'assets/apple-touch-icon.png'];
+
+  /* ---- the painter's palette lives in js/mark.js, not in the DOM ---- */
+  for (const c of ['#2f9bff', '#ff3d5e', '#8fd0ff', '#ff9ab0']) {
+    if (!MARK_SRC.toLowerCase().includes(c)) failures.push(`js/mark.js: header mark painter lacks the approved colour ${c}`);
+  }
+  for (const c of ['#2fb8ff', '#ff7059', '#00e5ff']) {
+    if (MARK_SRC.toLowerCase().includes(c)) failures.push(`js/mark.js: header mark painter still carries the old palette literal ${c}`);
+  }
+  if (!/@property\s+--spot\b/.test(CSS_SRC)) {
+    failures.push('css/main.css: @property --spot is not registered — the card spotlight would snap instead of fading');
+  }
+
   for (const r of report) {
     const f = r.facts;
     if (EXPECTED_ICONS.some((x) => !f.icons.includes(x))) failures.push(`${r.name}: icon links ${j(f.icons)}`);
-    if (f.themeColor !== '#0b0c10') failures.push(`${r.name}: theme-color ${j(f.themeColor)}`);
-    // one blue family and one red, and the blue-purple hologlow may not come back
-    if (f.palette.accent !== '#2fb8ff' || f.palette.hot !== '#ff7059') {
-      failures.push(`${r.name}: palette drifted — accent ${j(f.palette.accent)}, hot ${j(f.palette.hot)}`);
-    }
-    const stops = f.palette.holoStops;
-    if (stops.length < 2) failures.push(`${r.name}: the accent gradient has fewer than two colour stops`);
-    else {
-      if (stops.some((x) => x.hue > 232)) failures.push(`${r.name}: a gradient stop drifts violet — ${j(stops)}`);
-      if (!(stops[0].hue <= 196 && stops[stops.length - 1].hue >= 206)) {
-        failures.push(`${r.name}: the accent gradient is not cyan→blue — ${j(stops)}`);
+    if (f.themeColor !== THEME.bg) failures.push(`${r.name}: theme-color ${j(f.themeColor)} (expected ${THEME.bg})`);
+
+    /* ---- palette: exact theme-lab-a8 tokens, gradients, wordmark paint ---- */
+    const pal = f.palette;
+    for (const [k, want] of Object.entries(THEME)) {
+      if (pal[k] !== want) {
+        failures.push(`${r.name}: token --${k === 'hotInk' ? 'hot-ink' : k} is ${j(pal[k])}, expected ${want}`);
       }
     }
-    if (/00e5ff|7c4dff/i.test(f.palette.ink + f.palette.hotInk)) {
-      failures.push(`${r.name}: an ink token still holds a cyan/violet literal`);
-    }
-    if (!f.brandMark) failures.push(`${r.name}: no header mark`);
-    else {
-      if (f.brandMark.carriesOldCyan) failures.push(`${r.name}: the header mark still carries the old cyan`);
-      if (!f.brandMark.colours.includes('#2fb8ff') || !f.brandMark.colours.includes('#ff7059')) {
-        failures.push(`${r.name}: header mark colours ${j(f.brandMark.colours)}`);
+    for (const [k, v] of [['--hologlow', pal.holo], ['--binary', pal.binary]]) {
+      const g = gradProfile(v);
+      if (!g) { failures.push(`${r.name}: ${k} is not a linear-gradient — ${j(v)}`); continue; }
+      if (g.angle !== '90deg') failures.push(`${r.name}: ${k} angle is ${j(g.angle)}, expected 90deg`);
+      const got = g.stops.map((s) => s.hex);
+      if (got.length !== BINARY_STOPS.length || BINARY_STOPS.some((c, i) => got[i] !== c)) {
+        failures.push(`${r.name}: ${k} stops are ${j(got)}, expected ${BINARY_STOPS.join(' → ')}`);
+      } else {
+        const mid = g.stops[1];
+        if (mid.pos !== null && mid.pos !== 50) failures.push(`${r.name}: ${k} violet bridge sits at ${mid.pos}%, expected 50%`);
+        if (g.stops[0].pos) failures.push(`${r.name}: ${k} first stop starts at ${g.stops[0].pos}%`);
+        if (g.stops[2].pos !== null && g.stops[2].pos !== 100) failures.push(`${r.name}: ${k} last stop ends at ${g.stops[2].pos}%`);
       }
-      if (f.brandMark.box !== '0 0 24 24') failures.push(`${r.name}: header mark viewBox ${j(f.brandMark.box)}`);
+    }
+    const paint = pal.binaryPaint || '';
+    const pIdx = ['rgb(47, 155, 255)', 'rgb(124, 92, 255)', 'rgb(255, 61, 94)'].map((c) => paint.indexOf(c));
+    if (!paint || pIdx.some((i) => i < 0) || !(pIdx[0] < pIdx[1] && pIdx[1] < pIdx[2])) {
+      failures.push(`${r.name}: ${j(pal.binaryPaintOn || '.binary-text')} does not paint the blue→violet→red gradient — ${j(paint)}`);
+    }
+    if (/00e5ff|2fb8ff|ff7059/i.test([pal.ink, pal.dim, pal.hotInk, pal.accent, pal.bright, pal.hot, pal.holo, pal.binary].join(' '))) {
+      failures.push(`${r.name}: a palette token still holds an old cyan/hot literal`);
+    }
+
+    /* ---- header mark: canvas.brand-mark painted by js/mark.js ---- */
+    if (!f.brandMark) failures.push(`${r.name}: no header mark (expected canvas.brand-mark[data-mark] in .brand)`);
+    else {
+      const bm = f.brandMark;
+      if (bm.tag !== 'canvas' || !bm.hasDataMark) failures.push(`${r.name}: header mark is <${bm.tag}> data-mark=${bm.hasDataMark} (expected the canvas painter)`);
+      if (bm.w !== 30 || bm.h !== 30) failures.push(`${r.name}: header mark is ${bm.w}×${bm.h} (expected 30×30)`);
+      if (!(bm.lit > 20)) failures.push(`${r.name}: header mark canvas is blank (${bm.lit} painted pixel(s))`);
+      if (!(bm.blue > 0) || !(bm.red > 0)) failures.push(`${r.name}: header mark is not the two-pole mark (blue=${bm.blue}px red=${bm.red}px)`);
+    }
+
+    /* ---- theme-lab-a8 material contract ---- */
+    const th = f.theme;
+    if (!th) { failures.push(`${r.name}: no theme probe data`); continue; }
+
+    // one body ground plate (#04060a + glows/grid), transparent section plates
+    if (!/rgb\(4,\s*6,\s*10\)/.test(th.ground.color) || !th.ground.img) {
+      failures.push(`${r.name}: body ground is ${j(th.ground)} (expected --bg #04060a plus the glows/grid plate)`);
+    }
+    for (const s of th.sections) {
+      if (!s.clear) failures.push(`${r.name}: ${s.sel} still paints a plate — sections must be transparent over the body ground`);
+    }
+
+    // rebuilt buttons: chamfered rim + 1px-inset face, no CSS border
+    if (!th.button) failures.push(`${r.name}: no .btn found`);
+    else {
+      const b = th.button;
+      if (b.border.some((w) => parseFloat(w) !== 0)) failures.push(`${r.name}: .btn carries a CSS border ${j(b.border)} — the rim must be painted, not bordered`);
+      if (!/polygon/.test(b.clip || '')) failures.push(`${r.name}: .btn is not chamfered (clip-path ${j(b.clip)})`);
+      if (b.layers.length < 2) failures.push(`${r.name}: .btn paints ${b.layers.length} layer(s) ${j(b.layers)} (rim + face expected)`);
+      if (!b.faceInset) failures.push(`${r.name}: .btn face is not inset 1px behind the rim`);
+      if (!b.gradient) failures.push(`${r.name}: .btn has no gradient face`);
+      if (f.btnHover && !f.btnHover.changed) failures.push(`${r.name}: .btn has no hover state`);
+    }
+
+    // sticky glass header
+    if (!th.header) failures.push(`${r.name}: no .site-header`);
+    else {
+      const h = th.header;
+      if (h.position !== 'sticky' || h.top !== '0px') failures.push(`${r.name}: header is ${h.position}/${h.top} (expected sticky at top 0)`);
+      if (!/blur/.test(h.backdrop || '')) failures.push(`${r.name}: header is not glass (backdrop-filter ${j(h.backdrop)})`);
+      if (!(h.alpha > 0.4 && h.alpha < 1)) failures.push(`${r.name}: header tint alpha is ${h.alpha} (expected a translucent glass tint)`);
+      if (!(h.z >= 40)) failures.push(`${r.name}: header z-index ${h.z} (expected >= 40)`);
+      if (f.themeHover && (f.themeHover.stickyTop !== 0 || (f.themeHover.scrollable && !(f.themeHover.scrolled > 100)))) {
+        failures.push(`${r.name}: header does not hold at the top when scrolled (top=${f.themeHover.stickyTop}, scrollY=${f.themeHover.scrolled})`);
+      }
+    }
+
+    // nav: gradient underline + chamfered active chip
+    if (!th.nav) failures.push(`${r.name}: no #site-nav links`);
+    else {
+      const n = th.nav;
+      const ul = n.underline || '';
+      if (!/linear-gradient/.test(ul) || !/rgb\(47,\s*155,\s*255\)/.test(ul) || !/rgb\(255,\s*61,\s*94\)/.test(ul)) {
+        failures.push(`${r.name}: nav underline is ${j(ul)} (expected the --hologlow blue→violet→red gradient)`);
+      }
+      if (n.hasCurrent) {
+        if (!/polygon/.test(n.curClip || '')) failures.push(`${r.name}: active nav chip is not chamfered (clip-path ${j(n.curClip)})`);
+        if (!n.curFace) failures.push(`${r.name}: active nav chip has no painted face`);
+      }
+    }
+
+    // segmented .lang control outside the nav, before the toggle
+    if (!th.lang) failures.push(`${r.name}: no .lang switch`);
+    else {
+      const l = th.lang;
+      if (l.inNav) failures.push(`${r.name}: .lang sits inside the nav — it must be a sibling control outside it`);
+      if (!l.beforeToggle) failures.push(`${r.name}: .lang does not precede .nav-toggle in the header`);
+      if (l.cells !== 2) failures.push(`${r.name}: .lang has ${l.cells} cell(s) (segmented RU/EN expected)`);
+      if (!l.pressedFill) failures.push(`${r.name}: the pressed .lang cell is not filled`);
+      if (!l.distinct) failures.push(`${r.name}: the .lang cells do not read as a segmented control (pressed and idle look identical)`);
+      if (!l.frame) failures.push(`${r.name}: .lang has no frame`);
+    }
+
+    // chips: 6px radius
+    if (th.chip && th.chip.radius.some((x) => x !== '6px')) {
+      failures.push(`${r.name}: .chip radius is ${j(th.chip.radius)} (expected 6px on all corners)`);
+    }
+
+    // footer stacked above the conduit layer
+    if (!th.footer) failures.push(`${r.name}: no .site-footer`);
+    else {
+      const ft = th.footer;
+      if (ft.position === 'static') failures.push(`${r.name}: footer is static — it must stack above the conduit layer`);
+      if (!(ft.z >= 1)) failures.push(`${r.name}: footer z-index ${ft.z} (expected above the conduit layer)`);
+      if (ft.conduitZ !== null && !(ft.z > ft.conduitZ)) failures.push(`${r.name}: footer z-index ${ft.z} is not above the conduit layer (z=${ft.conduitZ})`);
+    }
+
+    // Sunset card material: hairline rim, layered face, hover tube + spotlight, gloss, lift
+    if (th.cards) {
+      const c = th.cards;
+      if (!(c.rimAlpha > 0)) failures.push(`${r.name}: card has no rim (background-color ${j(c.rim)})`);
+      if (!c.faceSpot) failures.push(`${r.name}: card face has no pointer spotlight radial-gradient`);
+      if (!/linear-gradient/.test(c.face || '')) failures.push(`${r.name}: card face is not a layered dark gradient`);
+      if (!/linear-gradient/.test(c.tube || '')) failures.push(`${r.name}: card hover tube is ${j(c.tube)} (expected a gradient ring)`);
+      if (!(c.tubeRest <= 0.1)) failures.push(`${r.name}: card hover tube is visible at rest (opacity ${c.tubeRest})`);
+      if (c.thumbGloss !== null && !/linear-gradient/.test(c.thumbGloss || '')) failures.push(`${r.name}: card thumb has no gloss sweep`);
+      if (f.cardHover) {
+        const hv = f.cardHover;
+        if (!(hv.tubeOpacity > 0.5)) failures.push(`${r.name}: card hover does not light the gradient tube (opacity ${hv.tubeOpacity})`);
+        if (!(parseFloat(hv.spot) >= 0.9)) failures.push(`${r.name}: card hover does not raise --spot (${j(hv.spot)})`);
+        if (!/radial-gradient/.test(hv.face || '')) failures.push(`${r.name}: card face lost its spotlight while hovered`);
+        if (hv.transform === 'none') failures.push(`${r.name}: card does not lift on hover`);
+        if (!/drop-shadow/.test(hv.filter || '')) failures.push(`${r.name}: card hover has no glow/shadow`);
+        if (!hv.mx || !hv.my) failures.push(`${r.name}: card pointer spotlight did not track the cursor (--mx ${j(hv.mx)}, --my ${j(hv.my)})`);
+        if (f.cardAfter && f.cardAfter.tubeOpacity > 0.1) failures.push(`${r.name}: card tube stays lit after the pointer leaves`);
+      }
+    }
+
+    // hero extras (.specs, .caps, .hero-stats) must be styled, not unknown classes
+    if (th.hero) {
+      const hb = th.hero;
+      if (hb.specs === 'block') failures.push(`${r.name}: .specs has no layout rule (display block)`);
+      if (hb.caps === 'block') failures.push(`${r.name}: .caps has no layout rule (display block)`);
+      if (hb.stats !== 'grid') failures.push(`${r.name}: .hero-stats display ${j(hb.stats)} (expected a grid with dividers)`);
+      if (!(hb.statDividers >= 1)) failures.push(`${r.name}: .hero-stats has no dividers`);
+      if (!hb.statUnderline) failures.push(`${r.name}: .hero-stats b lacks the accent underline`);
     }
   }
 
