@@ -649,13 +649,12 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   background-image: linear-gradient(118deg, #2f9bff 0%, #64bcff 28%, #ff5a6e 62%, #ff3d5e 100%) !important;
 }
 .card:hover h3, .card:focus-visible h3 { text-shadow: 0 0 18px rgba(47, 155, 255, 0.35); }
-/* the hex stays top-left; the labels keep to its right and wrap inside themselves
-   (shelf name over flag) when the card is too narrow to hold both on one line —
-   the 2-column grid at 640px and the 3-column grid at 900px are ~290 and ~269px cards */
-.card-top { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 0.4rem 0.6rem; }
-/* the card's hex glyph is structure, not accent: coloured, it made three competing
-   colours in one card row (glyph, flag, chips) */
-.card-hex { width: 26px; height: 26px; color: var(--dim); }
+/* the card's top row carries only the card's labels: the shelf chip anchors the
+   left edge (aligned with the title below), the featured flag sits at the right
+   of the same row. .card-labels wraps inside itself (shelf over flag) when the
+   card is too narrow to hold both on one line — the 2-column grid at 640px and
+   the 3-column grid at 900px are ~290 and ~269px cards */
+.card-top { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 0.4rem 0.6rem; }
 .card h3 { margin: 0; }
 .card p { margin: 0; color: var(--dim); font-size: 0.94rem; }
 .card .chips { margin-top: auto; padding-top: 0.6rem; }
@@ -670,7 +669,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 /* the card's taxonomy label: the shelf the case sits on, so a visitor learns the
    four directions from the front page. Accent ink, not the fill blue — the fill is
    only 3.62:1 as small text on the card. */
-.card-labels { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.3rem; margin-left: auto; min-width: 0; }
+.card-labels { display: flex; flex: 1 1 auto; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.3rem 0.6rem; min-width: 0; }
 .card-cat {
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--bright);
@@ -768,7 +767,6 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 }
 
 .section-carbon .card { color: var(--ink); }
-.section-carbon .card-hex { color: var(--dim); }
 .section-carbon .card p { color: var(--dim); }
 .section-carbon .card-flag { color: var(--hot); }
 

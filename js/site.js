@@ -306,7 +306,6 @@
       <a class="card clip ring reveal" href="case.html?project=${encodeURIComponent(c.id)}" style="transition-delay:${Math.min(index * 60, 360)}ms">
         ${thumb}
         <div class="card-top">
-          <svg class="card-hex" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 7v10l-9 5.4L3 17V7z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.4 16.8 9v5.2L12 16.9l-4.8-2.7V9z" fill="currentColor" opacity=".45"/></svg>
           <span class="card-labels">${categoryChip(c.category, 'card-cat')}${flag}</span>
         </div>
         <h3>${escapeHtml(title)}</h3>
