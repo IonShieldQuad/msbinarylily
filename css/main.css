@@ -575,6 +575,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   --clip: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   position: relative;
   display: flex; flex-direction: column; gap: 0.7rem;
+  min-width: 0;   /* a grid item's auto minimum would otherwise widen its 1fr track */
   padding: 1.3rem 1.3rem 1.5rem;
   text-decoration: none;
   color: inherit;
@@ -613,13 +614,19 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 }
 .card.ring:hover::after, .card.ring:focus-visible::after, .card.ring:focus-within::after { opacity: 0.92; }
 .card:hover h3, .card:focus-visible h3 { text-shadow: 0 0 18px rgba(47, 155, 255, 0.35); }
-.card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+/* the hex stays top-left; the labels keep to its right and wrap inside themselves
+   (shelf name over flag) when the card is too narrow to hold both on one line —
+   the 2-column grid at 640px and the 3-column grid at 900px are ~290 and ~269px cards */
+.card-top { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 0.4rem 0.6rem; }
 /* the card's hex glyph is structure, not accent: coloured, it made three competing
    colours in one card row (glyph, flag, chips) */
 .card-hex { width: 26px; height: 26px; color: var(--dim); }
 .card h3 { margin: 0; }
 .card p { margin: 0; color: var(--dim); font-size: 0.94rem; }
 .card .chips { margin-top: auto; padding-top: 0.6rem; }
+/* a long stack chip ("custom 32-bit ISA + assembly") is wider than a 3-column
+   card at 900px: let it wrap inside the card instead of spilling past the rim */
+.card .chip { white-space: normal; max-width: 100%; }
 .card-flag {
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--hot-ink);
@@ -628,7 +635,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 /* the card's taxonomy label: the shelf the case sits on, so a visitor learns the
    four directions from the front page. Accent ink, not the fill blue — the fill is
    only 3.62:1 as small text on the card. */
-.card-labels { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+.card-labels { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.3rem; margin-left: auto; min-width: 0; }
 .card-cat {
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--bright);
@@ -789,6 +796,10 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .prose code {
   font-family: var(--font-mono); font-size: 0.86em;
   background: rgba(47, 155, 255, 0.1); padding: 0.1em 0.35em;
+  /* a dotted identifier in running text ("sender.min_delay_between_sends") is
+     one unbreakable token wider than a 320px column: break it, don't push the
+     page sideways. `anywhere` (not break-word) also lowers its min-content width. */
+  overflow-wrap: anywhere;
 }
 .prose h4 { font-family: var(--font-display); margin: 1.4rem 0 0.5rem; }
 
@@ -1019,12 +1030,15 @@ main > :not(.conduits) { position: relative; z-index: 1; }
 
 /* ------------------------------------------------------------ responsive -- */
 @media (min-width: 640px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  /* minmax(0, 1fr): a bare 1fr floors the track at its content's min-content
+     width, so one card with a long chip or shelf label widened the whole grid
+     past .wrap (6px sideways at 900px on index.html) */
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
 }
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: 1.35fr 1fr; align-items: center; }
-  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .case-body { grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr); align-items: start; }
   .case-side { position: sticky; top: calc(var(--header-h) + 1.2rem); display: grid; gap: 1.2rem; }
 }
