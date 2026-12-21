@@ -234,12 +234,15 @@
     /* The scrim lives *here*, not in a layer above the canvas: it darkens the
        plate and the facet colours, while the seams — drawn last, additively —
        stay at full brightness exactly where the copy sits. Same profile as
-       .hero::after in css/main.css, so ?static and the live canvas agree. */
+       .hero::after in css/main.css, so ?static and the live canvas agree:
+       dense past the text block (t 0..0.63), then opening so the right third
+       keeps the plate and the current. */
     const SC=[11,12,16];
-    const SC_STOPS=[[0,.95],[.30,.88],[.46,.72],[.64,.34],[.80,.08],[.90,0],[1,0]];
+    const SC_STOPS=[[0,.96],[.34,.93],[.52,.88],[.63,.80],[.72,.56],[.80,.24],[.89,.05],[1,0]];
+    const MOBILE_STOPS=[[0,.84],[.55,.88],[1,.90]];
     const scrimLine=(()=>{
       if(!inHero) return null;                       // the laboratory stage has no scrim
-      if(S.W<900) return {x0:0,y0:0,dx:0,dy:1,L:S.H,stops:[[0,.62],[1,.82]]};
+      if(S.W<900) return {x0:0,y0:0,dx:0,dy:1,L:S.H,stops:MOBILE_STOPS};
       const a=100*Math.PI/180;                       // css 100deg
       const L=Math.abs(S.W*Math.sin(a))+Math.abs(S.H*Math.cos(a));
       const dx=Math.sin(a), dy=-Math.cos(a);
@@ -258,11 +261,52 @@
       }
       return stops[stops.length-1][1];
     };
+    /* The artwork's own feathered dark pocket, measured from the live layout so
+       the plate layer darkens exactly where the lily sits (and nowhere the copy
+       does not already cover). Radii and stops mirror .hero-visual-halo in
+       css/main.css: inset -16% / -26% gives rx 0.66 / ry 0.76 of the box, and
+       PK_STOPS are the halo's gradient stops. Baked into the plate — the seams
+       are still drawn on top at full brightness. */
+    const PK_STOPS=[[0,.86],[.50,.82],[.72,.62],[.88,.26],[1,0]];
+    const pocket=(()=>{
+      if(!inHero) return null;
+      const art=document.querySelector('.hero-visual');
+      if(!art) return null;
+      const cr=canvas.getBoundingClientRect(), ar=art.getBoundingClientRect();
+      if(ar.width<2||ar.height<2) return null;
+      return {cx:ar.left+ar.width*.5-cr.left, cy:ar.top+ar.height*.5-cr.top,
+              rx:ar.width*.66, ry:ar.height*.76};
+    })();
+    const pocketA=(x,y)=>{
+      if(!pocket) return 0;
+      const dx=(x-pocket.cx)/pocket.rx, dy=(y-pocket.cy)/pocket.ry;
+      const rr=Math.hypot(dx,dy);
+      if(rr>=1) return 0;
+      for(let i=1;i<PK_STOPS.length;i++){
+        if(rr<=PK_STOPS[i][0]){
+          const k=(rr-PK_STOPS[i-1][0])/((PK_STOPS[i][0]-PK_STOPS[i-1][0])||1);
+          return PK_STOPS[i-1][1]+(PK_STOPS[i][1]-PK_STOPS[i-1][1])*k;
+        }
+      }
+      return 0;
+    };
+    /* the two darkenings multiply, as two stacked gradients in CSS would */
+    const darkA=(x,y)=>1-(1-scrimA(x,y))*(1-pocketA(x,y));
     if(scrimLine){
       const sg=pg.createLinearGradient(scrimLine.x0,scrimLine.y0,
         scrimLine.x0+scrimLine.dx*scrimLine.L, scrimLine.y0+scrimLine.dy*scrimLine.L);
       for(const st of scrimLine.stops) sg.addColorStop(st[0],`rgba(${SC[0]},${SC[1]},${SC[2]},${st[1]})`);
       pg.fillStyle=sg; pg.fillRect(0,0,S.W,S.H);
+    }
+    if(pocket){
+      pg.save();
+      pg.translate(pocket.cx,pocket.cy);
+      pg.scale(1,pocket.ry/pocket.rx);
+      const pgd=pg.createRadialGradient(0,0,0, 0,0,pocket.rx);
+      for(const st of PK_STOPS) pgd.addColorStop(st[0],`rgba(${SC[0]},${SC[1]},${SC[2]},${st[1]})`);
+      pg.fillStyle=pgd;
+      pg.fillRect(-pocket.rx,-pocket.rx,pocket.rx*2,pocket.rx*2);
+      pg.restore();
     }
 
     /* one baked layer, so the frame costs a single blit */
@@ -279,7 +323,7 @@
       for(let i=0;i<count;i++){
         const t=tiles[(relightAt++)%tiles.length];
         const dit=dither(t);
-        const k=scrimA(t.cx,t.cy);                   // the facet is baked dark where the copy is
+        const k=darkA(t.cx,t.cy);                    // the facet is baked dark where the copy/mark sits
         const row=pal;
         for(const f of t.facets){
           const lv=clamp((f.n[0]*L[0]+f.n[1]*L[1]+f.n[2]*L[2]-.34)/.58+dit,0,1);
@@ -680,6 +724,10 @@
   });
 
   boot();
+  /* the artwork's intrinsic ratio arrives with the image (its width/height attrs
+     are stale), so the pocket ellipse measured at boot can be off until then */
+  const heroLogo=hero.querySelector('.hero-logo');
+  if(heroLogo&&!heroLogo.complete) heroLogo.addEventListener('load',()=>boot(),{once:true});
   lastFrame=performance.now();
   raf=requestAnimationFrame(loop);
 

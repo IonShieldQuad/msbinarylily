@@ -304,7 +304,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   position: relative; isolation: isolate;
   font-family: var(--font-mono);
   font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
-  text-decoration: none; color: var(--dim);
+  text-decoration: none; color: var(--dim); white-space: nowrap;
   padding: 9px 11px; border-radius: 8px;
   transition: color 0.18s var(--ease), background 0.18s var(--ease), text-shadow 0.18s var(--ease);
 }
@@ -402,12 +402,19 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
    emblem show through. pointer-events:none keeps the canvas interactive. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  /* dense past the text block (t 0..0.63) and only then opening, so the copy's
+     right edge and the stats/caps rows sit on the same dark field as the
+     headline; the right third stays open for the plate and the current.
+     Stops mirror SC_STOPS in js/ambient.js (the live canvas paints this same
+     ramp into its plate layer, under the seams). */
   background: linear-gradient(100deg,
-    rgba(5, 7, 12, 0.95) 0%, rgba(5, 7, 12, 0.88) 30%, rgba(5, 7, 12, 0.72) 46%,
-    rgba(5, 7, 12, 0.34) 64%, rgba(5, 7, 12, 0.08) 80%, rgba(5, 7, 12, 0) 90%);
+    rgba(5, 7, 12, 0.96) 0%, rgba(5, 7, 12, 0.93) 34%, rgba(5, 7, 12, 0.88) 52%,
+    rgba(5, 7, 12, 0.80) 63%, rgba(5, 7, 12, 0.56) 72%, rgba(5, 7, 12, 0.24) 80%,
+    rgba(5, 7, 12, 0.05) 89%, rgba(5, 7, 12, 0) 100%);
 }
 /* A scrim cannot guarantee contrast over a moving, faceted plate (measured: the
-   plate still peaks near p99 90 under the copy), so the glyphs keep a dark edge — a
+   plate alone still peaks near p99 27 under the copy, and a lit seam crossing the
+   text is still full brightness), so the glyphs keep a dark edge — a
    HARD one. Any blur reads as fog on the plate, and the old 6px/14px/26px layers
    turned the copy into a smudge, so there is no blur radius at all: one pixel of
    offset, recoloured to the plate's blue-black rather than to a neutral black. */
@@ -425,7 +432,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 }
 @media (max-width: 899px) {
   .hero::after {
-    background: linear-gradient(180deg, rgba(5, 7, 12, 0.62) 0%, rgba(5, 7, 12, 0.82) 100%);
+    background: linear-gradient(180deg, rgba(5, 7, 12, 0.84) 0%, rgba(5, 7, 12, 0.88) 55%, rgba(5, 7, 12, 0.90) 100%);
   }
 }
 /* while the ambience is live it paints the same scrim into its plate layer,
@@ -446,6 +453,9 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   opacity: 1;
 }
 .hero > .wrap { position: relative; z-index: 1; }
+/* the copy column sits above the artwork's halo feather, so the pocket can
+   reach past the visual box without veiling the right ends of the text lines */
+.hero-copy { position: relative; z-index: 1; }
 .hero-grid { display: grid; gap: var(--gap); }
 .hero h1 {
   font-family: var(--font-tech);
@@ -476,7 +486,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .caps-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
 .caps-k {
   flex: none; min-width: 3.75rem; /* 60px, matching theme-lab-a8; 4.9rem wrapped the models row at 900-1440 */
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; line-height: 1;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot-ink);
 }
 .caps-row em {
@@ -513,7 +523,9 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   color: var(--ink);
 }
 .hero-stats i {
-  font-family: var(--font-body); font-style: normal; font-size: 0.75rem; line-height: 1.25;
+  /* the 12px sublines are the smallest copy on the page: Inter 500 gives the
+     strokes enough weight to stay crisp at line ends over the moving plate */
+  font-family: var(--font-body); font-style: normal; font-size: 0.75rem; font-weight: 500; line-height: 1.25;
   color: var(--dim);
 }
 @media (min-width: 900px) {
@@ -531,9 +543,15 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
   margin-top: 0.6rem;
 }
 .hero-visual-halo {
-  position: absolute; inset: -22% -14%;
+  /* The pocket now covers the WHOLE artwork, not just its core: the old stops
+     reached zero at 72% of the ellipse, exactly where the outer petals and fine
+     lines sit, so they sat on the raw plate. Insets and stops mirror the pocket
+     ellipse baked into js/ambient.js (rx 0.66 / ry 0.76 of the visual box). */
+  position: absolute; inset: -26% -16%;
   border-radius: 50%;
-  background: radial-gradient(ellipse 50% 46% at 50% 50%, #05070c 0%, #05070c 30%, rgba(5, 7, 12, 0.6) 52%, rgba(5, 7, 12, 0) 72%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%,
+    rgba(5, 7, 12, 0.86) 0%, rgba(5, 7, 12, 0.82) 50%, rgba(5, 7, 12, 0.62) 72%,
+    rgba(5, 7, 12, 0.26) 88%, rgba(5, 7, 12, 0) 100%);
   filter: blur(18px);
   pointer-events: none;
 }
@@ -736,17 +754,25 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .section-carbon .card-flag { color: var(--hot); }
 
 /* the card thumbnail is the case's own visual, bled to the card edge (the card's
-   padding is 1.3rem 1.3rem 1.5rem). A fixed 16:10 box means the grid never
-   reflows when a screenshot of a different height loads. */
+   padding is 1.3rem 1.3rem 1.5rem), stopping 1px short of it on top/left/right:
+   that 1px is the card's own rgba(255,255,255,.14) rim showing through, so the
+   hairline outline stays continuous around the thumbnail zone (it used to be
+   painted over and the card's border broke at both sides of the image). A fixed
+   16:10 box means the grid never reflows when a screenshot of a different height
+   loads. */
 .card-thumb {
   position: relative;
-  margin: -1.3rem -1.3rem 0;
+  margin: calc(-1.3rem + 1px) calc(-1.3rem + 1px) 0;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
   aspect-ratio: 16 / 10;
   overflow: hidden;
 }
-.card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease); }
+/* contain, not cover: the 16:10 box cut 40–53% of the width off the wide
+   screenshots (compression 1440x422, n8n 640x223, ai-agents 1440x541) and took
+   headings out mid-word. Top-aligned so the box's bottom fade (::after) never
+   crosses the letterboxed image. */
+.card-thumb img { width: 100%; height: 100%; object-fit: contain; object-position: top center; transition: transform 0.6s var(--ease); }
 .card:hover .card-thumb img, .card:focus-visible .card-thumb img { transform: scale(1.035); }
 /* a one-line gloss across the top of the screenshot and a floor fade, so the
    image sits into the card face instead of stopping on a bright edge */
@@ -765,10 +791,16 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 
 /* --------------------------------------------------------------- holo block -- */
 .holo {
-  --ring-color: var(--line2);
+  /* the rim hairline lifted a step: the plate below is darker than --line2 */
+  --ring-color: rgba(143, 208, 255, 0.30);
+  /* The tints sit on an opaque --panel layer instead of on the ring colour.
+     Stacked on --line2 they landed at rgb(45,60,89), where the panel copy
+     (--dim) measured 3.8:1. Dark base + lighter tints keep the blue glow and
+     put --dim at 5.1:1 even on the brightest scanline of the bright corner. */
   --ring-surface:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
-    linear-gradient(150deg, rgba(47, 155, 255, 0.20), rgba(255, 61, 94, 0.07));
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
+    linear-gradient(150deg, rgba(47, 155, 255, 0.13), rgba(255, 61, 94, 0.05)),
+    linear-gradient(var(--panel), var(--panel));
   position: relative;
   padding: clamp(1.1rem, 3vw, 1.8rem);
   backdrop-filter: blur(6px);
@@ -780,6 +812,9 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .holo.ring { color: var(--ink); }
 .holo.ring .kicker, .holo.ring .lede, .holo.ring .footer-meta, .holo.ring p { color: var(--dim); }
 .holo.ring .chip { color: var(--dim); }
+/* a --line2 outline disappeared into the tinted plate (1.13:1); the muted chips
+   take a pale accent hairline (3.4:1 on the plate) instead */
+.holo.ring .chip:not(.chip-neon) { border-color: rgba(143, 208, 255, 0.48); }
 .holo.ring .chip-neon { color: var(--bright); }
 
 /* ------------------------------------------------------------------- lists -- */
@@ -1045,8 +1080,13 @@ main > :not(.conduits) { position: relative; z-index: 1; }
 @media (max-width: 899px) {
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { justify-content: center; }
-  /* header on a phone: brand · language · menu; the drawer is absolutely placed
-     under the bar, so its flex order only matters for the hidden node */
+}
+/* header on a tablet or phone: brand · language · menu. The desktop nav row needs
+   903px (brand 168 + nav 619 + lang 84 + two 1rem gaps), so from 900 to 959 the
+   row only fitted by shrinking the brand and wrapping "обо мне" onto two lines;
+   the collapsed меню toggle is used there instead. The drawer is absolutely
+   placed under the bar, so its flex order only matters for the hidden node. */
+@media (max-width: 959px) {
   .lang { margin-left: auto; order: 2; }
   .nav-toggle { order: 3; display: block; }
   .nav {
