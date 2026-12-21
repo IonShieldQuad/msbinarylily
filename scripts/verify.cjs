@@ -1090,20 +1090,26 @@ const gradProfile = (s) => {
     if (tail !== 'contact.html') failures.push(`${rel}: footer link row ends with ${j(tail)} — every page must end it with contact.html`);
   }
 
-  /* Prices are repeated on purpose — once in the strip under the services lede, once
-     on each package card, once in the teaser on the index — so the acceptance rule is
-     "the figures agree everywhere they appear", not "a figure appears once". Read
-     every span.price-num[data-price] out of both files, and refuse any ₽ that escaped
-     such a span: a price in prose is exactly how the old notice drifted to a figure
-     no package carried. */
+  /* The site sells one hourly rate, not three package floors (2026-12-21). The figure
+     is repeated on purpose — services.html and the services teaser on index.html — so
+     the acceptance rule is "the pages agree, and the number lives only in a price
+     span". Read every span.price-num[data-price] with its data-ru/data-en pair out of
+     both files, and refuse any ₽ that escaped such a span: a price in prose is exactly
+     how the old notice drifted to a figure no card carried. RU is the source
+     ("1 000 ₽/час"); the EN pair is a round USD approximation, not a conversion, so
+     the two languages differ by design and both are asserted here. */
   const priceMap = (rel) => {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     const amounts = {};
-    for (const m of html.matchAll(/<span class="price-num" data-price="([^"]+)">([^<]+)<\/span>/g)) {
-      const key = m[1], amount = m[2].trim();
-      amounts[key] = [...new Set([...(amounts[key] || []), amount])];
+    const SPAN = /<span class="price-num" data-price="([^"]+)"([^>]*)>([^<]+)<\/span>/g;
+    for (const m of html.matchAll(SPAN)) {
+      const key = m[1], text = m[3].trim();
+      const ru = (m[2].match(/data-ru="([^"]*)"/) || [null, text])[1];
+      const en = (m[2].match(/data-en="([^"]*)"/) || [null, null])[1];
+      const list = (amounts[key] = amounts[key] || []);
+      if (!list.some((e) => e.ru === ru && e.en === en)) list.push({ ru, en, text });
     }
-    const stripped = html.replace(/<span class="price-num" data-price="[^"]+">[^<]+<\/span>/g, '');
+    const stripped = html.replace(/<span class="price-num" data-price="[^"]+"[^>]*>[^<]+<\/span>/g, '');
     return {
       amounts,
       figures: (html.match(/class="price-num"/g) || []).length,
@@ -1113,23 +1119,26 @@ const gradProfile = (s) => {
   };
   const priceSurfaces = { 'services.html': priceMap('services.html'), 'index.html': priceMap('index.html') };
   const offeredKeys = Object.keys(priceSurfaces['services.html'].amounts);
-  if (offeredKeys.length < 2) failures.push(`services.html prices ${offeredKeys.length} package(s) — at least 2 expected`);
+  if (offeredKeys.length !== 1) failures.push(`services.html quotes ${offeredKeys.length} price(s) — the site sells one hourly rate`);
   for (const [rel, p] of Object.entries(priceSurfaces)) {
     if (p.leftovers) failures.push(`${rel}: ${p.leftovers} ₽ figure(s) outside a data-price span`);
     if (p.froms !== p.figures) failures.push(`${rel}: ${p.figures} price(s) but ${p.froms} "от"/"from" labels`);
-    for (const [key, vals] of Object.entries(p.amounts)) {
-      if (vals.length > 1) failures.push(`${rel}: the "${key}" package is quoted as ${j(vals)} on the same page`);
-      if (!/^\d{1,3}( \d{3})* ₽$/.test(vals[0])) failures.push(`${rel}: price "${key}" is not a "N ₽" figure — ${j(vals[0])}`);
+    for (const [key, list] of Object.entries(p.amounts)) {
+      if (list.length > 1) failures.push(`${rel}: the "${key}" price is quoted as ${j(list.map((e) => e.ru))} on the same page`);
+      const { ru, en } = list[0];
+      if (!/^\d{1,3}( \d{3})* ₽\/час$/.test(ru)) failures.push(`${rel}: price "${key}" is not an hourly "N ₽/час" figure — ${j(ru)}`);
+      if (!en) failures.push(`${rel}: price "${key}" has no data-en USD pair`);
+      else if (!/^\$\d+(\/\w+)?$/.test(en)) failures.push(`${rel}: price "${key}" EN is not a plain USD figure — ${j(en)}`);
     }
   }
   for (const key of offeredKeys) {
     const a = priceSurfaces['services.html'].amounts[key][0];
     const b = (priceSurfaces['index.html'].amounts[key] || [])[0];
-    if (b === undefined) failures.push(`index.html does not quote the "${key}" package`);
-    else if (b !== a) failures.push(`price "${key}" disagrees: services.html ${j(a)} vs index.html ${j(b)}`);
+    if (!b) failures.push(`index.html does not quote the "${key}" price`);
+    else if (b.ru !== a.ru || b.en !== a.en) failures.push(`price "${key}" disagrees: services.html ${j([a.ru, a.en])} vs index.html ${j([b.ru, b.en])}`);
   }
   for (const key of Object.keys(priceSurfaces['index.html'].amounts)) {
-    if (!offeredKeys.includes(key)) failures.push(`index.html quotes a "${key}" package services.html does not offer`);
+    if (!offeredKeys.includes(key)) failures.push(`index.html quotes a "${key}" price services.html does not offer`);
   }
 
   // the icon files must exist on disk, since a 404 favicon is silent in a browser

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" data-title-ru="Услуги — MsBinaryLily" data-title-en="Services — MsBinaryLily" data-desc-ru="Телеграм-боты, автоматизация процессов и лендинги под ключ: что входит, сроки, цены «от». Удалённо." data-desc-en="Telegram bots, process automation and landing pages end to end: what is included, timelines, starting prices. Remote.">
+<html lang="ru" data-title-ru="Услуги — MsBinaryLily" data-title-en="Services — MsBinaryLily" data-desc-ru="Телеграм-боты, автоматизация процессов и лендинги под ключ: что входит, сроки, почасовая ставка. Удалённо." data-desc-en="Telegram bots, process automation and landing pages end to end: what is included, timelines, hourly rate. Remote.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Услуги — MsBinaryLily</title>
-<meta name="description" content="Телеграм-боты, автоматизация процессов и лендинги под ключ: что входит, сроки, цены «от». Удалённо.">
+<meta name="description" content="Телеграм-боты, автоматизация процессов и лендинги под ключ: что входит, сроки, почасовая ставка. Удалённо.">
 <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
@@ -49,17 +49,21 @@
       <h1 class="page-title" data-ru="Бот, автоматизация или сайт — от задачи до работающего результата" data-en="A bot, an automation or a site — from the task to something that runs">Бот, автоматизация или сайт — от задачи до работающего результата</h1>
       <p class="lede" data-ru="Беру задачи, где нужен работающий результат, а не презентация: телеграм-боты, автоматизация процессов и лендинги. Черновую работу ведёт рой AI-агентов на frontier- и локальных моделях, приёмка моя: запускаю, ломаю, читаю диффы. Свой продукт — MediaArchive, локальный архив для чтения с 784 тестами — разрабатываю так же." data-en="I take work that has to end in something running, not a deck: Telegram bots, process automation and landing pages. A swarm of AI agents on frontier and local models writes the bulk of it; the acceptance check is mine — I run it, break it, read the diffs. My own product, MediaArchive, a local read-later archive with 784 tests, is built the same way.">Беру задачи, где нужен работающий результат, а не презентация: телеграм-боты, автоматизация процессов и лендинги. Черновую работу ведёт рой AI-агентов на frontier- и локальных моделях, приёмка моя: запускаю, ломаю, читаю диффы. Свой продукт — MediaArchive, локальный архив для чтения с 784 тестами — разрабатываю так же.</p>
 
-      <!-- PRICES: every figure on the site lives in a span.price-num[data-price].
-           The three keys (bot, automation, landing) appear twice on this page — the
-           strip and the package card — and once in the teaser on index.html, so one
-           change means editing those five amounts. scripts/verify.cjs reads them from
-           both files and fails on any disagreement, and it also fails on a ruble sign in prose
-           that escaped a data-price span, which is how prices used to drift. -->
-      <div class="price-strip">
-        <span class="price-strip-label" data-ru="пакеты и цены" data-en="packages and prices">пакеты и цены</span>
-        <a class="price-strip-item" href="#service-bot"><span data-ru="бот" data-en="bot">бот</span> <span class="price-from" data-ru="от" data-en="from">от</span> <span class="price-num" data-price="bot">5 000 ₽</span></a>
-        <a class="price-strip-item" href="#service-automation"><span data-ru="автоматизация" data-en="automation">автоматизация</span> <span class="price-from" data-ru="от" data-en="from">от</span> <span class="price-num" data-price="automation">5 000 ₽</span></a>
-        <a class="price-strip-item" href="#service-landing"><span data-ru="лендинг" data-en="landing">лендинг</span> <span class="price-from" data-ru="от" data-en="from">от</span> <span class="price-num" data-price="landing">15 000 ₽</span></a>
+      <!-- RATE: the site sells one hourly rate, not per-package floors (2026-12-21).
+           Every figure on the site lives in a span.price-num[data-price]; this page and
+           the services teaser on index.html both quote data-price="hour", and
+           scripts/verify.cjs fails on a disagreement, on a missing "от"/"from" label,
+           or on a ruble sign that escaped such a span. RU is the source; the EN pair
+           carries a round USD approximation, not a conversion, so the two languages
+           differ by design. -->
+      <div class="rate-block">
+        <p class="price-line">
+          <span class="rate-label" data-ru="почасовая ставка" data-en="hourly rate">почасовая ставка</span>
+          <span class="price-from" data-ru="от" data-en="from">от</span>
+          <span class="price-num" data-price="hour" data-ru="1 000 ₽/час" data-en="$15/hour">1 000 ₽/час</span>
+          <span class="price-note" data-ru=", зависит от задачи" data-en=", depends on the task">, зависит от задачи</span>
+        </p>
+        <a class="btn btn-primary" href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank" data-ru="обсудить ваш проект" data-en="contact me to discuss your project"><span>обсудить ваш проект</span></a>
       </div>
 
       <div class="card-grid" style="margin-top:2rem">
@@ -69,7 +73,6 @@
             <span class="chip" data-ru="3–7 дней" data-en="3–7 days">3–7 дней</span>
           </div>
           <h3 data-ru="Telegram-бот под ключ" data-en="Telegram bot, turnkey">Telegram-бот под ключ</h3>
-          <p class="price-line"><span class="price-from" data-ru="от" data-en="from">от</span><span class="price-num" data-price="bot">5 000 ₽</span></p>
           <p data-ru="Заявки теряются в переписках, а на одинаковые вопросы приходится отвечать руками. Бот принимает заявку, отвечает по сценарию и присылает уведомление туда, где вы их читаете." data-en="Enquiries get lost in chats and the same questions get answered by hand. The bot takes the request, answers from a script and sends the notification wherever you actually read them.">Заявки теряются в переписках, а на одинаковые вопросы приходится отвечать руками. Бот принимает заявку, отвечает по сценарию и присылает уведомление туда, где вы их читаете.</p>
           <div class="card-fit">
             <span class="card-fit-label" data-ru="кому подходит" data-en="suits">кому подходит</span>
@@ -92,7 +95,6 @@
             <span class="chip" data-ru="2–5 дней" data-en="2–5 days">2–5 дней</span>
           </div>
           <h3 data-ru="Автоматизация процесса" data-en="Process automation">Автоматизация процесса</h3>
-          <p class="price-line"><span class="price-from" data-ru="от" data-en="from">от</span><span class="price-num" data-price="automation">5 000 ₽</span></p>
           <p data-ru="Каждый день одна и та же ручная операция: выгрузить, привести в порядок, перенести. Собираю сценарий, который делает это сам и пишет, только когда что-то сломалось." data-en="The same manual chore every day: export, tidy up, move. I build the pipeline that does it on its own and speaks up only when something breaks.">Каждый день одна и та же ручная операция: выгрузить, привести в порядок, перенести. Собираю сценарий, который делает это сам и пишет, только когда что-то сломалось.</p>
           <div class="card-fit">
             <span class="card-fit-label" data-ru="кому подходит" data-en="suits">кому подходит</span>
@@ -115,7 +117,6 @@
             <span class="chip" data-ru="5–10 дней" data-en="5–10 days">5–10 дней</span>
           </div>
           <h3 data-ru="Лендинг под ключ" data-en="Landing page, turnkey">Лендинг под ключ</h3>
-          <p class="price-line"><span class="price-from" data-ru="от" data-en="from">от</span><span class="price-num" data-price="landing">15 000 ₽</span></p>
           <p data-ru="Нужна одна страница под услугу или запуск — и не в конструкторе, где правки упираются в подписку и шаблон." data-en="You need one page for a service or a launch — and not in a site builder where every edit stops at a subscription and a template.">Нужна одна страница под услугу или запуск — и не в конструкторе, где правки упираются в подписку и шаблон.</p>
           <div class="card-fit">
             <span class="card-fit-label" data-ru="кому подходит" data-en="suits">кому подходит</span>
@@ -133,11 +134,11 @@
         </article>
       </div>
 
-      <p class="notice" style="margin-top:1.6rem" data-ru="Цены — «от», а не прайс: это нижняя граница за типовой объём из списка выше. Финальная сумма появляется после короткого описания задачи — на неё влияют число сценариев, интеграций и экранов. Тяжёлые задачи (CRM, админ-панель, AI-этап) считаются отдельно. Оплата: половина вперёд, половина на сдаче; правки в согласованном объёме входят в цену." data-en="Prices are floors, not a rate card: the lowest figure for the typical scope listed above. The final number comes after you describe the task — it moves with the number of flows, integrations and screens. Heavier work (CRM, an admin panel, an AI stage) is quoted separately. Payment: half up front, half on delivery; revisions inside the agreed scope are included.">Цены — «от», а не прайс: это нижняя граница за типовой объём из списка выше. Финальная сумма появляется после короткого описания задачи. Оплата: половина вперёд, половина на сдаче.</p>
+      <p class="notice" style="margin-top:1.6rem" data-ru="Ставка почасовая: от нижней границы она растёт с объёмом и сложностью задачи — сценарии, интеграции, срочность. Точную оценку по времени и стоимости пришлю после короткого описания задачи. Оплата: половина вперёд, половина на сдаче; правки в согласованном объёме входят в цену." data-en="The rate is hourly: it starts at the floor above and rises with the scope and complexity of the task — flows, integrations, urgency. I send the exact time and cost estimate after a short description of the task. Payment: half up front, half on delivery; revisions inside the agreed scope are included.">Ставка почасовая: от нижней границы она растёт с объёмом и сложностью задачи — сценарии, интеграции, срочность. Точную оценку по времени и стоимости пришлю после короткого описания задачи. Оплата: половина вперёд, половина на сдаче.</p>
 
       <div class="card-grid" style="grid-template-columns:1fr; margin-top:1.6rem">
         <article class="card clip ring">
-          <p class="kicker" data-ru="чего нет ни в одном пакете" data-en="in no package">чего нет ни в одном пакете</p>
+          <p class="kicker" data-ru="чего не входит" data-en="not included">чего не входит</p>
           <h3 data-ru="Что не входит — чтобы не было сюрпризов" data-en="What is not included, so there are no surprises">Что не входит — чтобы не было сюрпризов</h3>
           <ul class="plain-list card-includes">
             <li data-ru="• хостинг, домен и платные сервисы — оплачиваются напрямую вам, я только подключаю" data-en="• hosting, a domain and paid services — paid by you directly, I only wire them up">• хостинг, домен и платные сервисы — оплачиваются напрямую вам, я только подключаю</li>
@@ -151,7 +152,7 @@
       <div class="holo clip-lg ring" style="margin-top:1.8rem">
         <p class="kicker" data-ru="бесплатно · без обязательств" data-en="free · no strings">бесплатно · без обязательств</p>
         <h3 data-ru="Экспресс-разбор задачи" data-en="Express task review">Экспресс-разбор задачи</h3>
-        <p class="lede" data-ru="Опишите задачу в двух абзацах — даже если она не похожа ни на один пакет выше. Скажу, реально ли это, сколько примерно займёт, что я бы сделала первым шагом и чего делать не стоит. Обычно отвечаю в течение дня." data-en="Describe the task in two paragraphs — even if it matches none of the packages above. I will tell you whether it is realistic, roughly how long it takes, what I would do first, and what not to do. Usually answered within a day.">Опишите задачу в двух абзацах — даже если она не похожа ни на один пакет выше. Скажу, реально ли это, сколько примерно займёт, что я бы сделала первым шагом и чего делать не стоит. Обычно отвечаю в течение дня.</p>
+        <p class="lede" data-ru="Опишите задачу в двух абзацах — даже если она не похожа ни на один пример выше. Скажу, реально ли это, сколько примерно займёт, что я бы сделала первым шагом и чего делать не стоит. Обычно отвечаю в течение дня." data-en="Describe the task in two paragraphs — even if it matches none of the examples above. I will tell you whether it is realistic, roughly how long it takes, what I would do first, and what not to do. Usually answered within a day.">Опишите задачу в двух абзацах — даже если она не похожа ни на один пример выше. Скажу, реально ли это, сколько примерно займёт, что я бы сделала первым шагом и чего делать не стоит. Обычно отвечаю в течение дня.</p>
         <p class="footer-meta" data-ru="Дальше — по желанию: если решите делать, вернусь со списком работ, сроком и ценой. Если нет — у вас останется план." data-en="Then it is your call: if you want to go ahead, I come back with the scope, the deadline and the price. If not, you keep the plan.">Дальше — по желанию: если решите делать, вернусь со списком работ, сроком и ценой. Если нет — у вас останется план.</p>
         <div class="hero-cta" style="margin-top:1.2rem">
           <a class="btn btn-primary" href="https://t.me/MsBinaryLily" rel="noopener noreferrer" data-ru="написать в Telegram" data-en="message me on Telegram" target="_blank"><span>написать в Telegram</span></a>

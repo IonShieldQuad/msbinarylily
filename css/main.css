@@ -177,9 +177,10 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   align-items: center;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;   /* 12.5px */
+  font-size: 0.875rem;   /* 14px — a label that holds up against the 46px body */
+  line-height: 1.2;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -208,7 +209,9 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   align-items: center;
   gap: 0.5rem;
   min-height: 46px;
-  padding: 0.7rem 1.25rem;
+  padding: 0.65rem 1.15rem;
+  /* a button carries its own face: no dark copy edge from the plate's hero rule */
+  text-shadow: none;
 }
 .btn:hover {
   transform: translateY(-1px);
@@ -419,7 +422,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
    turned the copy into a smudge, so there is no blur radius at all: one pixel of
    offset, recoloured to the plate's blue-black rather than to a neutral black. */
 .hero h1, .hero .kicker, .hero .lede, .hero-stats b, .hero-stats span, .hero-stats i,
-.hero-cta .btn span, .hero .specs .spec, .hero .caps em, .hero .caps-k {
+.hero .specs .spec, .hero .caps em, .hero .caps-k {
   text-shadow: 0 1px 0 rgba(4, 9, 18, 0.95);
 }
 /* the gradient-clipped wordmark must not carry the halo: its glyphs are
@@ -679,7 +682,7 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
    (--accent is only 3.62:1 on --panel, so a figure never uses it as text).
    One markup for the services page and the teaser on index.html: data-price names
    the package, and verify.cjs compares the two pages on it. */
-.price-line { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.1rem 0 0; }
+.price-line { --price-gap: 0.4rem; display: flex; align-items: baseline; gap: var(--price-gap); margin: 0.1rem 0 0; }
 .price-from {
   font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--dim);
@@ -718,34 +721,36 @@ button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 /* the includes list keeps one rhythm across all three packages */
 .card .plain-list { gap: 0.4rem; font-size: 0.92rem; }
 
-/* the price strip under the lede: a client who never scrolls still learns the three
-   package prices, and each one jumps to its card. Same data-price spans as the
-   cards, so the harness can prove the two never disagree. */
-.price-strip {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 0.4rem 1.1rem; margin: 1.2rem 0 0;
-  font-family: var(--font-mono); font-size: 0.85rem;
+/* the single hourly rate under the services lede: one figure for the whole page,
+   with the "discuss it" CTA beside it. The cards below are examples of work, not
+   price tiers, so they carry no figure of their own. Same data-price="hour" span
+   as the services teaser on index.html, so the harness proves the two never
+   disagree. */
+.rate-block {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.9rem 1.6rem; margin: 1.3rem 0 0;
 }
-.price-strip-label {
-  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--dim);
+.rate-block .price-line { --price-gap: 0.45rem; flex-wrap: wrap; gap: 0.15rem var(--price-gap); margin: 0; }
+.rate-block .price-num { font-size: 1.75rem; }
+.rate-block .btn { flex: none; }
+.rate-label {
+  flex-basis: 100%;
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--dim);
 }
-.price-strip-item {
-  display: inline-flex; align-items: baseline; gap: 0.35rem;
-  text-decoration: none; color: var(--dim);
-  border-bottom: 1px solid var(--line); padding-bottom: 0.15rem;
+/* the note is written with its leading comma (", зависит от задачи" / ", depends on the
+   task"), so it has to sit tight against the figure: pull it back by the flex gap */
+.price-note {
+  margin-left: calc(-1 * var(--price-gap, 0.4rem));
+  font-family: var(--font-mono); font-size: 0.85rem; color: var(--dim);
 }
-.price-strip-item:hover { color: var(--bright); border-bottom-color: var(--accent); }
-.price-strip .price-num { font-size: 1.05rem; }
 
-/* on a phone the strip is a price list, not a row: three packages side by side do
-   not fit, and a wrapped flex row reads as a broken sentence. Name on the left,
-   "от" and the figure on the right. */
+/* a phone: the label, the figure and its note stack as a short rate list and the
+   CTA takes the full width */
 @media (max-width: 639px) {
-  .price-strip { display: grid; grid-template-columns: 1fr; gap: 0.25rem; margin-top: 0.9rem; }
-  .price-strip .price-num { font-size: 1rem; }
-  .price-strip-item { padding-bottom: 0.2rem; }
-  .price-strip-item { display: grid; grid-template-columns: 1fr auto auto; gap: 0.35rem; align-items: baseline; }
+  .rate-block { align-items: flex-start; }
+  .rate-block .price-num { font-size: 1.4rem; }
+  .rate-block .btn { width: 100%; justify-content: center; }
 }
 
 .section-carbon .card { color: var(--ink); }
