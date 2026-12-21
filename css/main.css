@@ -3,6 +3,12 @@
    Tokens first, then components. Responsive-first: mobile layout is the base. */
 
 /* ---------------------------------------------------------------- tokens -- */
+/* --spot is a number the pointer script (js/hover.js) drives 0 → 1 on hover;
+   registering it lets the card spotlight fade instead of snapping */
+@property --spot { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --my { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
 :root {
   /* surfaces — theme-lab-a8 "neon rain": one dark plate the whole site sits on */
   --bg: #04060a;
@@ -157,67 +163,87 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .lede { font-size: 1.06rem; max-width: 62ch; color: var(--dim); }
 .section-carbon .lede { color: var(--dim); }
 
-/* ---------------------------------------------------------------- buttons -- */
+/* ---------------------------------------------------------------- buttons --
+   Same two-layer construction as the cards: the element itself is the rim
+   (uniform 1px, diagonals included, because the face is an inset 1px copy of
+   the same polygon) and the face sits on ::before at z-index -1. Nothing is
+   drawn with a border, so the thickness cannot drift on the 45° edges. */
 .btn {
-  --btn-fg: var(--ink);
-  --ring-color: var(--ink);
-  --ring-surface: var(--panel);
-  --ring-clip: var(--clip-btn);
+  --cut: 9px;
+  --cutin: 8px;
   position: relative;
+  isolation: isolate;
   display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;   /* 12.8px */
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;   /* 12.5px */
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--btn-fg);
+  color: var(--ink);
   border: 0;
+  border-radius: 0;
   padding: 0;
-  clip-path: var(--clip-btn);
-  transition: filter 0.25s var(--ease), color 0.2s var(--ease);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.10) 100%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  transition: filter 0.24s var(--ease), transform 0.2s var(--ease), color 0.2s var(--ease);
   cursor: pointer;
 }
-.btn::before,
-.btn::after {
+.btn::before {
   content: "";
   position: absolute;
-  pointer-events: none;
-  clip-path: var(--clip-btn);
+  inset: 1px;
+  z-index: -1;
+  clip-path: polygon(var(--cutin) 0, 100% 0, 100% calc(100% - var(--cutin)), calc(100% - var(--cutin)) 100%, 0 100%, 0 var(--cutin));
+  background: linear-gradient(180deg, #0e1526 0%, #080d17 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-.btn::before { inset: 0; background: var(--ring-color); }
-.btn::after { inset: 1px; background: var(--ring-surface); }
-/* the label must sit above the two layers */
+/* the label sits above the face */
 .btn > span {
   position: relative;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.7rem 1.2rem;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
 }
-.btn:hover { --ring-color: var(--accent); filter: drop-shadow(0 0 10px rgba(47, 155, 255, 0.16)); }
+.btn:hover {
+  transform: translateY(-1px);
+  color: #fff;
+  background: linear-gradient(100deg, #2f9bff 0%, #64bcff 32%, #ff5a6e 68%, #ff3d5e 100%);
+  filter: drop-shadow(0 0 9px rgba(47, 155, 255, 0.40)) drop-shadow(0 0 20px rgba(255, 61, 94, 0.20));
+}
+.btn:hover::before {
+  background: linear-gradient(180deg, #111b30 0%, #0a1120 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+/* the primary stays blue only: a light-blue rim over a blue face; the red is
+   left to the secondary button and to the glows */
 .btn-primary {
-  --ring-color: rgba(255, 255, 255, 0.38);   /* a real rim, so the cut corner reads stroked */
-  /* a shade, not a rainbow: the board is the spectacle, the button is a control */
-  --ring-surface: linear-gradient(180deg, var(--bright) 0%, var(--accent) 100%);
-  color: var(--bg);
-  font-weight: 500;
+  color: #03101e;
+  background: linear-gradient(180deg, #e2f3ff 0%, #a8daff 40%, #5ab5ff 100%);
 }
-.btn-primary:hover { filter: drop-shadow(0 0 16px rgba(47, 155, 255, 0.42)); }
-.hero .btn, .section-carbon .btn {
-  --btn-fg: var(--ink);
-  --ring-color: var(--ink);
-  --ring-surface: var(--bg);   /* the button plate sits on the body plate */
+.btn-primary::before {
+  background: linear-gradient(180deg, #6dc0ff 0%, #3aa2ff 48%, #1f8bf5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -2px 0 rgba(0, 44, 98, 0.32);
 }
-/* the primary keeps its gradient plate and dark label on dark surfaces too */
-.hero .btn { --ring-color: rgba(47, 155, 255, 0.5); }   /* ghost stays on-palette */
-.hero .btn-primary, .section-carbon .btn-primary {
-  --ring-color: rgba(255, 255, 255, 0.38);
-  --ring-surface: linear-gradient(180deg, var(--bright) 0%, var(--accent) 100%);
-  color: var(--bg);
+.btn-primary:hover {
+  color: #02101f;
+  background: linear-gradient(180deg, #f0f9ff 0%, #b7e2ff 40%, #6dc0ff 100%);
+  filter: drop-shadow(0 0 10px rgba(47, 155, 255, 0.55)) drop-shadow(0 0 24px rgba(47, 155, 255, 0.30));
 }
-.btn-ghost { border-color: var(--line2); }
+.btn-primary:hover::before {
+  background: linear-gradient(180deg, #7cc9ff 0%, #46a8ff 48%, #2594fa 100%);
+}
+.btn:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  filter: drop-shadow(0 0 10px rgba(143, 208, 255, 0.85));
+}
 
 /* ------------------------------------------------------------------ chips -- */
 .chip {
@@ -226,11 +252,17 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   font-size: 0.75rem;   /* 12px */
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--line);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  background: transparent;   /* a <button class="chip"> must not keep the UA buttonface */
   color: var(--dim);
   white-space: nowrap;
 }
+/* filter chips are buttons (projects.html): hover/focus states without a fill */
+button.chip { cursor: pointer; transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease); }
+button.chip:hover { color: var(--ink); border-color: var(--accent); background: rgba(47, 155, 255, 0.10); }
+button.chip[aria-pressed="true"] { background: rgba(47, 155, 255, 0.16); }
 .chip-neon { border-color: var(--accent); color: var(--bright); }
 .section-carbon .chip { border-color: var(--line2); color: var(--dim); }
 .section-carbon .chip-neon { border-color: var(--accent); color: var(--bright); }
@@ -239,70 +271,119 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 /* ----------------------------------------------------------------- header -- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(4, 6, 10, 0.58);
-  backdrop-filter: blur(16px) saturate(1.35);
-  border-bottom: 1px solid var(--line2);
+  background: rgba(4, 6, 10, 0.80);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
   color: var(--ink);
+}
+/* Sunset's identity edge: a single-accent hairline under the bar */
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(47, 155, 255, 0) 0%, rgba(47, 155, 255, 0.65) 7%, rgba(47, 155, 255, 0.65) 62%, rgba(47, 155, 255, 0) 96%);
 }
 .header-inner {
   display: flex; align-items: center; gap: 1rem;
   min-height: var(--header-h);
 }
-.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
-.brand svg { width: 30px; height: 30px; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.brand canvas, .brand svg { width: 30px; height: 30px; display: block; }
 .brand-name {
   font-family: var(--font-tech);
-  font-size: 1rem; letter-spacing: 0.06em; font-weight: 600;
+  font-size: 1rem; letter-spacing: 0.06em; font-weight: 600; color: var(--ink);
 }
 .brand-name b {
   background: var(--hologlow);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-weight: 600;
+  font-weight: 700;
+  filter: drop-shadow(0 0 8px rgba(47, 155, 255, 0.45));
 }
-.nav { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .nav a {
+  position: relative; isolation: isolate;
   font-family: var(--font-mono);
-  font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase;
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
   text-decoration: none; color: var(--dim);
-  padding: 0.55rem 0.7rem;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  padding: 9px 11px; border-radius: 8px;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease), text-shadow 0.18s var(--ease);
 }
-.nav a:hover { color: var(--ink); background: rgba(47, 155, 255, 0.1); }
-.nav a[aria-current="page"] { color: var(--bright); background: rgba(47, 155, 255, 0.12); }
+.nav a::after {
+  content: ""; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 2px;
+  border-radius: 2px; background: var(--hologlow); opacity: 0;
+  box-shadow: 0 0 10px rgba(47, 155, 255, 0.7), 0 0 14px rgba(255, 61, 94, 0.5);
+  transition: opacity 0.18s var(--ease);
+}
+.nav a:hover, .nav a:focus-visible { color: #fff; background: transparent; text-shadow: 0 0 12px rgba(47, 155, 255, 0.7); }
+/* current page: a chamfered chip built like the buttons (element = rim, face on
+   ::before inset 1px) instead of a blurred box */
+.nav a[aria-current="page"] {
+  color: #fff; --cut: 9px; --cutin: 8px; border-radius: 0; padding: 9px 13px;
+  background: linear-gradient(180deg, #b6e1ff 0%, rgba(47, 155, 255, 0.75) 55%, rgba(31, 120, 220, 0.65) 100%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.nav a[aria-current="page"]::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1;
+  clip-path: polygon(var(--cutin) 0, 100% 0, 100% calc(100% - var(--cutin)), calc(100% - var(--cutin)) 100%, 0 100%, 0 var(--cutin));
+  background: linear-gradient(180deg, rgba(47, 155, 255, 0.46) 0%, rgba(16, 56, 116, 0.34) 100%);
+}
+.nav a:hover::after { opacity: 1; }
+.nav a[aria-current="page"]::after { opacity: 0; }
+.nav a[aria-current="page"]:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #d6efff 0%, rgba(47, 155, 255, 0.9) 55%, rgba(31, 120, 220, 0.8) 100%);
+}
 
-/* the language switch: a real 1px border on a rounded box. The chamfered clip
-   cut the border at both diagonals and the 1px-padding fill trick still left the
-   rim open along them — a rounded box keeps the rim complete on every side */
+/* the language switch: a segmented control with the same rim/face construction,
+   square cells, the pressed side filled blue. It sits outside <nav> in the
+   markup, so it keeps its own margin and never inherits the nav link styles. */
 .lang {
-  --lang-line: var(--line2);
-  position: relative; display: inline-flex; margin-left: 0.4rem;
-  background: rgba(4, 6, 10, 0.92);
-  border: 1px solid var(--lang-line);
-  border-radius: 6px;
-  overflow: hidden;
+  position: relative; isolation: isolate; display: inline-flex; padding: 1px; margin-left: 4px;
+  --cut: 8px; --cutin: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.lang::before {
+  content: ""; position: absolute; inset: 1px; z-index: -1;
+  clip-path: polygon(var(--cutin) 0, 100% 0, 100% calc(100% - var(--cutin)), calc(100% - var(--cutin)) 100%, 0 100%, 0 var(--cutin));
+  background: linear-gradient(180deg, #0e1526 0%, #080d17 100%);
 }
 .lang button {
-  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
-  background: transparent; color: var(--dim);
-  border: 0; padding: 0.45rem 0.62rem; cursor: pointer;
+  position: relative;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  line-height: 1; background: transparent; color: var(--dim);
+  border: 0; padding: 9px 12px; cursor: pointer; border-radius: 0;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease);
 }
-.lang button:hover { color: var(--ink); }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.lang button + button::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(255, 255, 255, 0.12);
+}
+.lang button:hover { color: #fff; background: rgba(47, 155, 255, 0.14); }
+.lang button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #6dc0ff 0%, #2f9bff 100%); color: #03101e; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 44, 98, 0.30);
+}
+.lang button[aria-pressed="true"]::before,
+.lang button[aria-pressed="true"] + button::before { display: none; }
+.lang button:focus-visible { outline: 2px solid var(--bright); outline-offset: -2px; }
 
 .nav-toggle {
-  display: none; margin-left: auto;
-  background: transparent; color: var(--ink);
-  border: 1px solid var(--line2); min-height: 44px; padding: 0.55rem 0.9rem;
+  display: none;
+  background: rgba(8, 13, 22, 0.6); color: var(--ink);
+  border: 1px solid var(--line2); border-radius: 6px; min-height: 44px; padding: 0.55rem 0.9rem;
   font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em;
   text-transform: uppercase; cursor: pointer;
 }
 
-/* ------------------------------------------------------------------- hero -- */
+/* ------------------------------------------------------------------- hero --
+   The plate is "neon rain": a hex field painted on canvas (ambient.js) that
+   carries its own scrim. Its bottom ~200px fades out with a mask on the canvas,
+   the ::after scrim and the CSS fallback together, so the hero dissolves into
+   the body plate instead of ending on a straight cut. */
 .hero {
   position: relative; overflow: hidden;
-  background: var(--bg); color: var(--ink);
+  background: linear-gradient(180deg, #05070c 0%, #05070c calc(100% - 200px), rgba(5, 7, 12, 0.6) calc(100% - 96px), rgba(5, 7, 12, 0) 100%);
+  color: var(--ink);
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
   /* a hero that fills the first screen: header height + one viewport */
   min-height: calc(100vh - var(--header-h));
@@ -310,33 +391,41 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   display: grid;
   align-items: center;
 }
-/* full opacity: the fallback sits behind this canvas, so the 0.95 blend was
-   costing a full-screen composite pass per frame for nothing */
 #ambient { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* one fade for all three plate layers, so nothing ends in a hard edge */
+#ambient, .hero::after, .hero-fallback {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 200px), rgba(0, 0, 0, 0.45) calc(100% - 100px), transparent calc(100% - 4px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 200px), rgba(0, 0, 0, 0.45) calc(100% - 100px), transparent calc(100% - 4px));
+}
 /* the plate is textured now, so the copy sits on a scrim rather than on black:
    dense on the left where the text is, open on the right where the plate and the
    emblem show through. pointer-events:none keeps the canvas interactive. */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(100deg,
-    rgba(4, 6, 10, 0.95) 0%, rgba(4, 6, 10, 0.88) 30%, rgba(4, 6, 10, 0.72) 46%,
-    rgba(4, 6, 10, 0.34) 64%, rgba(4, 6, 10, 0.08) 80%, rgba(4, 6, 10, 0) 90%);
+    rgba(5, 7, 12, 0.95) 0%, rgba(5, 7, 12, 0.88) 30%, rgba(5, 7, 12, 0.72) 46%,
+    rgba(5, 7, 12, 0.34) 64%, rgba(5, 7, 12, 0.08) 80%, rgba(5, 7, 12, 0) 90%);
 }
 /* A scrim cannot guarantee contrast over a moving, faceted plate (measured: the
    plate still peaks near p99 90 under the copy), so the glyphs keep a dark edge — a
    HARD one. Any blur reads as fog on the plate, and the old 6px/14px/26px layers
    turned the copy into a smudge, so there is no blur radius at all: one pixel of
    offset, recoloured to the plate's blue-black rather than to a neutral black. */
-.hero h1, .hero .kicker, .hero .lede, .hero-stats b, .hero-stats span, .hero-cta .btn span {
-  text-shadow: 0 1px 0 rgba(4, 6, 10, 0.95);
+.hero h1, .hero .kicker, .hero .lede, .hero-stats b, .hero-stats span, .hero-stats i,
+.hero-cta .btn span, .hero .specs .spec, .hero .caps em, .hero .caps-k {
+  text-shadow: 0 1px 0 rgba(4, 9, 18, 0.95);
 }
 /* the gradient-clipped wordmark must not carry the halo: its glyphs are
    transparent, so a text-shadow paints a dark copy OF the word behind it and the
-   headline reads doubled */
-.hero h1 .binary-text { text-shadow: none; }
+   headline reads doubled. It glows with a filter instead — a blue drop shadow and
+   a red one, the two poles of the mark. */
+.hero h1 .binary-text {
+  text-shadow: none;
+  filter: drop-shadow(0 0 22px rgba(47, 155, 255, 0.55)) drop-shadow(0 0 32px rgba(255, 61, 94, 0.34));
+}
 @media (max-width: 899px) {
   .hero::after {
-    background: linear-gradient(180deg, rgba(4, 6, 10, 0.62) 0%, rgba(4, 6, 10, 0.82) 100%);
+    background: linear-gradient(180deg, rgba(5, 7, 12, 0.62) 0%, rgba(5, 7, 12, 0.82) 100%);
   }
 }
 /* while the ambience is live it paints the same scrim into its plate layer,
@@ -351,7 +440,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
     repeating-linear-gradient(to right, rgba(47, 155, 255, 0.05) 0 1px, transparent 1px 96px),
     repeating-linear-gradient(to bottom, rgba(47, 155, 255, 0.05) 0 1px, transparent 1px 96px),
     repeating-linear-gradient(to right, rgba(227, 236, 248, 0.014) 0 1px, transparent 1px 24px),
-    linear-gradient(180deg, var(--bg) 0%, var(--panel) 55%, var(--bg) 100%),
+    linear-gradient(180deg, #05070c 0%, #070b12 55%, #05070c 100%),
     radial-gradient(38% 46% at 82% 16%, rgba(47, 155, 255, 0.10), transparent 72%),
     radial-gradient(40% 48% at 8% 88%, rgba(47, 155, 255, 0.07), transparent 74%);
   opacity: 1;
@@ -363,28 +452,74 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   font-size: var(--step-display);
   font-weight: 600;
   letter-spacing: 0.005em;
-  margin: 0 0 1rem;
+  margin: 0 0 0.9rem;
 }
 .hero h1 .holo-text { padding-inline: 0.03em; }
-.hero .lede { color: var(--ink); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+/* the two specialisations, directly under the name: mono, bright, a gradient
+   diamond instead of a bullet */
+.specs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1.35rem; margin: 0 0 1.05rem; }
+.spec {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600;
+  line-height: 1.2; letter-spacing: 0.015em; color: #eaf2ff;
+}
+.spec i {
+  flex: none; width: 7px; height: 7px; background: var(--hologlow); transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(47, 155, 255, 0.75), 0 0 14px rgba(255, 61, 94, 0.5);
+}
+.hero .lede { color: #c6d1e0; margin-bottom: 0; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.6rem; }
+
+/* capability rows: what she actually runs — models, agents, stack */
+.caps { display: grid; gap: 0.45rem; margin-top: 1.15rem; }
+.caps-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; }
+.caps-k {
+  flex: none; min-width: 4.9rem;
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot-ink);
+}
+.caps-row em {
+  font-family: var(--font-mono); font-size: 0.75rem; font-style: normal; font-weight: 500;
+  line-height: 1; letter-spacing: 0.02em; color: #c9d6e8;
+  padding: 0.3rem 0.5rem; border: 1px solid var(--line2); border-radius: 6px;
+  background: rgba(8, 12, 20, 0.6);
+}
 
 /* credibility strip: fills the hero's lower band with facts, not decoration */
 .hero-stats {
-  display: flex; flex-wrap: wrap; gap: clamp(1.2rem, 4vw, 2.6rem);
-  margin-top: clamp(1.8rem, 4vw, 2.6rem);
-  padding-top: 1.4rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem 0;
+  margin-top: clamp(1.6rem, 3.4vw, 2.3rem);
+  padding-top: 1.15rem;
   border-top: 1px solid var(--line2);
 }
-.hero-stats div { display: grid; gap: 0.15rem; }
+.hero-stats > div { display: grid; gap: 0.2rem; align-content: start; padding-right: 0.9rem; }
+.hero-stats > div + div { padding-left: 0.9rem; }
+.hero-stats > div:nth-child(even) { border-left: 1px solid var(--line2); }
+.hero-stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
 .hero-stats b {
   font-family: var(--font-tech);
-  font-size: 1.5rem; font-weight: 600; line-height: 1;
-  color: var(--ink);
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem); font-weight: 600; line-height: 1;
+  color: #fff;
+}
+.hero-stats b::after {
+  content: ""; display: block; width: 30px; height: 2px; margin-top: 8px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(47, 155, 255, 0.95), rgba(47, 155, 255, 0));
+  box-shadow: 0 0 8px rgba(47, 155, 255, 0.6);
 }
 .hero-stats span {
-  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.05em; line-height: 1.25;
   color: var(--dim);
+}
+.hero-stats i {
+  font-family: var(--font-body); font-style: normal; font-size: 0.75rem; line-height: 1.25;
+  color: var(--dim);
+}
+@media (min-width: 900px) {
+  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-stats > div:nth-child(odd) { padding-left: 0.95rem; border-left: 1px solid var(--line2); }
+  .hero-stats > div:first-child { padding-left: 0; border-left: 0; }
 }
 /* The hero mark is a painted cut-out that sits on the animated plate rather than
    replacing it: the halo keeps a dark pocket under the artwork so the mark stays
@@ -392,25 +527,25 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 .hero-visual {
   position: relative; justify-self: center;
   display: grid; place-items: center;
-  width: min(430px, 78vw);
+  width: min(360px, 70vw);
+  margin-top: 0.6rem;
 }
 .hero-visual-halo {
-  position: absolute; inset: -20% -12%;
-  background: radial-gradient(58% 54% at 50% 50%,
-    rgba(4, 6, 10, 0.9) 0%, rgba(4, 6, 10, 0.84) 48%, rgba(4, 6, 10, 0.5) 72%,
-    rgba(4, 6, 10, 0.16) 88%, rgba(4, 6, 10, 0) 100%);
+  position: absolute; inset: -22% -14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 50% 46% at 50% 50%, #05070c 0%, #05070c 30%, rgba(5, 7, 12, 0.6) 52%, rgba(5, 7, 12, 0) 72%);
+  filter: blur(18px);
   pointer-events: none;
 }
 /* The mark stays readable by EMITTING light, not by hiding the plate: the drop
    shadows are the blue/red poles the mark itself uses, so it reads on top of
    whatever the seam currents are doing behind it. */
 .hero-logo {
-  position: relative; width: 100%; height: auto; opacity: 0.99;
-  filter: brightness(1.07) contrast(1.05) saturate(1.06)
-          drop-shadow(0 0 14px rgba(47, 155, 255, 0.38)) drop-shadow(0 0 34px rgba(255, 61, 94, 0.20));
+  position: relative; width: 100%; height: auto;
+  filter: drop-shadow(0 0 22px rgba(47, 155, 255, 0.46)) drop-shadow(0 0 48px rgba(255, 61, 94, 0.26));
 }
 @media (min-width: 900px) {
-  .hero-visual { justify-self: end; width: min(520px, 41vw); }
+  .hero-visual { justify-self: end; width: min(520px, 41vw); margin-top: 0; }
 }
 
 /* ----------------------------------------------------------------- ticker -- */
@@ -435,20 +570,49 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   grid-template-columns: 1fr;
 }
 .card {
-  --ring-color: var(--line);
-  --ring-surface: var(--panel);
+  --cut: 16px;
+  --cutin: 15px;
+  --clip: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   position: relative;
   display: flex; flex-direction: column; gap: 0.7rem;
   padding: 1.3rem 1.3rem 1.5rem;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+  transition: transform 0.3s var(--ease), filter 0.3s var(--ease), background-color 0.3s var(--ease), --spot 0.3s var(--ease);
 }
-.card:hover {
-  --ring-color: var(--accent);
-  transform: translateY(-3px);
-  filter: drop-shadow(0 10px 24px rgba(4, 6, 10, 0.16));
+/* Sunset material: dark face + hairline rim like every panel in the theme. The
+   element paints the rim, the face sits on ::before one pixel in (nothing uses a
+   border), and the gradient tube on ::after only exists while the card is
+   hovered / focused. --mx/--my come from js/hover.js; --spot fades via @property. */
+.card.ring { background-color: rgba(255, 255, 255, 0.14) !important; }
+.card.ring::before {
+  inset: 1px; z-index: 0;
+  background:
+    radial-gradient(320px 240px at var(--mx, 50%) var(--my, 0%), rgba(47, 155, 255, calc(0.17 * var(--spot, 0))), transparent 70%),
+    radial-gradient(240px 200px at 100% 100%, rgba(255, 61, 94, calc(0.13 * var(--spot, 0))), transparent 70%),
+    linear-gradient(180deg, #0f1829 0%, #0a101c 100%);
+  clip-path: polygon(var(--cutin) 0, 100% 0, 100% calc(100% - var(--cutin)), calc(100% - var(--cutin)) 100%, 0 100%, 0 var(--cutin));
 }
+/* the tube: a 1.5px masked gradient rim, blue -> red, off at rest */
+.card.ring::after {
+  inset: 0; z-index: 3; padding: 1.5px;
+  background: linear-gradient(118deg, #2f9bff 0%, #64bcff 28%, #ff5a6e 62%, #ff3d5e 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px rgba(47, 155, 255, 0.16));
+}
+.card.ring:hover, .card.ring:focus-visible, .card.ring:focus-within {
+  background-color: rgba(255, 255, 255, 0.30) !important;
+  --spot: 1;
+}
+.card.ring:hover::after, .card.ring:focus-visible::after, .card.ring:focus-within::after { opacity: 0.92; }
+.card:hover h3, .card:focus-visible h3 { text-shadow: 0 0 18px rgba(47, 155, 255, 0.35); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 /* the card's hex glyph is structure, not accent: coloured, it made three competing
    colours in one card row (glyph, flag, chips) */
@@ -559,7 +723,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   .price-strip-item { display: grid; grid-template-columns: 1fr auto auto; gap: 0.35rem; align-items: baseline; }
 }
 
-.section-carbon .card { --ring-color: var(--line2); --ring-surface: var(--panel); color: var(--ink); }
+.section-carbon .card { color: var(--ink); }
 .section-carbon .card-hex { color: var(--dim); }
 .section-carbon .card p { color: var(--dim); }
 .section-carbon .card-flag { color: var(--hot); }
@@ -568,13 +732,28 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
    padding is 1.3rem 1.3rem 1.5rem). A fixed 16:10 box means the grid never
    reflows when a screenshot of a different height loads. */
 .card-thumb {
+  position: relative;
   margin: -1.3rem -1.3rem 0;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
   aspect-ratio: 16 / 10;
   overflow: hidden;
 }
-.card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease); }
+.card:hover .card-thumb img, .card:focus-visible .card-thumb img { transform: scale(1.035); }
+/* a one-line gloss across the top of the screenshot and a floor fade, so the
+   image sits into the card face instead of stopping on a bright edge */
+.card-thumb::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 16%, rgba(4, 6, 10, 0) 58%, rgba(4, 6, 10, 0.55) 100%);
+}
+/* gloss sweep: one pass across the thumbnail on hover, blue -> red, no loop */
+.card-thumb::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(108deg, rgba(255, 255, 255, 0) 34%, rgba(150, 210, 255, 0.16) 46%, rgba(255, 130, 150, 0.12) 53%, rgba(255, 255, 255, 0) 64%);
+  transform: translateX(-130%); transition: transform 0.85s var(--ease);
+}
+.card:hover .card-thumb::before, .card:focus-visible .card-thumb::before { transform: translateX(130%); }
 .section-carbon .card-thumb { border-bottom-color: var(--line2); }
 
 /* --------------------------------------------------------------- holo block -- */
@@ -582,7 +761,7 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
   --ring-color: var(--line2);
   --ring-surface:
     repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
-    linear-gradient(150deg, rgba(47, 155, 255, 0.16), rgba(47, 155, 255, 0.08));
+    linear-gradient(150deg, rgba(47, 155, 255, 0.20), rgba(255, 61, 94, 0.07));
   position: relative;
   padding: clamp(1.1rem, 3vw, 1.8rem);
   backdrop-filter: blur(6px);
@@ -803,9 +982,18 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 
 .reveal { opacity: 0; transform: translateY(14px); }
 .reveal.is-visible { opacity: 1; transform: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+/* a card carries its own material transition and hover lift; without this the
+   reveal rule above (same specificity, later in the file) pins transform: none
+   and swallows the --spot / background-color transitions */
+.card.reveal.is-visible {
+  transition: transform 0.3s var(--ease), filter 0.3s var(--ease), background-color 0.3s var(--ease), --spot 0.3s var(--ease), opacity 0.6s var(--ease);
+}
+.card.reveal.is-visible:hover, .card.reveal.is-visible:focus-visible, .card.reveal.is-visible:focus-within { transform: translateY(-4px); }
 
 /* ----------------------------------------------------------------- footer -- */
-.site-footer { background: var(--panel); color: var(--dim); padding-block: 2.4rem; border-top: 1px solid var(--line2); }
+/* above <main>: the conduit canvas runs 96px past the last section into the
+   footer band, so the footer is lifted to z-index 2 to keep its text on top */
+.site-footer { position: relative; z-index: 2; background: var(--panel); color: var(--dim); padding-block: 2.4rem; border-top: 1px solid var(--line2); }
 .footer-grid { display: grid; gap: 1.4rem; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { color: var(--bright); }
@@ -814,6 +1002,20 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
    hit area so it clears WCAG 2.2 AA 2.5.8 without changing the type */
 .footer-links a { display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.3rem; }
 .footer-meta { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* ------------------------------------------------------- energy conduits --
+   The conduit canvas is the first child of <main> and sits BELOW every section
+   (z-index 0 against 1) while the footer is lifted above the 96px overlap.
+   js/conduit.js starts the rail above the bottom of the hero, where the hero
+   plate is still opaque, so the line emerges through its fade instead of
+   starting in mid-air. Hidden under 768px: no gutter to run in on a phone. */
+main { position: relative; z-index: 0; }
+main > :not(.conduits) { position: relative; z-index: 1; }
+.conduits {
+  position: absolute; left: 0; right: 0; top: 0; bottom: -96px;
+  z-index: 0; overflow: hidden; pointer-events: none;
+}
+.conduits canvas { display: block; width: 100%; height: 100%; }
 
 /* ------------------------------------------------------------ responsive -- */
 @media (min-width: 640px) {
@@ -829,22 +1031,58 @@ h1.page-title { font-size: var(--step-h2); letter-spacing: -0.01em; }
 @media (max-width: 899px) {
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { justify-content: center; }
+  /* header on a phone: brand · language · menu; the drawer is absolutely placed
+     under the bar, so its flex order only matters for the hidden node */
+  .lang { margin-left: auto; order: 2; }
+  .nav-toggle { order: 3; display: block; }
   .nav {
+    order: 4;
     display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
     flex-direction: column; align-items: stretch; gap: 0;
-    background: rgba(4, 6, 10, 0.97); border-bottom: 1px solid var(--line2);
-    padding: 0.5rem 1rem 1rem;
+    margin-left: 0;
+    background: rgba(4, 6, 10, 0.97);
+    border-bottom: 1px solid var(--line);
+    padding: 0.3rem 1.25rem 1rem;
+    backdrop-filter: blur(12px);
   }
   .nav.is-open { display: flex; }
-  .nav a { padding: 0.9rem 0.4rem; border-bottom: 1px solid var(--line2); }
-  .lang { margin: 0.7rem 0 0; align-self: flex-start; }
-  .nav-toggle { display: block; }
+  .nav a {
+    padding: 0.9rem 0.2rem; border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink); font-size: 0.82rem;
+  }
+  .nav a::after { display: none; }
+  .nav a:hover { background: transparent; }
+  /* the chamfered chip is a desktop affordance; in the drawer the current page is
+     marked by colour and a glow instead of a shape */
+  .nav a[aria-current="page"] {
+    clip-path: none; background: transparent; padding: 0.9rem 0.2rem;
+    color: var(--bright);
+    text-shadow: 0 0 14px rgba(47, 155, 255, 0.55);
+  }
+  .nav a[aria-current="page"]::before { display: none; }
+  .nav a[aria-current="page"]:hover { background: transparent; }
+}
+/* 360px header: the wordmark and the language cells shrink a step so brand +
+   switch + menu fit on one line */
+@media (max-width: 420px) {
+  .header-inner { gap: 0.5rem; }
+  .brand-name { font-size: 0.88rem; letter-spacing: 0.04em; }
+  .lang { margin-left: auto; }
+  .lang button { padding: 8px 10px; }
+  .nav-toggle { padding: 0.5rem 0.65rem; letter-spacing: 0.06em; }
+}
+@media (max-width: 767px) {
+  .conduits { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker-track { animation: none; }
   .card, .btn { transition: none; }
+  .card:hover, .card:focus-visible { transform: none; }
+  .card-thumb img { transition: none; }
+  .card-thumb::before { display: none; }
   .reveal { opacity: 1; transform: none; }
   #ambient { display: none; }
 }
