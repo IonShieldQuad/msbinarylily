@@ -533,8 +533,8 @@ window.MBL_CASES = {
           "src": "assets/cases/design-language/design-kits-gallery.png",
           "type": "screenshot",
           "alt": {
-            "ru": "Галерея design-kits: заголовок «Reusable UI themes», четыре счётчика (45 китов, 36 токенов, одна лаборатория, ноль шагов сборки), фильтры по тону, эпохе, настроению и применению и сетка карточек-превью.",
-            "en": "The design-kits gallery: the heading \"Reusable UI themes\", four counters (45 kits, 36 tokens, one lab, zero build step), filters by tone, era, mood and use, and a grid of preview cards."
+            "ru": "Галерея design-kits: заголовок «Reusable UI themes», четыре счётчика (46 китов, 36 токенов, одна лаборатория, ноль шагов сборки), фильтры по тону, эпохе, настроению и применению и сетка карточек-превью.",
+            "en": "The design-kits gallery: the heading \"Reusable UI themes\", four counters (46 kits, 36 tokens, one lab, zero build step), filters by tone, era, mood and use, and a grid of preview cards."
           },
           "caption": {
             "ru": "Галерея: каждый кит открывается в браузере, фильтры размечены по тону, эпохе и назначению.",
