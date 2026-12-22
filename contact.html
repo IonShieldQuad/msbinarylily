@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#04060a">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -19,12 +19,9 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.22 10.95 L16.95 3.43 L7.8 4.48 L7.8 4.98 L15.45 6.02 L18.58 13.05 Z" fill="#2fb8ff"/><circle cx="20.4" cy="12" r="2.7" fill="#2fb8ff"/><path d="M1.78 13.05 L7.05 20.57 L16.2 19.52 L16.2 19.02 L8.55 17.98 L5.42 10.95 Z" fill="#ff7059"/><circle cx="3.6" cy="12" r="2.7" fill="#ff7059"/><circle cx="12" cy="12" r="1.7" fill="#c2ccdb"/></svg>
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
       <span class="brand-name">Ms<b>Binary</b>Lily</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span data-ru="меню" data-en="menu">меню</span>
-    </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html" data-ru="главная" data-en="home">главная</a>
       <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
@@ -32,11 +29,14 @@
       <a href="laboratory.html" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
       <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
       <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
-      <span class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
-        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-      </span>
     </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
   </div>
 </header>
 
@@ -73,17 +73,17 @@
           <label style="display:grid; gap:.3rem">
             <span class="kicker" data-ru="как к вам обращаться" data-en="your name">как к вам обращаться</span>
             <input name="name" type="text" maxlength="100" autocomplete="name"
-                   style="padding:.7rem .8rem; background:var(--carbon-2); color:var(--text-on-dark); border:1px solid var(--line-dark); font-family:var(--font-body); font-size:1rem">
+                   style="padding:.7rem .8rem; background:var(--panel); color:var(--ink); border:1px solid var(--line2); font-family:var(--font-body); font-size:1rem">
           </label>
           <label style="display:grid; gap:.3rem">
             <span class="kicker" data-ru="контакт — telegram или почта" data-en="contact — Telegram or email">контакт — telegram или почта</span>
             <input name="contact" type="text" required maxlength="200"
-                   style="padding:.7rem .8rem; background:var(--carbon-2); color:var(--text-on-dark); border:1px solid var(--line-dark); font-family:var(--font-body); font-size:1rem">
+                   style="padding:.7rem .8rem; background:var(--panel); color:var(--ink); border:1px solid var(--line2); font-family:var(--font-body); font-size:1rem">
           </label>
           <label style="display:grid; gap:.3rem">
             <span class="kicker" data-ru="задача" data-en="the task">задача</span>
             <textarea name="task" rows="5" required minlength="10" maxlength="4000"
-                      style="padding:.7rem .8rem; background:var(--carbon-2); color:var(--text-on-dark); border:1px solid var(--line-dark); font-family:var(--font-body); font-size:1rem; resize:vertical"></textarea>
+                      style="padding:.7rem .8rem; background:var(--panel); color:var(--ink); border:1px solid var(--line2); font-family:var(--font-body); font-size:1rem; resize:vertical"></textarea>
           </label>
           <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"
                  style="position:absolute; left:-9999px; width:1px; height:1px" placeholder="website">
@@ -92,7 +92,7 @@
           </div>
           <p class="footer-meta" id="lead-form-note" style="margin:0"></p>
         </form>
-        <p class="footer-meta" style="color:var(--text-on-dark-dim); margin:.8rem 0 0">
+        <p class="footer-meta" style="color:var(--dim); margin:.8rem 0 0">
           <a id="relay-status-link" href="#" hidden data-ru="состояние приёмника заявок →" data-en="lead relay status →">состояние приёмника заявок →</a>
         </p>
       </div>
@@ -130,7 +130,9 @@
 <script src="site-config.js"></script>
 <script src="data/cases.js"></script>
 <script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
 <script src="js/site.js"></script>
+<script src="js/hover.js"></script>
 <script src="js/lead-form.js"></script>
 </body>
 </html>
