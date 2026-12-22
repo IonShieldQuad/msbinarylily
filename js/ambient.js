@@ -292,6 +292,40 @@
     };
     /* the two darkenings multiply, as two stacked gradients in CSS would */
     const darkA=(x,y)=>1-(1-scrimA(x,y))*(1-pocketA(x,y));
+    /* At mobile widths (<900) the copy column fills nearly the whole plate, so
+       the additive seam layer gets the same scrim the plate gets — gated to the
+       live .hero-copy box and feathered outward, so the lit current fades to a
+       whisper under the text while the side margins and the artwork zone keep
+       it at full brightness. The profile is 1 - scrimA (the mobile vertical
+       scrim itself), so no extra stop table is introduced. */
+    const seamMask=(()=>{
+      if(!inHero||!scrimLine||S.W>=900) return null;
+      const copy=document.querySelector('.hero-copy');
+      if(!copy) return null;
+      const cr=canvas.getBoundingClientRect(), br=copy.getBoundingClientRect();
+      const box={x0:br.left-cr.left, x1:br.right-cr.left, y0:br.top-cr.top, y1:br.bottom-cr.top};
+      if(box.x1-box.x0<2||box.y1-box.y0<2) return null;
+      const W=Math.floor(S.W*S.dpr), H=Math.floor(S.H*S.dpr);
+      const mc=document.createElement('canvas'); mc.width=W; mc.height=H;
+      const mg=mc.getContext('2d');
+      if(!mg) return null;
+      const img=mg.createImageData(W,H), dd=img.data;
+      const F=14*S.dpr;                                // feather, px outside the box edge
+      for(let py=0;py<H;py++){
+        const y=(py+.5)/S.dpr;
+        const erase=scrimA(0,y);                       // the mobile scrim is vertical only
+        for(let px=0;px<W;px++){
+          const x=(px+.5)/S.dpr;
+          const dEdge=Math.min(x-box.x0, box.x1-x, y-box.y0, box.y1-y);
+          let f=(dEdge+F)/F; f=f<0?0:f>1?1:f; f=f*f*(3-2*f);
+          const a=1-erase*f;                           // 1 outside the column, 1-scrim under copy
+          const i=(py*W+px)*4;
+          dd[i]=255; dd[i+1]=255; dd[i+2]=255; dd[i+3]=Math.round(a*255);
+        }
+      }
+      mg.putImageData(img,0,0);
+      return mc;
+    })();
     if(scrimLine){
       const sg=pg.createLinearGradient(scrimLine.x0,scrimLine.y0,
         scrimLine.x0+scrimLine.dx*scrimLine.L, scrimLine.y0+scrimLine.dy*scrimLine.L);
@@ -334,7 +368,7 @@
       }
     }
     relight(lightAt(0), tiles.length);                 // first bake
-    return {R,tiles,plate,rel,relight};
+    return {R,tiles,plate,rel,relight,seamMask};
   }
 
   /* ============================================================== graph ===
@@ -488,6 +522,17 @@
   function makeEngine(){
     const F=buildPlate();
     const G=buildGraph(F);
+    /* mobile: seams are drawn into an offscreen layer and attenuated by the
+       copy-column mask before the additive blit; at >=900 F.seamMask is null
+       and the pass draws straight onto the canvas exactly as before */
+    const seam=F.seamMask ? (()=>{
+      const cv=document.createElement('canvas');
+      cv.width=Math.floor(S.W*S.dpr); cv.height=Math.floor(S.H*S.dpr);
+      const g=cv.getContext('2d');
+      if(!g) return null;
+      g.setTransform(S.dpr,0,0,S.dpr,0,0);
+      return {cv,g,mask:F.seamMask};
+    })() : null;
     let runs=[], nextRun=0.6, t=0, pending=null, draws=0;
     const wanted=[];                                   // queued clicks, served in turn
     const small=S.W<700;
@@ -634,43 +679,56 @@
         }
       }
 
-      ctx.globalCompositeOperation='lighter';
-      ctx.lineCap='round';
+      const dc=seam?seam.g:ctx;
+      if(seam) dc.clearRect(0,0,S.W,S.H);
+      dc.globalCompositeOperation='lighter';
+      dc.lineCap='round';
       /* one soft haze under the bright half of every run */
       /* the soft bloom goes under the wavefront only — the leading level, which is
          the part she asked to stay crisp — instead of the whole bright half, which
          was the single most expensive pass in the frame */
-      ctx.beginPath(); let any=false;
+      dc.beginPath(); let any=false;
       for(let ci=0;ci<3;ci++) for(const e of bucket[ci*LEVELS+LEVELS-1]){
-        ctx.moveTo(e.ax,e.ay); ctx.lineTo(e.bx,e.by); any=true;
+        dc.moveTo(e.ax,e.ay); dc.lineTo(e.bx,e.by); any=true;
       }
-      if(any&&!small&&!busy&&P.haze>0){ ctx.strokeStyle=rgb(mix(SEAM_COLS[0],WHITE,.25),.06); ctx.lineWidth=P.haze; ctx.stroke(); }
+      if(any&&!small&&!busy&&P.haze>0){ dc.strokeStyle=rgb(mix(SEAM_COLS[0],WHITE,.25),.06); dc.lineWidth=P.haze; dc.stroke(); }
       for(let ci=0;ci<3;ci++){
         for(let b=0;b<LEVELS;b++){
           const arr=bucket[ci*LEVELS+b];
           if(!arr.length) continue;
-          ctx.beginPath();
-          for(const e of arr){ ctx.moveTo(e.ax,e.ay); ctx.lineTo(e.bx,e.by); }
-          ctx.strokeStyle=TUBE[ci][b]; ctx.lineWidth=P.seam[0]; ctx.stroke();
+          dc.beginPath();
+          for(const e of arr){ dc.moveTo(e.ax,e.ay); dc.lineTo(e.bx,e.by); }
+          dc.strokeStyle=TUBE[ci][b]; dc.lineWidth=P.seam[0]; dc.stroke();
           if(P.interp&&smoothOn){
             /* the core ramps along each seam instead of being flat across it, so
                there is no step at the vertices either. One gradient per lit edge
                is the price; the tube above stays batched and flat. */
             const lut=CORE_K[ci], n=LEVELS-1;
-            ctx.lineWidth=P.seam[1];
+            dc.lineWidth=P.seam[1];
             for(const e of arr){
-              const g=ctx.createLinearGradient(e.ax,e.ay,e.bx,e.by);
+              const g=dc.createLinearGradient(e.ax,e.ay,e.bx,e.by);
               g.addColorStop(0,lut[(e.ka*n)|0]);
               g.addColorStop(1,lut[(e.kb*n)|0]);
-              ctx.beginPath(); ctx.moveTo(e.ax,e.ay); ctx.lineTo(e.bx,e.by);
-              ctx.strokeStyle=g; ctx.stroke();
+              dc.beginPath(); dc.moveTo(e.ax,e.ay); dc.lineTo(e.bx,e.by);
+              dc.strokeStyle=g; dc.stroke();
             }
           } else {
-            ctx.strokeStyle=CORE[ci][b]; ctx.lineWidth=P.seam[1]; ctx.stroke();
+            dc.strokeStyle=CORE[ci][b]; dc.lineWidth=P.seam[1]; dc.stroke();
           }
         }
       }
-      ctx.globalCompositeOperation='source-over';
+      dc.globalCompositeOperation='source-over';
+      if(seam){
+        /* multiply the seam layer by the copy-column mask (alpha = 1 - scrim
+           under the copy, 1 elsewhere, feathered at the box edge), then add it
+           to the plate */
+        dc.globalCompositeOperation='destination-in';
+        dc.drawImage(seam.mask,0,0,S.W,S.H);
+        dc.globalCompositeOperation='source-over';
+        ctx.globalCompositeOperation='lighter';
+        ctx.drawImage(seam.cv,0,0,S.W,S.H);
+        ctx.globalCompositeOperation='source-over';
+      }
       draws++;
     }
     return {frame,draws:()=>draws,press(x,y){ if(wanted.length<3) wanted.push({x,y}); }};
