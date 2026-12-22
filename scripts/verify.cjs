@@ -47,6 +47,7 @@ const pages = [
   ['case-compression', 'case.html?project=compression-algorithms', 'ru-RU', 'ru'],
   ['case-sorting', 'case.html?project=sorting-visualizer', 'ru-RU', 'ru'],
   ['case-design-kits', 'case.html?project=design-kits', 'ru-RU', 'ru'],
+  ['case-lilythium', 'case.html?project=lilythium', 'ru-RU', 'ru'],
   ['case-mediaarchive', 'case.html?project=mediaarchive', 'ru-RU', 'ru'],
   ['case-attention', 'case.html?project=attention-dashboard', 'ru-RU', 'ru'],
   ['case-missing', 'case.html?project=does-not-exist', 'ru-RU', 'ru'],

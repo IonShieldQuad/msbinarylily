@@ -6,7 +6,8 @@
     "lilys-innovations": "An in-game capture needs the game running with the mod loaded; the asset sheet is rendered from the mod's own shipped files instead.",
     "android-apps": "Planner's map screen renders blank without a Google Maps API key, so the map is not shown; the Room-backed list is shown instead.",
     "tg-aggregator": "A real Telegram digest needs the live bot and a real account; the offline demo renders the same message shape from synthetic fixtures, which is publishable as-is.",
-    "design-kits": "The 46 kits are live in the browser and one kit lab is shown; the desktop direction is prototypes only and is filed with the separate Lilythium case."
+    "design-kits": "The 46 kits are live in the browser and one kit lab is shown; the Lilythium places the six kits were ported from are a separate case.",
+    "lilythium": "The Li//OS desktop was never built: the figures are renders of the v9-lilythium HTML prototype, not a running desktop."
   },
   "cases": {
     "n8n-workflows": {
@@ -413,9 +414,32 @@
       ]
     },
     "lilythium": {
-      "thumb": "design-language/hermes-skin-plates-thumb.webp",
-      "pending": true,
+      "thumb": "design-language/lilythium-magma-thumb.webp",
       "figures": [
+        {
+          "file": "design-language/lilythium-magma.webp",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Прототип десктопа Li//OS в месте 09 Magma Channel: в центре чёрное базальтовое поле с раскалёнными швами лавы под рамкой проектора в режиме ожидания, слева панель закреплённых приложений и терминал, справа телеметрия системы, журнал входов и музыкальная панель, а вдоль низа — карта мира на десять точек.",
+            "en": "The Li//OS desktop prototype at place 09 Magma Channel: a black basalt field cut by glowing lava seams in the centre stage under a standby projector frame, the pinned-application pane and a terminal on the left, system telemetry, an auth log and a music pane on the right, and the ten-site world chart along the bottom."
+          },
+          "caption": {
+            "ru": "Одно из десяти мест: грамматика панелей, панели и шрифт остаются прежними, меняются только акцент, текстура фона и сцена.",
+            "en": "One place of ten: the panel grammar, the panes and the type stay fixed; only the accent, the ground texture and the scene change."
+          }
+        },
+        {
+          "file": "design-language/lilythium-atlantis.webp",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Тот же десктоп Li//OS в месте 10 Atlantis City: ребристый купол со светящимися панелями на ступенчатом постаменте и двумя крошечными силуэтами людей для масштаба, синий на фоне сетки; вокруг те же панели, терминал, телеметрия, журнал входов и карта мира на десять точек.",
+            "en": "The same Li//OS desktop at place 10 Atlantis City: a ribbed dome with lit panes on a stepped platform, flanked by two tiny human silhouettes for scale, in blue against a gridded backdrop; the same panes, terminal, telemetry, auth log and ten-site chart surround it."
+          },
+          "caption": {
+            "ru": "Другой конец акцента: та же раскладка в месте 10, где огонь места 09 становится синим.",
+            "en": "The other end of the accent: the same layout at place 10, where the fire of place 09 turns blue."
+          }
+        },
         {
           "file": "design-language/hermes-skin-plates.png",
           "type": "screenshot",
