@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T16:56:31Z",
+    "generated_at": "2026-12-22T22:54:49Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
     "case_count": 14
@@ -567,8 +567,8 @@
         "en": "2026 — the places, the skins and the desktop prototypes"
       },
       "title": {
-        "ru": "Десять мест, одна грамматика панелей, три скина",
-        "en": "Ten places, one panel grammar, three skins"
+        "ru": "Дизайнерская оболочка ОС для любителей киберпанка",
+        "en": "Designer OS shell for cyberpunk enthusiasts"
       },
       "roleShort": {
         "ru": "Всё сама: язык мест, скины, прототипы десктопа",
