@@ -7,7 +7,7 @@
     "android-apps": "Planner's map screen renders blank without a Google Maps API key, so the map is not shown; the Room-backed list is shown instead.",
     "tg-aggregator": "A real Telegram digest needs the live bot and a real account; the offline demo renders the same message shape from synthetic fixtures, which is publishable as-is.",
     "design-kits": "The 46 kits are live in the browser and one kit lab is shown; the Lilythium places the six kits were ported from are a separate case.",
-    "lilythium": "The Li//OS desktop was never built: the figures are renders of the v9-lilythium HTML prototype, not a running desktop."
+    "lilythium": "The Li//OS desktop was never built: the figures are 1920x1080 renders of the v9-lilythium HTML prototype (baked in the v10 pass), not a running desktop."
   },
   "cases": {
     "n8n-workflows": {
@@ -414,30 +414,54 @@
       ]
     },
     "lilythium": {
-      "thumb": "design-language/lilythium-magma-thumb.webp",
+      "thumb": "design-language/lilythium-azure-thumb.webp",
       "figures": [
         {
-          "file": "design-language/lilythium-magma.webp",
+          "file": "design-language/lilythium-azure.webp",
           "type": "screenshot",
           "alt": {
-            "ru": "Прототип десктопа Li//OS в месте 09 Magma Channel: в центре чёрное базальтовое поле с раскалёнными швами лавы под рамкой проектора в режиме ожидания, слева панель закреплённых приложений и терминал, справа телеметрия системы, журнал входов и музыкальная панель, а вдоль низа — карта мира на десять точек.",
-            "en": "The Li//OS desktop prototype at place 09 Magma Channel: a black basalt field cut by glowing lava seams in the centre stage under a standby projector frame, the pinned-application pane and a terminal on the left, system telemetry, an auth log and a music pane on the right, and the ten-site world chart along the bottom."
+            "ru": "Прототип десктопа Li//OS в месте 01 Azure: светящийся синий планетарный горизонт с орбитальными кольцами в центре, вокруг панели с лазурной шестиугольной решёткой.",
+            "en": "The Li//OS desktop prototype at place 01 Azure: a luminous blue planetary horizon with orbital rings in the centre stage, an azure hex lattice on the panels around it."
           },
           "caption": {
-            "ru": "Одно из десяти мест: грамматика панелей, панели и шрифт остаются прежними, меняются только акцент, текстура фона и сцена.",
-            "en": "One place of ten: the panel grammar, the panes and the type stay fixed; only the accent, the ground texture and the scene change."
+            "ru": "Место 01, Azure Technologies: голубой планетарный лимб в срезанной рамке — место, с которого открывается семейство.",
+            "en": "Place 01, Azure Technologies: a blue planet limb in a chamfered frame, the place the family opens on."
           }
         },
         {
-          "file": "design-language/lilythium-atlantis.webp",
+          "file": "design-language/lilythium-mainframe.webp",
           "type": "screenshot",
           "alt": {
-            "ru": "Тот же десктоп Li//OS в месте 10 Atlantis City: ребристый купол со светящимися панелями на ступенчатом постаменте и двумя крошечными силуэтами людей для масштаба, синий на фоне сетки; вокруг те же панели, терминал, телеметрия, журнал входов и карта мира на десять точек.",
-            "en": "The same Li//OS desktop at place 10 Atlantis City: a ribbed dome with lit panes on a stepped platform, flanked by two tiny human silhouettes for scale, in blue against a gridded backdrop; the same panes, terminal, telemetry, auth log and ten-site chart surround it."
+            "ru": "Тот же десктоп Li//OS в месте 02 Mainframe Access: зелёный граф узлов и связей на фосфорной сетке заполняет центр, панели прямые, зелёные на чёрном.",
+            "en": "The same Li//OS desktop at place 02 Mainframe Access: a green node-and-link graph on a phosphor grid fills the centre stage, panels square-cornered and green on black."
           },
           "caption": {
-            "ru": "Другой конец акцента: та же раскладка в месте 10, где огонь места 09 становится синим.",
-            "en": "The other end of the accent: the same layout at place 10, where the fire of place 09 turns blue."
+            "ru": "Место 02, Mainframe Access: то самое, что выходит скином для Hermes Desktop и что носит окно MediaArchive.",
+            "en": "Place 02, Mainframe Access: the one that ships as the Hermes Desktop skin and the one MediaArchive's window wears."
+          }
+        },
+        {
+          "file": "design-language/lilythium-crimson.webp",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Тот же десктоп в месте 06 Crimson Labyrinth: красный радиальный лабиринт между колоннами и плывущие осколки в центре.",
+            "en": "The same desktop at place 06 Crimson Labyrinth: a red radial maze between columns with drifting shards in the centre stage."
+          },
+          "caption": {
+            "ru": "Место 06, Crimson Labyrinth: красное место семейства, его роза-подпись нарисована как радиальный лабиринт.",
+            "en": "Place 06, Crimson Labyrinth: the family's red place, its signature rose drawn as a radial maze."
+          }
+        },
+        {
+          "file": "design-language/lilythium-sunset.webp",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Тот же десктоп в месте 07 Sunset Boulevard: полосатое солнце на горизонте над перспективной сеткой дороги, фиолетовый и янтарный в центре.",
+            "en": "The same desktop at place 07 Sunset Boulevard: a banded sun sits on the horizon over a perspective grid road, violet and amber in the centre stage."
+          },
+          "caption": {
+            "ru": "Место 07, Sunset Boulevard: фиолетовое место, полосатое солнце над решёткой, уходящей в точку схода.",
+            "en": "Place 07, Sunset Boulevard: the violet place, one striped sun over a grid running to a vanishing point."
           }
         },
         {
