@@ -46,7 +46,7 @@ const pages = [
   ['case-cpu', 'case.html?project=cpu-from-nand', 'ru-RU', 'ru'],
   ['case-compression', 'case.html?project=compression-algorithms', 'ru-RU', 'ru'],
   ['case-sorting', 'case.html?project=sorting-visualizer', 'ru-RU', 'ru'],
-  ['case-lilythium', 'case.html?project=lilythium', 'ru-RU', 'ru'],
+  ['case-design-kits', 'case.html?project=design-kits', 'ru-RU', 'ru'],
   ['case-mediaarchive', 'case.html?project=mediaarchive', 'ru-RU', 'ru'],
   ['case-attention', 'case.html?project=attention-dashboard', 'ru-RU', 'ru'],
   ['case-missing', 'case.html?project=does-not-exist', 'ru-RU', 'ru'],
@@ -1354,10 +1354,12 @@ const gradProfile = (s) => {
   }
   for (const id of manifestIds) {
     const c = caseData.cases.find((x) => x.id === id);
-    if (!c) failures.push(`assets/cases/manifest.json: '${id}' is not a case id`);
+    if (!c) {
+      const staged = assetManifest.cases[id] && assetManifest.cases[id].pending;
+      if (!staged) failures.push(`assets/cases/manifest.json: '${id}' is not a case id`);
     // a figure is dropped by the generator when its file is missing or its alt is
     // empty — that must fail here rather than quietly ship a case with no evidence
-    else if (!(c.visuals || []).length) failures.push(`case ${id}: has assets in the manifest but no visual on the page`);
+    } else if (!(c.visuals || []).length) failures.push(`case ${id}: has assets in the manifest but no visual on the page`);
   }
   for (const r of report) {
     const v = r.facts.visuals;

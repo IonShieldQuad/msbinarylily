@@ -6,7 +6,7 @@
     "lilys-innovations": "An in-game capture needs the game running with the mod loaded; the asset sheet is rendered from the mod's own shipped files instead.",
     "android-apps": "Planner's map screen renders blank without a Google Maps API key, so the map is not shown; the Room-backed list is shown instead.",
     "tg-aggregator": "A real Telegram digest needs the live bot and a real account; the offline demo renders the same message shape from synthetic fixtures, which is publishable as-is.",
-    "lilythium": "The desktop direction exists only as prototypes and no build runs, so no screenshot of a live desktop is shown; the kits gallery, a kit lab and the shipped Hermes skin carry the case."
+    "design-kits": "The 46 kits are live in the browser and one kit lab is shown; the desktop direction is prototypes only and is filed with the separate Lilythium case."
   },
   "cases": {
     "n8n-workflows": {
@@ -383,7 +383,7 @@
         }
       ]
     },
-    "lilythium": {
+    "design-kits": {
       "thumb": "design-language/design-kits-gallery-thumb.webp",
       "figures": [
         {
@@ -409,7 +409,13 @@
             "ru": "Одна и та же лаборатория рендерит любой кит — разница только в tokens.css.",
             "en": "The same lab renders every kit; only tokens.css changes."
           }
-        },
+        }
+      ]
+    },
+    "lilythium": {
+      "thumb": "design-language/hermes-skin-plates-thumb.webp",
+      "pending": true,
+      "figures": [
         {
           "file": "design-language/hermes-skin-plates.png",
           "type": "screenshot",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T15:45:54Z",
+    "generated_at": "2026-12-22T16:15:53Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
     "case_count": 13
@@ -435,15 +435,15 @@
       "thumb": "assets/cases/ai-agents-automation/tg-aggregator-pipeline.png"
     },
     {
-      "id": "lilythium",
+      "id": "design-kits",
       "theme": "graphics",
       "order": 4,
       "featured": true,
       "audience": "depth",
       "category": "design",
       "provenance": {
-        "ru": "2026 — киты, скин для Hermes, направление десктопа",
-        "en": "2026 — the kits, the Hermes skin, the desktop direction"
+        "ru": "2026 — киты и контракт токенов",
+        "en": "2026 — the kits and the token contract"
       },
       "title": {
         "ru": "46 дизайн-китов: одна система токенов, три продукта",
@@ -536,7 +536,7 @@
         "ru": "- Локальный архив для чтения с 784 тестами — десктопный инструмент в том же терминальном языке\n- Десктопная очередь с вердиктом на каждое видео — тот же кит, но нарисованный, а не залитый",
         "en": "- MediaArchive — a desktop tool that wears the same terminal language\n- Attention Dashboard — the same kit, painted rather than filled"
       },
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "visuals": [
         {
           "src": "assets/cases/design-language/design-kits-gallery.png",
@@ -560,18 +560,6 @@
           "caption": {
             "ru": "Одна и та же лаборатория рендерит любой кит — разница только в tokens.css.",
             "en": "The same lab renders every kit; only tokens.css changes."
-          }
-        },
-        {
-          "src": "assets/cases/design-language/hermes-skin-plates.png",
-          "type": "screenshot",
-          "alt": {
-            "ru": "Фрагмент переписки в Hermes Desktop со скином LILYTHIUM: промпт в чёрной плате с яркой зелёной рамкой, вызов инструмента отдельной платой, строка «Thought» без рамки.",
-            "en": "A Hermes Desktop transcript with the LILYTHIUM skin: the prompt in a black plate with a bright green edge, a tool call as its own plate, and a bare \"Thought\" row."
-          },
-          "caption": {
-            "ru": "Порт на чужую поверхность: скин — один YAML-файл, платы рисуются customCSS внутри приложения, которое он не контролирует.",
-            "en": "The port onto someone else's surface: one YAML file, with the plates drawn by customCSS inside an app the skin does not control."
           }
         }
       ],

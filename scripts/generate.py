@@ -230,6 +230,9 @@ def load_assets(assets_dir: Path) -> tuple[dict, list[str], list[str]]:
         return out, [f"assets/cases/manifest.json: invalid JSON — {exc}"], []
 
     for case_id, entry in (data.get("cases") or {}).items():
+        if entry.get("pending"):
+            # staged entry for a case whose vault file is authored in a later card
+            continue
         visuals: list[dict] = []
         for fig in entry.get("figures") or []:
             rel = str(fig.get("file") or "").strip()
