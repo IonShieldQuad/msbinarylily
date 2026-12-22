@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T12:27:12Z",
+    "generated_at": "2026-12-22T15:45:54Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
     "case_count": 13
@@ -51,7 +51,7 @@
       "status": "draft",
       "lang": "en",
       "translation": {
-        "ru": "machine",
+        "ru": "human",
         "en": "source"
       },
       "overview": {
@@ -497,7 +497,7 @@
       "status": "draft",
       "lang": "en",
       "translation": {
-        "ru": "machine",
+        "ru": "human",
         "en": "source"
       },
       "overview": {
@@ -635,8 +635,8 @@
         "en": "An FTL: Multiverse addon written from scratch in Lua on the Hyperspace framework: eight new ship systems with their own UI and rules, 14 scripts, 12,554 lines, 40 releases and 300+ players. Each system plugs into a vanilla slot or a ship mechanic — from an armor pool that absorbs hull damage to a charged ECM suite with seven abilities."
       },
       "role": {
-        "ru": "Соло-разработчик и дизайнер: все системы, их интерфейс, баланс, история релизов и поддержка игроков.",
-        "en": "Solo developer and designer: every system, its UI, its balance, the release history and player support."
+        "ru": "Соло-разработчик и дизайнер кода: все системы, их интерфейс, баланс, история релизов и поддержка игроков. Арт разделён: большую часть сложного арта (панели систем, меха, спрайты) нарисовала Naimeron; иконки систем, лучевые орудия, перенесённые из Lily's Beam Emporium, и арт System Bracers и Fiber Liner — мои. Две вспомогательные функции написаны kokoro; Arc помог со скриптами, Willow — с текстом.",
+        "en": "Solo developer and designer for the code: every system, its UI, its balance, the release history and player support. Art is shared — Naimeron drew most of the complex art (system panels, mecha, sprites); the system icons, the beam weapons carried over from Lily's Beam Emporium and the System Bracers and Fiber Liner art are mine. Two helper functions are kokoro's; Arc helped with scripting, Willow with writing."
       },
       "problem": {
         "ru": "FTL: Multiverse — одна из самых модифицируемых стратегий на свете, и её аддон-сцена полна правок в один файл. Чтобы выделиться там, нужно цельное расширение: новые системы, которые взаимодействуют с существующими, сбалансированы друг относительно друга, переживают обновления игры и ощущаются родными настолько, что игроки их не удаляют. Игра закрыта исходниками; API существует ровно настолько, насколько его отреверсило сообщество.",
@@ -1435,7 +1435,7 @@
       "status": "draft",
       "lang": "en",
       "translation": {
-        "ru": "machine",
+        "ru": "human",
         "en": "source"
       },
       "overview": {
@@ -1548,7 +1548,7 @@
       "status": "draft",
       "lang": "en",
       "translation": {
-        "ru": "machine",
+        "ru": "human",
         "en": "source"
       },
       "overview": {
