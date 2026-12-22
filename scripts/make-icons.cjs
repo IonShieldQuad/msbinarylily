@@ -1,31 +1,41 @@
-/* Rasterises assets/emblem.svg into the favicon fallbacks every browser wants.
+/* Builds the icon set from the infall mark (picked params, logo-pick-2026-12-21).
 
-   An SVG favicon alone leaves Safari, older Chrome and every "add to home screen"
-   with nothing, so the same mark ships as PNGs. Sizes follow what the platforms
-   actually read: 16/32 in the tab, 48 for Windows taskbar previews, 180 for iOS.
+   Writes:
+     assets/favicon.svg        the small-size level of the mark (SMALL in favicon-geom.js):
+                               solid two-arm spiral, the only level that reads at 16 px
+     assets/favicon-16.png     raster of the same SVG
+     assets/favicon-32.png
+     assets/favicon-48.png
+     assets/apple-touch-icon.png  180 px of the same small glyph on the --carbon plate,
+                               because iOS drops transparency and the thin outer tails of
+                               the full mark vanish at home-screen size
 
-   Run: NODE_PATH=<hermes-agent>/node_modules node scripts/make-icons.cjs          */
+   Run: NODE_PATH=<npx cache with playwright-core> node scripts/make-icons.cjs    */
 
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright-core');
+const G = require('./favicon-geom.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const SVG = path.join(ROOT, 'assets', 'emblem.svg');
 const CHROME = process.env.PW_CHROMIUM ||
   path.join(process.env.LOCALAPPDATA || '', 'ms-playwright', 'chromium-1234', 'chrome-win64', 'chrome.exe');
-const PLATE = '#0b0c10';   // --carbon: iOS does not keep transparency, so that icon gets the plate
+const PLATE = '#0b0c10';   // --carbon
+
+const svgSmall = G.svg(G.SMALL, { size: 96 });
+const urlSmall = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgSmall);
 
 const TARGETS = [
-  { file: 'favicon-16.png', size: 16, bg: 'transparent' },
-  { file: 'favicon-32.png', size: 32, bg: 'transparent' },
-  { file: 'favicon-48.png', size: 48, bg: 'transparent' },
-  { file: 'apple-touch-icon.png', size: 180, bg: PLATE },
+  { file: 'favicon-16.png', size: 16, url: urlSmall, bg: 'transparent' },
+  { file: 'favicon-32.png', size: 32, url: urlSmall, bg: 'transparent' },
+  { file: 'favicon-48.png', size: 48, url: urlSmall, bg: 'transparent' },
+  { file: 'apple-touch-icon.png', size: 180, url: urlSmall, bg: PLATE },
 ];
 
 (async () => {
-  const svg = fs.readFileSync(SVG, 'utf8');
-  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  fs.writeFileSync(path.join(ROOT, 'assets', 'favicon.svg'), svgSmall + '\n');
+  console.log('favicon.svg'.padEnd(22) + svgSmall.length + ' bytes  (small-size level)');
+
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   const context = await browser.newContext({ deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -34,7 +44,7 @@ const TARGETS = [
     await page.setContent(
       `<style>html,body{margin:0;background:transparent}</style>`
       + `<div id="box" style="width:${t.size}px;height:${t.size}px;background:${t.bg === 'transparent' ? 'transparent' : t.bg}">`
-      + `<img id="m" src="${url}" width="${t.size}" height="${t.size}" style="display:block">`,
+      + `<img id="m" src="${t.url}" width="${t.size}" height="${t.size}" style="display:block">`,
       { waitUntil: 'load' });
     await page.waitForFunction(() => {
       const i = document.getElementById('m');

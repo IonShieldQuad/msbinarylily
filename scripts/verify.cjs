@@ -1152,11 +1152,11 @@ const gradProfile = (s) => {
   }
 
   // the icon files must exist on disk, since a 404 favicon is silent in a browser
-  for (const f of ['assets/emblem.svg', 'assets/favicon-16.png', 'assets/favicon-32.png',
+  for (const f of ['assets/favicon.svg', 'assets/favicon-16.png', 'assets/favicon-32.png',
                    'assets/apple-touch-icon.png']) {
     if (!fs.existsSync(path.join(ROOT, f))) failures.push(`missing icon file ${f}`);
   }
-  const EXPECTED_ICONS = ['assets/emblem.svg', 'assets/favicon-32.png', 'assets/favicon-16.png', 'assets/apple-touch-icon.png'];
+  const EXPECTED_ICONS = ['assets/favicon.svg', 'assets/favicon-32.png', 'assets/favicon-16.png', 'assets/apple-touch-icon.png'];
 
   /* ---- the painter's palette lives in js/mark.js, not in the DOM ---- */
   for (const c of ['#2f9bff', '#ff3d5e', '#8fd0ff', '#ff9ab0']) {

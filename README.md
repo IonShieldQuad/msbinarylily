@@ -26,7 +26,9 @@ css/main.css        design system: tokens, components, responsive
 js/site.js          manifest rendering, RU/EN toggle, filters, case metadata
 js/ambient.js       the seam-graph ambience engine (hero + laboratory)
 js/lead-form.js     contact form wiring (hidden until site-config.js has a relay)
-assets/emblem.svg   brand emblem (flower of data-streams on a chip)
+assets/favicon.svg  the infall mark at its small-size level (solid two-arm spiral),
+                    written with the favicon-16/32/48.png + apple-touch-icon.png
+                    fallbacks by scripts/make-icons.cjs from scripts/favicon-geom.js
 assets/cases/       per-case screenshots, one folder per case id, plus
                     manifest.json — the asset registry the generator merges
 scripts/generate.py vault cases/*.md  →  data/cases.json + data/cases.js
