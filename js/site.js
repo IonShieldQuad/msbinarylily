@@ -430,9 +430,11 @@
         .map((l) => l.replace(/^\s*[-*]\s+/, '').trim())
         .filter(Boolean)
         .map((line) => {
-          const parts = line.split(/\s+—\s+/);
-          const head = parts[0].trim();
-          const rest = parts.slice(1).join(' — ').trim();
+          // "Name — tail" or "Name: tail": a colon is the cheaper separator when
+          // the dash budget is tight, both resolve to the same case link
+          const rel = line.match(/^(.*?)(?:\s+—\s+|:\s+)(.*)$/);
+          const head = (rel ? rel[1] : line).trim();
+          const rest = (rel ? rel[2] : '').trim();
           const key = slugOf(head);
           const target = state.cases.find((x) => x.id === key || slugOf(t(x.title)) === key);
           if (!target || target.id === c.id) return '';
@@ -446,12 +448,8 @@
     const prev = order[i - 1];
     const next = order[i + 1];
     const sections = [
-      ['role', 'role', { ru: 'Роль', en: 'Role' }],
-      ['problem', 'context', { ru: 'Контекст', en: 'Context' }],
-      ['solution', 'solution', { ru: 'Решение', en: 'Solution' }],
-      ['impact', 'impact', { ru: 'Результат', en: 'Outcome' }],
-      ['deepDive', 'deep-dive', { ru: 'Технические детали', en: 'Technical deep-dive' }],
-      ['lessons', 'lessons', { ru: 'Выводы', en: 'Lessons learned' }],
+      ['features', 'features', { ru: 'Что внутри', en: 'Features' }],
+      ['deepDive', 'technical-detail', { ru: 'Как это сделано', en: 'Technical detail' }],
       ['credits', 'credits', { ru: 'Авторы и лицензии', en: 'Credits' }],
       ['related', 'related', { ru: 'Связанное', en: 'Related' }],
     ].filter(([key]) => c[key] && t(c[key]) && (key !== 'related' || relatedHtml(t(c[key]))));

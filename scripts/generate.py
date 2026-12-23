@@ -49,17 +49,13 @@ CATEGORIES = ("automation", "design", "technical", "mods")
 
 # vault heading -> manifest field, and whether the field is required
 SECTION_MAP = [
-    ("Overview", "overview", True),
-    ("Role", "role", True),
-    ("Problem / Context", "problem", True),
-    ("Solution", "solution", True),
+    ("Concept", "overview", True),
+    ("Features", "features", True),
+    ("Technical deep-dive", "deepDive", False),
     ("Stack", "stack", True),
     ("Timeline", "timeline", True),
-    ("Impact / Metrics", "impact", False),
     ("Evidence", "evidence", False),
     ("Visuals", "visuals", False),
-    ("Technical deep-dive", "deepDive", False),
-    ("Lessons learned", "lessons", False),
     ("Credits", "credits", False),
     ("Related", "related", False),
 ]
@@ -418,18 +414,25 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
             "(the period in the meta line under the case title, both languages)")
 
     found = sections(body)
+    # a heading the generator does not know would silently vanish from the site,
+    # so leftover sections from an older format fail the build by name
+    known_headings = {heading for heading, _f, _r in SECTION_MAP}
+    for heading in list(found) + list(ru_found):
+        if heading not in known_headings:
+            source = path.name if heading in found else f"ru/{path.name}"
+            errors.append(
+                f"{source}: unknown section '## {heading}' "
+                f"(allowed: {', '.join(sorted(known_headings))})")
     fields: dict[str, dict[str, str]] = {}
     for heading, field, required in SECTION_MAP:
         content = found.get(heading)
         if content is None or not content.strip():
-            # `## Visuals` is optional in the case markdown: the asset manifest can
-            # carry the images on its own, and build() warns when a case ends up
-            # with none at all
-            if field in ("visuals", "credits"):
+            # optional sections stay silent when absent: a case is Concept +
+            # Features, and the rest (credits, related) is there when there is
+            # something to say
+            if not required:
                 continue
-            (errors if required else warnings).append(
-                f"{path.name}: {'missing required' if required else 'no'} section '## {heading}'"
-            )
+            errors.append(f"{path.name}: missing required section '## {heading}'")
             continue
         if field in PARSED_SECTIONS:
             continue
@@ -455,8 +458,6 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
         entry["label"] = {"ru": ru_labels.get(entry["url"]) or entry["label"], "en": entry["label"]}
     if not evidence:
         warnings.append(f"{path.name}: no evidence links (repo/site/metric)")
-    if "impact" not in fields:
-        warnings.append(f"{path.name}: no metrics — high priority for this case per the model")
 
     case_id = path.stem
     src = body_lang(body)

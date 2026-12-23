@@ -531,12 +531,12 @@
           "file": "lilys-beam-emporium/beam-emporium-assets.png",
           "type": "artefact",
           "alt": {
-            "ru": "Спрайты аддона: шесть кораблей (Siren Transport, Siren Transport II, Siren Transport III, MV Siren Transport, линейный линкор Федерации, Chaos Police), спрайт-лист хозяйки магазина Lily и пять иконок оружейных ядер Exonet. Сверху — четыре счётчика: 114 blueprint'ов оружия, 30 аугментов, 10 кораблей, 37 релизов.",
-            "en": "Sprites from the addon: six ships (Siren Transport, Siren Transport II, Siren Transport III, MV Siren Transport, the Federation beam battleship, Chaos Police), the sprite sheet of Lily the shop owner and five Exonet weapon core icons. Above them four counters: 114 weapon blueprints, 30 augments, 10 ships, 37 releases."
+            "ru": "Собственные спрайты лучей и фокусных орудий аддона: Siren beam I и IV, Siren plasma, fire, lock-on и elite, Eventide, Sunset, Akatsuki, Syringe, Amp Siphon, Scissors, Shotgun, Frost, Cyclotron, Particle Mini, ионный луч Pinion и Focus pierce. Сверху — четыре счётчика: 114 blueprint'ов оружия, 37 релизов, 2 958 строк Lua, 16 файлов событий.",
+            "en": "The addon's own beam and pinpoint sprites: Siren beam I and IV, Siren plasma, fire, lock-on and elite, Eventide, Sunset, Akatsuki, Syringe, Amp Siphon, Scissors, Shotgun, Frost, Cyclotron, Particle Mini, the Pinion ion beam and Focus pierce. Above them four counters: 114 weapon blueprints, 37 releases, 2,958 lines of Lua, 16 event files."
           },
           "caption": {
-            "ru": "Всё это лежит в репозитории аддона: линейка Siren Transport, станция и линкор, хозяйка лавки и ядра Exonet.",
-            "en": "All of it ships in the addon's repository: the Siren Transport line, the station and the battleship, the shop owner and the Exonet cores."
+            "ru": "Лучи нарисованы автором; репозиторий хранит их вместе с данными аддона.",
+            "en": "The beams are the author's own art; the repository ships all of them with the addon's data."
           }
         }
       ]
