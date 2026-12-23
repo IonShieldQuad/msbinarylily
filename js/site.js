@@ -448,8 +448,11 @@
     const prev = order[i - 1];
     const next = order[i + 1];
     const sections = [
-      ['features', 'features', { ru: 'Что внутри', en: 'Features' }],
+      ['overview', 'concept', { ru: 'Замысел', en: 'Concept' }],
       ['deepDive', 'technical-detail', { ru: 'Как это сделано', en: 'Technical detail' }],
+      ['features', 'features', { ru: 'Что внутри', en: 'Features' }],
+      ['development', 'development', { ru: 'Ход разработки', en: 'Development' }],
+      ['skills', 'skills', { ru: 'Навыки', en: 'Skills' }],
       ['credits', 'credits', { ru: 'Авторы и лицензии', en: 'Credits' }],
       ['related', 'related', { ru: 'Связанное', en: 'Related' }],
     ].filter(([key]) => c[key] && t(c[key]) && (key !== 'related' || relatedHtml(t(c[key]))));
@@ -502,7 +505,7 @@
               return `<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer"${pair}>${escapeHtml(text)}</a>`;
             }).join('<span class="case-verify-sep" aria-hidden="true">·</span>')}
           </p>` : ''}
-          <p class="lede">${escapeHtml(plainMd(t(c.overview).split(/\n/)[0]))}</p>
+          <p class="lede">${escapeHtml(plainMd((t(c.context) || t(c.overview)).split(/\n/)[0]))}</p>
           <div class="chips">${(c.stack || []).map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>
         </div>
       </section>

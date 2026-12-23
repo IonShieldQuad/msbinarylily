@@ -49,9 +49,12 @@ CATEGORIES = ("automation", "design", "technical", "mods")
 
 # vault heading -> manifest field, and whether the field is required
 SECTION_MAP = [
+    ("Context", "context", True),
     ("Concept", "overview", True),
+    ("Technical deep-dive", "deepDive", True),
     ("Features", "features", True),
-    ("Technical deep-dive", "deepDive", False),
+    ("Development", "development", False),
+    ("Skills", "skills", True),
     ("Stack", "stack", True),
     ("Timeline", "timeline", True),
     ("Evidence", "evidence", False),

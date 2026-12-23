@@ -82,9 +82,10 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.json'
       failures.push(`${c.id}: page title ${JSON.stringify(facts.h1)} does not match ${JSON.stringify(want)}`);
     }
     if (!facts.title.startsWith(facts.h1)) failures.push(`${c.id}: document.title ${JSON.stringify(facts.title)} does not start with the case title`);
-    // a case is Features plus optional Credits / Related: two sections is the
-    // floor (features + related), a page rendering fewer lost its body
-    if (facts.sections < 2) failures.push(`${c.id}: only ${facts.sections} case section(s) rendered`);
+    // a case is Context + Concept + Technical detail + Features + Skills plus
+    // optional Development / Credits / Related: five sections is the floor, a
+    // page rendering fewer lost its body
+    if (facts.sections < 5) failures.push(`${c.id}: only ${facts.sections} case section(s) rendered`);
     if (!facts.pager.length) failures.push(`${c.id}: no pager links`);
     for (const href of facts.pager) {
       if (!href || !href.includes('project=')) failures.push(`${c.id}: pager link ${JSON.stringify(href)} is malformed`);
