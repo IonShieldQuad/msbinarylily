@@ -46,11 +46,11 @@
     <div class="wrap">
       <p class="kicker" data-ru="приложение к кейсу · CPU from NAND" data-en="case appendix · CPU from NAND">приложение к кейсу · CPU from NAND</p>
       <h1 class="page-title" data-ru="Symphony — система команд и программы" data-en="Symphony — instruction set and programs">Symphony — система команд и программы</h1>
-      <p class="lede" data-ru="Процессор Symphony собран снизу вверх — от одного NAND-вентиля до 32-битной системы команд. Здесь она целиком: кодировки, регистры, переходы, работа с памятью и пять программ, написанных на её ассемблере и прогнанных на самом процессоре." data-en="The Symphony CPU was built bottom-up, from a single NAND gate to a 32-bit instruction set. Here is that instruction set in full: encodings, registers, jumps, memory access, and the five programs written in its assembly and run on the machine itself.">Процессор Symphony собран снизу вверх — от одного NAND-вентиля до 32-битной системы команд. Здесь она целиком: кодировки, регистры, переходы, работа с памятью и пять программ, написанных на её ассемблере и прогнанных на самом процессоре.</p>
+      <p class="lede" data-ru="Процессор Symphony собран снизу вверх — от одного NAND-вентиля до 32-битной системы команд. Ниже — она целиком: кодировки, регистры, переходы, работа с памятью и пять программ, написанных на её ассемблере и прогнанных на самом процессоре." data-en="The Symphony CPU was built bottom-up, from a single NAND gate to a 32-bit instruction set. The full instruction set follows: encodings, registers, jumps, memory access, and the five programs written in its assembly and run on the machine itself.">Процессор Symphony собран снизу вверх — от одного NAND-вентиля до 32-битной системы команд. Ниже — она целиком: кодировки, регистры, переходы, работа с памятью и пять программ, написанных на её ассемблере и прогнанных на самом процессоре.</p>
 
       <div class="case-body" style="margin-top:2.2rem">
         <div class="prose prose-wide">
-          <p class="footer-meta" data-ru="Исходный технический документ, поэтому ниже он на английском. Процессор существует внутри игры Turing Complete как схема, а не как код: схему и запись прогона покажу по запросу." data-en="This is the original technical document, so it stays in English throughout. The CPU exists as a circuit inside the game Turing Complete, not as a codebase; the schematic and a run can be shown on request.">Исходный технический документ, поэтому ниже он на английском. Процессор существует внутри игры Turing Complete как схема, а не как код: схему и запись прогона покажу по запросу.</p>
+          <p class="footer-meta" data-ru="Это исходный технический документ, поэтому ниже текст на английском. Процессор существует внутри игры Turing Complete как схема, отдельного репозитория с кодом у него нет. Схему и запись прогона покажу по запросу." data-en="This is the original technical document, so the text below stays in English throughout. The CPU exists as a circuit inside the game Turing Complete and has no codebase of its own. The schematic and a run can be shown on request.">Это исходный технический документ, поэтому ниже текст на английском. Процессор существует внутри игры Turing Complete как схема, отдельного репозитория с кодом у него нет. Схему и запись прогона покажу по запросу.</p>
           <nav class="appendix-contents" aria-label="Contents">
             <p class="kicker" data-ru="содержание" data-en="contents">содержание</p>
             <ol>
@@ -451,14 +451,14 @@
 </table></div>
 <h3>Design notes</h3>
 <ul>
-<li><strong>Fixed 32-bit instructions</strong>, 4-bit register fields, immediate variants sharing the opcode family (register <code>001xxxxx</code> vs immediate <code>0011xxxx</code> for ALU; <code>01xxxxxx</code> for memory).</li>
-<li><strong><code>flags</code> register</strong> written by <code>cmp</code>; 8 conditional jumps read it (signed vs unsigned comparison sets, plus equality).</li>
-<li><strong><code>sp</code></strong> is a general-purpose register used by convention as the stack pointer (see symphony programs — Hanoi uses <code>push</code>/<code>pop</code>/<code>call</code>/<code>ret</code>).</li>
-<li><strong>Persistent memory</strong> (<code>pload</code>/<code>pstore</code>) is non-volatile across the level — the RNG uses it to keep a seed.</li>
+<li><strong>Fixed 32-bit instructions</strong> with 4-bit register fields, and immediate variants sharing the opcode family (register <code>001xxxxx</code>, immediate <code>0011xxxx</code> for ALU, <code>01xxxxxx</code> for memory).</li>
+<li><strong><code>flags</code> register</strong> written by <code>cmp</code>. It holds the comparison results, and 8 conditional jumps read it: signed and unsigned comparison sets, plus equality.</li>
+<li><strong><code>sp</code></strong> is a general-purpose register used by convention as the stack pointer (see Symphony Programs: Hanoi uses <code>push</code>/<code>pop</code>/<code>call</code>/<code>ret</code>).</li>
+<li><strong>Persistent memory</strong> (<code>pload</code>/<code>pstore</code>) is non-volatile across the level. The RNG uses it to keep a seed.</li>
 </ul>
 <h2 id="symphony-programs">Symphony Programs</h2>
 <h3>Tower of Hanoi</h3>
-<p>Recursive solution using the stack: <code>push</code>/<code>pop</code> on <code>sp</code>, <code>call</code>/<code>ret</code> — the classic proof that the calling convention and stack work end-to-end. Uses <code>in</code> for N (number of disks), source, destination, and spare pegs; outputs each move followed by a <code>GRB</code> (grab) marker so the game engine executes them.</p>
+<p>A recursive solution that uses the stack: <code>push</code>/<code>pop</code> on <code>sp</code> and <code>call</code>/<code>ret</code>. It is the classic proof that the calling convention and the stack work end to end. <code>in</code> reads N (the number of disks), the source, the destination and the spare peg. Each move goes to the output followed by a <code>GRB</code> (grab) marker, and the game engine executes them.</p>
 <pre><code class="language-asm">const NUM = r10
 const SRC = r11
 const DST = r12
@@ -524,7 +524,7 @@ pop NUM
 ret
 </code></pre>
 <h3>Random Number Generator</h3>
-<p>A <strong>xorshift</strong> PRNG (shift amounts 13/17/5). The seed is persisted across runs via <code>pload</code>/<code>pstore</code> to persistent (non-volatile) memory at address 0 — so each run continues the sequence instead of repeating. Falls back to reading a fresh seed from input if the stored seed is zero.</p>
+<p>A <strong>xorshift</strong> PRNG (shift amounts 13/17/5). The seed is persisted across runs via <code>pload</code>/<code>pstore</code> to persistent (non-volatile) memory at address 0, so each run continues the sequence. If the stored seed is zero, the program reads a fresh seed from the input.</p>
 <pre><code class="language-asm">pload r1, [0]
 cmp r1, zr
 jne cnt
@@ -561,7 +561,7 @@ ret
 out r7   ; unused
 </code></pre>
 <h3>Letter Capitalizer</h3>
-<p>Capitalizes the first letter of each word. The key trick is the ASCII bit toggle: uppercase and lowercase letters differ by exactly one bit (<code>0b00100000</code>), so <code>xor r1, r1, 0b00100000</code> flips case in a single instruction. A small state machine (<code>r2</code> remembers whether we just saw a space) ensures only the first letter of a word is capitalized.</p>
+<p>Capitalizes the first letter of each word. Uppercase and lowercase ASCII letters differ by exactly one bit (<code>0b00100000</code>), so <code>xor r1, r1, 0b00100000</code> flips the case in a single instruction. A small state machine caps only the first letter of a word: <code>r2</code> remembers whether the previous character was a space.</p>
 <pre><code class="language-asm">Capitalize:
 start:
 in r1
@@ -581,7 +581,7 @@ out r1
 jmp start
 </code></pre>
 <h3>Sorting Algorithm</h3>
-<p>Reads 16 values into RAM at <code>0x0100</code>, sorts them <strong>in memory</strong> using <code>load_32</code>/<code>store_32</code>, then outputs the sorted list. Demonstrates addressing modes, immediate-address memory access, and the unsigned <code>jge</code>/<code>jle</code> comparison jumps. The inner loop is an insertion-sort variant that walks the window down and re-sorts on each new element.</p>
+<p>Reads 16 values into RAM at <code>0x0100</code>, sorts them <strong>in memory</strong> with <code>load_32</code>/<code>store_32</code>, then outputs the sorted list. It exercises addressing modes, immediate-address memory access, and the unsigned <code>jge</code>/<code>jle</code> comparison jumps. The inner loop is an insertion-sort variant that walks the window down and re-sorts on each new element.</p>
 <pre><code class="language-asm">Sorting:
 start:
 mov r1, 64
@@ -628,7 +628,7 @@ jl outloop
 jmp start
 </code></pre>
 <h3>Game of Nim</h3>
-<p>Perfect-play strategy for Nim (take 1–3 cards). The key insight: <code>r1 % 4</code> via <code>and r3, r1, 3</code> (mod-4 on powers of two is a single bitwise AND). If <code>r1 % 4 == 1</code> you're in a losing position (take 1, the safe move); otherwise take <code>(r1 - 1) % 4</code> to restore the winning residue.</p>
+<p>Perfect-play strategy for Nim (take 1–3 cards). <code>r1 % 4</code> comes from <code>and r3, r1, 3</code> (mod-4 on powers of two is a single bitwise AND). If <code>r1 % 4 == 1</code>, the position is losing and the program takes 1 card, the safe move. Otherwise it takes <code>(r1 - 1) % 4</code> to restore the winning residue.</p>
 <pre><code class="language-asm">Nim:
 start:
     in r1               ; read current number of cards
@@ -685,7 +685,7 @@ end:
 </tr>
 </tbody>
 </table></div>
-          <p class="footer-meta" style="margin-top:2rem" data-ru="Вопрос по документу или нужен разбор кода — напишите." data-en="Questions about the document, or you want a code walkthrough — get in touch.">Вопрос по документу или нужен разбор кода — напишите.</p>
+          <p class="footer-meta" style="margin-top:2rem" data-ru="Вопрос по документу или нужен разбор кода — напишите." data-en="Questions about the document, or a code walkthrough on request: get in touch.">Вопрос по документу или нужен разбор кода — напишите.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="contact.html" data-ru="написать" data-en="get in touch"><span data-ru="написать" data-en="get in touch">написать</span></a>
             <a class="btn" href="projects.html" data-ru="все кейсы" data-en="all cases"><span data-ru="все кейсы" data-en="all cases">все кейсы</span></a>
