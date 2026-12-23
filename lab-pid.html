@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="ПИД-регулятор и автоматика — MsBinaryLily" data-title-en="PID control and automation — MsBinaryLily" data-desc-ru="Опыт лаборатории: ПИД-регулятор, написанный с нуля и настроенный вручную, лабораторная на реле Schneider Electric Zelio Logic и стабилизация полёта на плагине PIDATx в старых проектах на Unreal." data-desc-en="A laboratory experiment: a PID controller written from scratch and tuned by hand, lab work on Schneider Electric Zelio Logic relays, and flight stabilisation through the PIDATx plugin in the old Unreal projects.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПИД-регулятор и автоматика — MsBinaryLily</title>
+<meta name="description" content="Опыт лаборатории: ПИД-регулятор, написанный с нуля и настроенный вручную, лабораторная на реле Schneider Electric Zelio Logic и стабилизация полёта на плагине PIDATx в старых проектах на Unreal.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">LABORATORY · CONTROL</p>
+      <h1 class="page-title" data-ru="ПИД-регулятор и автоматика" data-en="PID control and automation">ПИД-регулятор и автоматика</h1>
+      <p class="lede" data-ru="Контур, который я поняла не по книжке, а руками: написала ПИД-регулятор с нуля, гоняла его по симуляции и крутила коэффициенты, пока переходная характеристика не стала приличной. Рядом — лабораторная на промышленных реле Schneider Electric и стабилизация полёта в старых проектах на Unreal." data-en="A loop I learned by hand rather than from a book: I wrote a PID controller from scratch, ran it against a simulated process and turned the gains until the step response looked civil. Next to that sits a university lab on Schneider Electric industrial relays, and flight stabilisation inside the old Unreal projects.">Контур, который я поняла не по книжке, а руками: написала ПИД-регулятор с нуля, гоняла его по симуляции и крутила коэффициенты, пока переходная характеристика не стала приличной. Рядом — лабораторная на промышленных реле Schneider Electric и стабилизация полёта в старых проектах на Unreal.</p>
+
+      <div class="lab-spec">
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="ПИД на нуле" data-en="PID from zero">ПИД на нуле</p>
+          <h3 data-ru="Ошибка, интеграл, производная" data-en="Error, integral, derivative">Ошибка, интеграл, производная</h3>
+          <div class="prose">
+            <p data-ru="Контроллер считает ошибку между заданием и выходом объекта, накапливает её и берёт производную по сигналу ошибки, после чего отдаёт выход = Kp·e + Ki·∫e dt + Kd·de/dt. Коэффициенты выставлялись вручную по отклику на модель процесса: сначала Kp до лёгких колебаний и назад, потом Ki против остаточной ошибки, потом Kd против перерегулирования." data-en="The controller takes the error between setpoint and plant output, accumulates it, differentiates the error signal, and emits output = Kp·e + Ki·∫e dt + Kd·de/dt. The gains were set by hand against a simulated process: Kp up to light oscillation and back, then Ki against the steady-state error, then Kd against overshoot.">Контроллер считает ошибку между заданием и выходом объекта, накапливает её и берёт производную по сигналу ошибки, после чего отдаёт выход = Kp·e + Ki·∫e dt + Kd·de/dt. Коэффициенты выставлялись вручную по отклику на модель процесса: сначала Kp до лёгких колебаний и назад, потом Ki против остаточной ошибки, потом Kd против перерегулирования.</p>
+            <p data-ru="Кода и записей настройки не осталось, это опыт из самообразования и университетского курса. Скажу прямо: запомнился не вывод формулы, а привычка читать кривую отклика и понимать, какой из трёх членов сейчас портит график." data-en="No code and no tuning records survived, this was self-study and coursework. To be plain: what stuck was not the formula, it was reading a response curve and knowing which of the three terms is spoiling the plot.">Кода и записей настройки не осталось, это опыт из самообразования и университетского курса. Скажу прямо: запомнился не вывод формулы, а привычка читать кривую отклика и понимать, какой из трёх членов сейчас портит график.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="железо" data-en="hardware">железо</p>
+          <h3 data-ru="Реле Schneider Electric Zelio Logic" data-en="Schneider Electric Zelio Logic relays">Реле Schneider Electric Zelio Logic</h3>
+          <div class="prose">
+            <p data-ru="Университетская лабораторная по промышленной автоматике: компактные программируемые реле Zelio Logic серии SR2/SR3, программирование в Zelio Soft 2 на лестницах и функциональных блоках, проверка в режиме симуляции и мониторинга. Сама программа не сохранилась, осталось представление, как релейная логика выглядит в промышленной среде и чем она отличается от кода." data-en="A university lab on industrial automation: compact Zelio Logic programmable relays from the SR2/SR3 range programmed in Zelio Soft 2 in ladder and function block diagrams, checked in simulation and monitoring modes. That program did not survive; what stayed is a feel for how relay logic looks in industry and how it differs from writing code.">Университетская лабораторная по промышленной автоматике: компактные программируемые реле Zelio Logic серии SR2/SR3, программирование в Zelio Soft 2 на лестницах и функциональных блоках, проверка в режиме симуляции и мониторинга. Сама программа не сохранилась, осталось представление, как релейная логика выглядит в промышленной среде и чем она отличается от кода.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="полёт" data-en="flight">полёт</p>
+          <h3 data-ru="PIDATx в старых проектах на Unreal" data-en="PIDATx in the old Unreal projects">PIDATx в старых проектах на Unreal</h3>
+          <div class="prose">
+            <p data-ru="В конструкторе машин и его переделке стабилизация полёта опиралась на плагин PIDATx: в архивных копиях 4.16 остались две рабочие настройки, сохранённые как PID Test и PID Test 2, а сам плагин встречается в копиях проекта шестнадцать раз — по копии на каждую версию движка. Плагин не мой, моя работа — собрать на нём управление, которое не даёт машине кувыркаться." data-en="In the vehicle builder and its rework, flight stabilisation leaned on the PIDATx plugin: the archived 4.16 copies hold two working presets saved as PID Test and PID Test 2, and the plugin itself appears sixteen times across the project copies, one per engine version. The plugin is not mine, my work was wiring control on top of it that keeps the machine from tumbling.">В конструкторе машин и его переделке стабилизация полёта опиралась на плагин PIDATx: в архивных копиях 4.16 остались две рабочие настройки, сохранённые как PID Test и PID Test 2, а сам плагин встречается в копиях проекта шестнадцать раз — по копии на каждую версию движка. Плагин не мой, моя работа — собрать на нём управление, которое не даёт машине кувыркаться.</p>
+            <p data-ru="Об этих проектах есть отдельная страница: три прототипа на Unreal Engine 4." data-en="Those projects have a page of their own: three prototypes in Unreal Engine 4.">Об этих проектах есть отдельная страница: три прототипа на Unreal Engine 4.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chips" style="margin-top:1.8rem">
+        <span class="chip">PID</span><span class="chip">Zelio Logic</span><span class="chip">Zelio Soft 2</span><span class="chip">PIDATx</span><span class="chip" data-ru="код не сохранился" data-en="no code survived">код не сохранился</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" href="laboratory.html" data-ru="← к лаборатории" data-en="← to the laboratory"><span>← к лаборатории</span></a>
+        <a class="btn" href="lab-unreal.html" data-ru="три прототипа на Unreal" data-en="three Unreal prototypes"><span>три прототипа на Unreal</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hover.js"></script>
+</body>
+</html>

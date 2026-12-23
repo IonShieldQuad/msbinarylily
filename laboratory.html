@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" data-title-ru="Лаборатория — MsBinaryLily" data-title-en="Laboratory — MsBinaryLily" data-desc-ru="Эксперименты и прототипы: Horizon Chamber, инструменты агентной разработки, очередь опытов." data-desc-en="Experiments and prototypes: Horizon Chamber, agentic-development tooling, the experiment queue.">
+<html lang="ru" data-title-ru="Лаборатория — MsBinaryLily" data-title-en="Laboratory — MsBinaryLily" data-desc-ru="Эксперименты и прототипы: TN2 Flash на Lua для From the Depths, игры на Unreal Engine 4, Horizon Chamber, рельефная плита с током по швам, ПИД-регулятор и процесс разработки." data-desc-en="Experiments and prototypes: TN2 Flash in Lua for From the Depths, Unreal Engine 4 games, Horizon Chamber, the relief plate with current in the seams, PID control and the development workflow.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лаборатория — MsBinaryLily</title>
-<meta name="description" content="Эксперименты и прототипы: Horizon Chamber, инструменты агентной разработки, очередь опытов.">
+<meta name="description" content="Эксперименты и прототипы: TN2 Flash на Lua для From the Depths, игры на Unreal Engine 4, Horizon Chamber, рельефная плита с током по швам, ПИД-регулятор и процесс разработки.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
@@ -26,7 +26,7 @@
       <a href="index.html" data-ru="главная" data-en="home">главная</a>
       <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
       <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
-      <a href="laboratory.html" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
       <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
       <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
     </nav>
@@ -46,39 +46,69 @@
     <div class="wrap">
       <p class="kicker">LABORATORY</p>
       <h1 class="page-title" data-ru="Полигон: что я умею и чем это доказано" data-en="The proving ground: what I can do, and what shows it">Полигон: что я умею и чем это доказано</h1>
-      <p class="lede" data-ru="Прототипы, эксперименты с инструментами и старые проекты, которые не вошли в отдельные кейсы. У каждого — что он делает и что показывает: от движка, который прямо сейчас работает на главной странице, до ПИД-регулятора с ручным подбором коэффициентов." data-en="Prototypes, tool experiments and older projects that did not make it into a case of their own. Each one says what it does and what it shows: from the engine running in the hero of the home page right now to a PID controller tuned by hand.">Прототипы, эксперименты с инструментами и старые проекты, которые не вошли в отдельные кейсы. У каждого — что он делает и что показывает: от движка, который прямо сейчас работает на главной странице, до ПИД-регулятора с ручным подбором коэффициентов.</p>
+      <p class="lede" data-ru="Опыты, которым не нашлось места в кейсах. У каждого своя страница: что он делает, как устроен и что показывает. Один работает прямо сейчас на этом сайте, остальные восстановлены из архивов 2017–2022 годов." data-en="Experiments that did not fit into a case of their own. Each one has a page: what it does, how it works, what it shows. One of them is running on this site right now, the rest were recovered from archives dated 2017–2022.">Опыты, которым не нашлось места в кейсах. У каждого своя страница: что он делает, как устроен и что показывает. Один работает прямо сейчас на этом сайте, остальные восстановлены из архивов 2017–2022 годов.</p>
 
-      <div class="plain-list" style="margin-top:2rem">
-        <div class="holo clip ring">
-          <p class="kicker" data-ru="опыт" data-en="experiment">опыт</p>
-          <h3 data-ru="Рельефная плита и ток по швам" data-en="A relief plate with current in the seams">Рельефная плита и ток по швам</h3>
-          <p class="lede" data-ru="Генерация рельефа, освещение, поиск пути и анимация в одном куске: шестиугольная плита из пирамид, ключевой свет, который медленно дрейфует, и ток, который ходит по графу швов — A* находит маршрут, расширение делает коридор, тупики срезаются, а анимация сводится к одному растущему числу. Работает на главной странице, в лаборатории открыты его ручки." data-en="Relief generation, lighting, pathfinding and animation in one piece: a hexagonal plate of pyramids, a slowly drifting key light, and current that travels a graph of seams. A* finds the route, expansion thickens it into a corridor, twigs are peeled, and the animation reduces to one rising number. It runs on the home page, and its parameters are exposed in the laboratory.">Генерация рельефа, освещение, поиск пути и анимация в одном куске: шестиугольная плита из пирамид, ключевой свет, который медленно дрейфует, и ток, который ходит по графу швов — A* находит маршрут, расширение делает коридор, тупики срезаются, а анимация сводится к одному растущему числу. Работает на главной странице, в лаборатории открыты его ручки.</p>
-          <div class="chips"><span class="chip">Canvas 2D</span><span class="chip">A*</span><span class="chip">Dijkstra</span><span class="chip" data-ru="граф швов" data-en="seam graph">граф швов</span><span class="chip chip-neon" data-ru="на главной" data-en="live in the hero">на главной</span></div>
-          <div class="hero-cta" style="margin-top:1.1rem">
-            <a class="btn" href="lab-current-field.html" data-ru="открыть опыт →" data-en="open the experiment →"><span>открыть опыт →</span></a>
+      <div class="card-grid" style="margin-top:2rem">
+
+        <a class="card clip ring reveal" href="lab-tn2-flash.html">
+          <div class="card-thumb"><img src="assets/lab/ftd-intel.webp" alt="TN2 Flash cruise missile over a desert, From the Depths intel screenshot" loading="lazy" decoding="async"></div>
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
           </div>
-        </div>
-        <div class="holo clip ring">
-          <p class="kicker" data-ru="опыт" data-en="experiment">опыт</p>
+          <h3 data-ru="TN2 Flash: ракета на Lua" data-en="TN2 Flash: a cruise missile in Lua">TN2 Flash: ракета на Lua</h3>
+          <p data-ru="Крылатая ракета для From the Depths. 421 строка Lua ведёт её к цели: перехват по упреждению, высота над рельефом, своя цель у каждой ракеты в стае, уклонение виражами. 68 блоков, 6474 стоимости." data-en="A cruise missile for From the Depths. 421 lines of Lua steer it: a lead-point intercept, altitude over terrain, its own target for every missile in a swarm, evasion weaving. 68 blocks, 6474 in cost.">Крылатая ракета для From the Depths. 421 строка Lua ведёт её к цели: перехват по упреждению, высота над рельефом, своя цель у каждой ракеты в стае, уклонение виражами. 68 блоков, 6474 стоимости.</p>
+          <div class="chips"><span class="chip">Lua</span><span class="chip">From the Depths</span><span class="chip">2022</span></div>
+        </a>
+
+        <a class="card clip ring reveal" href="lab-unreal.html">
+          <div class="card-thumb"><img src="assets/lab/unreal-buildmode.webp" alt="Unreal Engine 4 build-mode overlay, 2017" loading="lazy" decoding="async"></div>
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
+          </div>
+          <h3 data-ru="Три прототипа на Unreal Engine 4" data-en="Three prototypes in Unreal Engine 4">Три прототипа на Unreal Engine 4</h3>
+          <p data-ru="2016–2019: блоковый конструктор боевых машин с четырьмя слоями урона, теплом и щитами, его перерождение в AI_RPG_Project и сеточный конструктор на C++ с рабочим билдом." data-en="2016–2019: a block-built combat vehicle game with a four-layer damage model, heat and shields, its rework into AI_RPG_Project, and a C++ grid construction sandbox with a working build.">2016–2019: блоковый конструктор боевых машин с четырьмя слоями урона, теплом и щитами, его перерождение в AI_RPG_Project и сеточный конструктор на C++ с рабочим билдом.</p>
+          <div class="chips"><span class="chip">UE 4.10–4.20</span><span class="chip">Blueprints</span><span class="chip">C++</span></div>
+        </a>
+
+        <a class="card clip ring reveal" href="lab-horizon-chamber.html">
+          <div class="card-thumb"><img src="assets/lab/horizon-chamber.webp" alt="Horizon Chamber dashboard with feed, stats, kanban and chat panels" loading="lazy" decoding="async"></div>
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
+          </div>
           <h3>Horizon Chamber</h3>
-          <p class="lede" data-ru="Тест потолка агентной разработки: десктопное приложение целиком — бэкенд на FastAPI, time-aware небула на canvas, рассветный будильник со звуком, захват мыслей, цели и канбан, нативный Win32-трекинг активности, агрегация n8n через SSE, сборка в один .exe. Внутри — 11 наборов тестов, модульная архитектура и история версий." data-en="A probe of the agentic workflow&#39;s ceiling: a full desktop product with a FastAPI backend, time-aware canvas nebula, audiovisual sunrise alarm, thought capture, goals and kanban, native Win32 activity tracking, n8n aggregation over SSE, shipped as a single .exe. Inside: 11 test suites, a modular architecture and a version history.">Тест потолка агентной разработки: десктопное приложение целиком — бэкенд на FastAPI, time-aware небула на canvas, рассветный будильник со звуком, захват мыслей, цели и канбан, нативный Win32-трекинг активности, агрегация n8n через SSE, сборка в один .exe. Внутри — 11 наборов тестов, модульная архитектура и история версий.</p>
-          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">n8n</span><span class="chip">Win32</span></div>
-        </div>
+          <p data-ru="Десктоп-приложение: небула по часам системы, рассветный будильник, канбан с целями, учёт активности через Win32, лента из n8n по SSE. FastAPI, SQLite, PyWebView и один .exe на выходе." data-en="A desktop app: a nebula that follows the system clock, a sunrise alarm, goals and a kanban board, Win32 activity tracking, a feed from n8n over SSE. FastAPI, SQLite, PyWebView, and a single .exe as the output.">Десктоп-приложение: небула по часам системы, рассветный будильник, канбан с целями, учёт активности через Win32, лента из n8n по SSE. FastAPI, SQLite, PyWebView и один .exe на выходе.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PyWebView</span><span class="chip">n8n</span></div>
+        </a>
 
-        <div class="holo clip ring">
-          <p class="kicker" data-ru="опыт" data-en="experiment">опыт</p>
-          <h3 data-ru="Эксперименты с процессом разработки" data-en="Workflow experimentation">Эксперименты с процессом разработки</h3>
-          <p class="lede" data-ru="Рабочий процесс как инструмент: AI-агенты, ТЗ раньше кода, план с выписанными рисками. Так собраны кейсы на этом сайте." data-en="The development workflow itself as the tool: AI agents, a spec before the code, a plan with the failure modes written down. That is how the cases on this site were built.">Рабочий процесс как инструмент: AI-агенты, ТЗ раньше кода, план с выписанными рисками. Так собраны кейсы на этом сайте.</p>
-          <div class="chips"><span class="chip">OpenCode</span><span class="chip">Kun</span><span class="chip">DeepSeek</span><span class="chip" data-ru="идёт" data-en="ongoing">идёт</span></div>
-        </div>
+        <a class="card clip ring reveal" href="lab-current-field.html">
+          <div class="card-thumb"><img src="assets/lab/plate-seam.webp" alt="Hexagonal relief plate with a glowing current along the seams, canvas 2D" loading="lazy" decoding="async"></div>
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
+          </div>
+          <h3 data-ru="Рельефная плита и ток по швам" data-en="A relief plate with current in the seams">Рельефная плита и ток по швам</h3>
+          <p data-ru="Шестиугольная плита из пирамид, дрейфующий свет, A* по графу швов, коридор из Dijkstra и волна тока, сведённая к одному растущему числу. Работает на главной, ручки открыты." data-en="A hexagonal plate of pyramids, drifting light, A* over the seam graph, a Dijkstra corridor, and a current wave reduced to one rising number. It runs on the home page, with its parameters exposed.">Шестиугольная плита из пирамид, дрейфующий свет, A* по графу швов, коридор из Dijkstra и волна тока, сведённая к одному растущему числу. Работает на главной, ручки открыты.</p>
+          <div class="chips"><span class="chip">Canvas 2D</span><span class="chip">A*</span><span class="chip" data-ru="граф швов" data-en="seam graph">граф швов</span><span class="chip chip-neon" data-ru="на главной" data-en="live in the hero">на главной</span></div>
+        </a>
+
+        <a class="card clip ring reveal" href="lab-pid.html">
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
+          </div>
+          <h3 data-ru="ПИД-регулятор и автоматика" data-en="PID control and automation">ПИД-регулятор и автоматика</h3>
+          <p data-ru="Регулятор, написанный и настроенный вручную, лабораторная на реле Schneider Zelio Logic и стабилизация полёта на PIDATx в старых проектах на Unreal." data-en="A controller written and tuned by hand, lab work on Schneider Zelio Logic relays, and flight stabilisation on PIDATx in the old Unreal projects.">Регулятор, написанный и настроенный вручную, лабораторная на реле Schneider Zelio Logic и стабилизация полёта на PIDATx в старых проектах на Unreal.</p>
+          <div class="chips"><span class="chip">PID</span><span class="chip">Schneider Zelio Logic</span><span class="chip">UE4 PIDATx</span></div>
+        </a>
+
+        <a class="card clip ring reveal" href="lab-workflow.html">
+          <div class="card-top">
+            <span class="card-labels"><span class="card-cat" data-ru="опыт" data-en="experiment">опыт</span></span>
+          </div>
+          <h3 data-ru="Процесс как инструмент" data-en="The workflow as the instrument">Процесс как инструмент</h3>
+          <p data-ru="ТЗ раньше кода, план с выписанными рисками, канбан с агентом на шаг. Этим циклом собраны кейсы на сайте и сам сайт: семь карточек от аудита до закрытия." data-en="A spec before code, a plan with the failure modes written down, a kanban with one agent per step. The cases on this site and the site itself were built this way: seven cards from audit to close.">ТЗ раньше кода, план с выписанными рисками, канбан с агентом на шаг. Этим циклом собраны кейсы на сайте и сам сайт: семь карточек от аудита до закрытия.</p>
+          <div class="chips"><span class="chip">OpenCode</span><span class="chip">DeepSeek</span><span class="chip" data-ru="идёт" data-en="ongoing">идёт</span></div>
+        </a>
+
       </div>
-
-        <div class="holo clip ring">
-          <p class="kicker" data-ru="опыт" data-en="experiment">опыт</p>
-          <h3 data-ru="ПИД-регулятор и промышленная автоматика" data-en="PID control and industrial automation">ПИД-регулятор и промышленная автоматика</h3>
-          <p class="lede" data-ru="Сама разобралась с ПИД-регулированием: написала регулятор и вручную подобрала коэффициенты, плюс лабораторная работа на реле Schneider Zelio Logic." data-en="Taught myself PID control: I wrote the controller and tuned the coefficients by hand, plus lab work on Schneider Zelio Logic relays.">Сама разобралась с ПИД-регулированием: написала регулятор и вручную подобрала коэффициенты, плюс лабораторная работа на реле Schneider Zelio Logic.</p>
-          <div class="chips"><span class="chip">PID</span><span class="chip">Schneider Zelio Logic</span></div>
-        </div>
 
       <h3 style="margin-top:2.6rem" data-ru="Очередь опытов" data-en="In the queue">Очередь опытов</h3>
       <ul class="plain-list">

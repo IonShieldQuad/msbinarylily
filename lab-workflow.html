@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="Процесс как инструмент — MsBinaryLily" data-title-en="The workflow as the instrument — MsBinaryLily" data-desc-ru="Опыт лаборатории: разработка через ТЗ раньше кода, план с преморте-мом, канбан с одной карточкой на прогон, делегирование агентам и проверки-ворота, которые считают результат." data-desc-en="A laboratory experiment: development with a spec before code, a pre-mortem plan, a kanban with one card per run, delegation to agents, and gate scripts that check the result.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Процесс как инструмент — MsBinaryLily</title>
+<meta name="description" content="Опыт лаборатории: разработка через ТЗ раньше кода, план с преморте-мом, канбан с одной карточкой на прогон, делегирование агентам и проверки-ворота, которые считают результат.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">LABORATORY · WORKFLOW</p>
+      <h1 class="page-title" data-ru="Процесс как инструмент" data-en="The workflow as the instrument">Процесс как инструмент</h1>
+      <p class="lede" data-ru="Опыт, который идёт дольше всех остальных и виднее всего по результату: работа с ИИ-агентами, поставленная на дисциплину. ТЗ раньше кода, план с перечисленными способами грохнуться, канбан с одной карточкой на прогон, агенты вместо чата, и ворота, которые проверяют сделанное числами." data-en="The experiment that runs longest and shows most in the output: working with AI agents, put under discipline. A spec before code, a plan that lists how the thing could fail, a kanban with one card per run, agents instead of a chat window, and gates that check the result in numbers.">Опыт, который идёт дольше всех остальных и виднее всего по результату: работа с ИИ-агентами, поставленная на дисциплину. ТЗ раньше кода, план с перечисленными способами грохнуться, канбан с одной карточкой на прогон, агенты вместо чата, и ворота, которые проверяют сделанное числами.</p>
+
+      <div class="lab-spec">
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="до кода" data-en="before code">до кода</p>
+          <h3 data-ru="ТЗ, которое можно проверить" data-en="A spec you can check against">ТЗ, которое можно проверить</h3>
+          <div class="prose">
+            <p data-ru="Каждый проект начинается с цели и требований, из которых требуют постановки вопроса. У Horizon Chamber в репозитории до кода лежат три документа: idea.md с замыслом, vision.md с картиной будущего продукта и specifications.md с требованиями. Дальше — план, где отдельной секцией выписывается, как именно задача провалится, и что тогда станет признаком провала." data-en="Every project starts with a goal and requirements that demand to be checkable. In the Horizon Chamber repository three documents landed before code: idea.md with the intent, vision.md with the picture of the future product and specifications.md with the requirements. After that comes a plan in which one section lists exactly how the task will fail and what will mark the failure.">Каждый проект начинается с цели и требований, из которых требуют постановки вопроса. У Horizon Chamber в репозитории до кода лежат три документа: idea.md с замыслом, vision.md с картиной будущего продукта и specifications.md с требованиями. Дальше — план, где отдельной секцией выписывается, как именно задача провалится, и что тогда станет признаком провала.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="по шагам" data-en="step by step">по шагам</p>
+          <h3 data-ru="Канбан и агенты вместо чата" data-en="A kanban and agents instead of a chat">Канбан и агенты вместо чата</h3>
+          <div class="prose">
+            <p data-ru="Сложная работа режется на карточки, и за один прогон делается одна карточка по-настоящему, до проверенного результата. У каждой роли свой вход: исполнитель пишет код, ревьюер проверяет против ТЗ, отдельный шаг прогоняет ворота. Запросы к агенту уходят не отрывочными репликами, а вместе с контекстом задачи, ограничениями и требованием отчитаться артефактами." data-en="Complex work is cut into cards, and one run carries one card all the way to a checked result. Each role has its own input: an implementer writes code, a reviewer checks it against the spec, a separate step runs the gates. Requests to the agent arrive with the task context and constraints attached, plus a demand to report in artifacts.">Сложная работа режется на карточки, и за один прогон делается одна карточка по-настоящему, до проверенного результата. У каждой роли свой вход: исполнитель пишет код, ревьюер проверяет против ТЗ, отдельный шаг прогоняет ворота. Запросы к агенту уходят не отрывочными репликами, а вместе с контекстом задачи, ограничениями и требованием отчитаться артефактами.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="проверка" data-en="verification">проверка</p>
+          <h3 data-ru="Ворота, которые считают" data-en="Gates that count">Ворота, которые считают</h3>
+          <div class="prose">
+            <p data-ru="У этого сайта проверка встроена в сборку: генератор собирает 19 кейсов из разметки, отдельный скрипт обходит все страницы в headless-браузере и сверяет состав блоков, якоря и переключение языка, ещё два смотрят ссылки и стиль текста. Отчёт — списки с числами, а не «вроде работает». Этот цикл и есть эксперимент: не «агент написал», а «ворота прошли, вот лог»." data-en="This site has its verification built into the build: a generator turns markup into 19 cases, a script walks every page in a headless browser and checks the block structure, anchors and language switching, and two more inspect links and prose style. The report is lists of numbers, not a hopeful word. That loop is the experiment: not that an agent wrote something, but that the gates passed and produced a log.">У этого сайта проверка встроена в сборку: генератор собирает 19 кейсов из разметки, отдельный скрипт обходит все страницы в headless-браузере и сверяет состав блоков, якоря и переключение языка, ещё два смотрят ссылки и стиль текста. Отчёт — списки с числами, а не «вроде работает». Этот цикл и есть эксперимент: не «агент написал», а «ворота прошли, вот лог».</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="цена" data-en="cost">цена</p>
+          <h3 data-ru="Счёт за токены как часть процесса" data-en="The token bill as part of the process">Счёт за токены как часть процесса</h3>
+          <div class="prose">
+            <p data-ru="Когда агент работает в цикле, первое, что начинает портиться, — расход. Поэтому в процесс входят лимиты на прогон, кэш повторяющихся ответов, расписание и дешёвая модель там, где хватает дешёвой. Это не про экономию на качестве, а про то, чтобы эксперимент можно было себе позволить каждый день." data-en="When an agent works in a loop the first thing that breaks is the bill. So the process includes per-run caps, caching for repeated answers, a schedule, and a cheap model where a cheap model is enough. It is not about thrift over quality, it is about affording the experiment every day.">Когда агент работает в цикле, первое, что начинает портиться, — расход. Поэтому в процесс входят лимиты на прогон, кэш повторяющихся ответов, расписание и дешёвая модель там, где хватает дешёвой. Это не про экономию на качестве, а про то, чтобы эксперимент можно было себе позволить каждый день.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chips" style="margin-top:1.8rem">
+        <span class="chip">OpenCode</span><span class="chip">DeepSeek</span><span class="chip" data-ru="спецификации до кода" data-en="specs before code">спецификации до кода</span><span class="chip" data-ru="отчёт артефактами" data-en="report in artifacts">отчёт артефактами</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" href="laboratory.html" data-ru="← к лаборатории" data-en="← to the laboratory"><span>← к лаборатории</span></a>
+        <a class="btn" href="projects.html" data-ru="к кейсам" data-en="to the cases"><span>к кейсам</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hover.js"></script>
+</body>
+</html>

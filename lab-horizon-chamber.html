@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="Horizon Chamber — MsBinaryLily" data-title-en="Horizon Chamber — MsBinaryLily" data-desc-ru="Опыт лаборатории: Horizon Chamber — десктоп-приложение на FastAPI и PyWebView: небула по часам, рассветный будильник, канбан с целями, учёт активности через Win32 и лента из n8n по SSE." data-desc-en="A laboratory experiment: Horizon Chamber, a desktop app on FastAPI and PyWebView with a clock-driven nebula, a sunrise alarm, goals and kanban, Win32 activity tracking and an n8n feed over SSE.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Chamber — MsBinaryLily</title>
+<meta name="description" content="Опыт лаборатории: Horizon Chamber — десктоп-приложение на FastAPI и PyWebView: небула по часам, рассветный будильник, канбан с целями, учёт активности через Win32 и лента из n8n по SSE.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">LABORATORY · HORIZON CHAMBER</p>
+      <h1 class="page-title" data-ru="Horizon Chamber: рабочий стол одной страницей" data-en="Horizon Chamber: a whole desktop in one page">Horizon Chamber: рабочий стол одной страницей</h1>
+      <p class="lede" data-ru="Приложение, которое живёт на экране весь день. Небула на canvas меняет цвет по системным часам, будильник поднимает рассветом, мысли раскладываются в задачи и канбан, активность считается через Win32, лента приходит из n8n. Всё это — один процесс на FastAPI и одно окно." data-en="An app that lives on screen all day. A canvas nebula changes colour with the system clock, an alarm raises a sunrise, thoughts are sorted into tasks and a kanban board, activity is counted through Win32, and a feed arrives from n8n. All of it runs as one FastAPI process in one window.">Приложение, которое живёт на экране весь день. Небула на canvas меняет цвет по системным часам, будильник поднимает рассветом, мысли раскладываются в задачи и канбан, активность считается через Win32, лента приходит из n8n. Всё это — один процесс на FastAPI и одно окно.</p>
+
+      <div class="case-gallery" style="margin-top:1.8rem">
+        <figure class="case-figure">
+          <img src="assets/lab/horizon-chamber.webp" alt="Horizon Chamber screenshot: feed, stats, kanban and chat panels over an orange nebula" loading="lazy" decoding="async">
+          <figcaption data-ru="Скриншот из репозитория: четыре панели поверх небулы — лента, статистика с кнопкой Start Sunrise, канбан и чат." data-en="The screenshot from the repository: four panels over the nebula, a feed, stats with the Start Sunrise button, a kanban board and a chat.">Скриншот из репозитория: четыре панели поверх небулы — лента, статистика с кнопкой Start Sunrise, канбан и чат.</figcaption>
+        </figure>
+      </div>
+
+      <div class="lab-spec">
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="что это" data-en="what it is">что это</p>
+          <h3 data-ru="Один процесс, одно окно" data-en="One process, one window">Один процесс, одно окно</h3>
+          <div class="prose">
+            <p data-ru="Бэкенд — FastAPI, фронтенд — ванильный JavaScript и canvas без CDN, база — SQLite через aiosqlite. Считает и классифицирует DeepSeek через httpx. Запускается тремя способами: сервером в браузере, нативным окном через PyWebView или одним .exe, собранным PyInstaller." data-en="The backend is FastAPI, the frontend is vanilla JavaScript and canvas with no CDN, the database is SQLite through aiosqlite, and DeepSeek over httpx does the classification. It starts three ways: a server in the browser, a native window through PyWebView, or a single .exe built with PyInstaller.">Бэкенд — FastAPI, фронтенд — ванильный JavaScript и canvas без CDN, база — SQLite через aiosqlite. Считает и классифицирует DeepSeek через httpx. Запускается тремя способами: сервером в браузере, нативным окном через PyWebView или одним .exe, собранным PyInstaller.</p>
+            <p data-ru="desktop_app.py поднимает uvicorn в фоновом потоке, ждёт ответа от /api/health и открывает окно PyWebView на 127.0.0.1. Закрытие окна гасит сервер. Репозиторий жил с 21 июня по 3 июля 2026 года." data-en="desktop_app.py starts uvicorn in a daemon thread, waits for /api/health to answer, and opens a PyWebView window on 127.0.0.1. Closing the window shuts the server down. The repository lived from 21 June to 3 July 2026.">desktop_app.py поднимает uvicorn в фоновом потоке, ждёт ответа от /api/health и открывает окно PyWebView на 127.0.0.1. Закрытие окна гасит сервер. Репозиторий жил с 21 июня по 3 июля 2026 года.</p>
+            <p data-ru="В зависимостях нет ничего сверх питона и трёх пакетов: на выходе один HorizonChamber.exe, которому нужен только WebView2 Runtime, уже встроенный в свежие Windows." data-en="The dependency list asks for nothing beyond Python and the packages in requirements.txt: the output is one HorizonChamber.exe, which needs only the WebView2 Runtime already shipped with current Windows builds.">В зависимостях нет ничего сверх питона и трёх пакетов: на выходе один HorizonChamber.exe, которому нужен только WebView2 Runtime, уже встроенный в свежие Windows.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="рассвет" data-en="sunrise">рассвет</p>
+          <h3 data-ru="Шестьдесят секунд от тьмы к золоту" data-en="Sixty seconds from dark to gold">Шестьдесят секунд от тьмы к золоту</h3>
+          <div class="prose">
+            <p data-ru="Ручной рассвет — это 60-секундная последовательность: canvas уходит в золото, а Web Audio ведёт синусоиду с 440 до 880 Гц. Авторасписание сервер проверяет каждые 30 секунд и включает рассвет в заданное время. Если сервер недоступен, срабатывает копия расписания в localStorage." data-en="The manual sunrise is a 60-second sequence: the canvas fades to gold while Web Audio sweeps a sine from 440 to 880 Hz. The server checks the auto-schedule every 30 seconds and fires the sunrise at the set time. When the server cannot be reached, a copy of the schedule in localStorage still fires it.">Ручной рассвет — это 60-секундная последовательность: canvas уходит в золото, а Web Audio ведёт синусоиду с 440 до 880 Гц. Авторасписание сервер проверяет каждые 30 секунд и включает рассвет в заданное время. Если сервер недоступен, срабатывает копия расписания в localStorage.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="активность" data-en="activity">активность</p>
+          <h3 data-ru="Окно, фокус и простой" data-en="Window, focus and idle time">Окно, фокус и простой</h3>
+          <div class="prose">
+            <p data-ru="Десктопная версия смотрит, какое окно в фокусе и сколько вы простояли, через нативный Win32 API. В верхней строке видно текущее приложение, справа — столбики Today's Focus по времени. Данные остаются на машине, в SQLite: опрос каждые 3 секунды, простой с 60 секунд, чистка записей старше 30 дней." data-en="The desktop build watches which window holds focus and how long you have been idle through the native Win32 API. The top bar shows the current app, and a Today's Focus chart on the right ranks apps by time. The data stays on the machine in SQLite: poll every 3 seconds, idle after 60, records older than 30 days pruned.">Десктопная версия смотрит, какое окно в фокусе и сколько вы простояли, через нативный Win32 API. В верхней строке видно текущее приложение, справа — столбики Today's Focus по времени. Данные остаются на машине, в SQLite: опрос каждые 3 секунды, простой с 60 секунд, чистка записей старше 30 дней.</p>
+            <p data-ru="В браузерном режиме слежка выключена по умолчанию, в десктопном включена. На macOS и Linux живут заглушки и ответ unknown." data-en="In browser mode tracking is off by default and in desktop mode it is on. On macOS and Linux there are stubs that return unknown.">В браузерном режиме слежка выключена по умолчанию, в десктопном включена. На macOS и Linux живут заглушки и ответ unknown.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="лента" data-en="feed">лента</p>
+          <h3 data-ru="n8n приносит, SSE отдаёт" data-en="n8n brings it, SSE delivers it">n8n приносит, SSE отдаёт</h3>
+          <div class="prose">
+            <p data-ru="Лента наполняется из n8n: вебхук присылает разобранные материалы из YouTube, LessWrong, Discord и RSS, приём закрыт ключом FEED_API_KEY. Карточки сортируются по оценке релевантности, их можно отклонить и вернуть. Новые items приходят по SSE без перезагрузки. Ручной запрос не чаще раза в 30 минут, фоновый планировщик проверяет условия каждую минуту." data-en="The feed is filled from n8n: a webhook sends summarised items from YouTube, LessWrong, Discord and RSS, and the ingest endpoint is guarded by FEED_API_KEY. Cards carry relevance scores and categories, and can be dismissed and restored. New items arrive over SSE without a reload. A manual fetch is limited to once per 30 minutes, and a background scheduler checks every minute.">Лента наполняется из n8n: вебхук присылает разобранные материалы из YouTube, LessWrong, Discord и RSS, приём закрыт ключом FEED_API_KEY. Карточки сортируются по оценке релевантности, их можно отклонить и вернуть. Новые items приходят по SSE без перезагрузки. Ручной запрос не чаще раза в 30 минут, фоновый планировщик проверяет условия каждую минуту.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="цели и тесты" data-en="goals and tests">цели и тесты</p>
+          <h3 data-ru="Одиннадцать модулей тестов" data-en="Eleven test modules">Одиннадцать модулей тестов</h3>
+          <div class="prose">
+            <p data-ru="Канбан живёт на четырёх колонках Today, Doing, Done и Overdue, цели получают типы от модели, задачи дробятся на подзадачи, незакрытое переносится на следующий день. На всё это есть 11 модулей pytest: API, база, клиент DeepSeek, планировщик, движок целей, лента, активность и монитор." data-en="The kanban board runs on four columns, Today, Doing, Done and Overdue. Goals get their type from the model, tasks split into subtasks, and unfinished work carries over to the next day. The code is covered by 11 pytest modules: API, database, the DeepSeek client, the scheduler, the goal engine, the feed, activity and the monitor.">Канбан живёт на четырёх колонках Today, Doing, Done и Overdue, цели получают типы от модели, задачи дробятся на подзадачи, незакрытое переносится на следующий день. На всё это есть 11 модулей pytest: API, база, клиент DeepSeek, планировщик, движок целей, лента, активность и монитор.</p>
+            <p><code>pytest tests/ -v</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="края" data-en="rough edges">края</p>
+          <h3 data-ru="Что честно названо MVP" data-en="What the README calls MVP">Что честно названо MVP</h3>
+          <div class="prose">
+            <p data-ru="Расписание рассвета хранится в памяти и сбрасывается при перезапуске сервера. Учёт активности на Windows полный, на других системах заготовки. Один .exe требует WebView2 Runtime на старых сборках Windows. В readme проект сам называет себя ранним MVP, и это лучше читается как «работает, но края видны»." data-en="The sunrise schedule lives in memory and resets when the server restarts. Activity tracking is full on Windows and stubbed elsewhere. The single .exe needs the WebView2 Runtime on older Windows builds. The readme calls itself an early MVP, which reads honestly as working software with visible edges.">Расписание рассвета хранится в памяти и сбрасывается при перезапуске сервера. Учёт активности на Windows полный, на других системах заготовки. Один .exe требует WebView2 Runtime на старых сборках Windows. В readme проект сам называет себя ранним MVP, и это лучше читается как «работает, но края видны».</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chips" style="margin-top:1.8rem">
+        <span class="chip">Python 3.9+</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">PyWebView</span><span class="chip">n8n</span><span class="chip">DeepSeek</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/IonShieldQuad/horizon-chamber" target="_blank" rel="noopener noreferrer"><span data-ru="репозиторий на GitHub" data-en="repository on GitHub">репозиторий на GitHub</span></a>
+        <a class="btn" href="laboratory.html" data-ru="← к лаборатории" data-en="← to the laboratory"><span>← к лаборатории</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hover.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="Три прототипа на Unreal Engine 4 — MsBinaryLily" data-title-en="Three prototypes in Unreal Engine 4 — MsBinaryLily" data-desc-ru="Опыт лаборатории: игры на Unreal Engine 4 из 2016–2019 годов — блоковый конструктор боевых машин MyProject, его переделка AI_RPG_Project и сеточный конструктор ConstructionGameUP на C++." data-desc-en="A laboratory experiment: Unreal Engine 4 games from 2016–2019 — the MyProject combat vehicle builder, its rework AI_RPG_Project, and the C++ grid construction sandbox ConstructionGameUP.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три прототипа на Unreal Engine 4 — MsBinaryLily</title>
+<meta name="description" content="Опыт лаборатории: игры на Unreal Engine 4 из 2016–2019 годов — блоковый конструктор боевых машин MyProject, его переделка AI_RPG_Project и сеточный конструктор ConstructionGameUP на C++.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">LABORATORY · UNREAL ENGINE 4</p>
+      <h1 class="page-title" data-ru="Три прототипа на Unreal Engine 4" data-en="Three prototypes in Unreal Engine 4">Три прототипа на Unreal Engine 4</h1>
+      <p class="lede" data-ru="С 2016 по 2019 год я делала игры на UE4. В git они не попали, на GitHub их нет. В октябре 2026 года они восстановились из архива на 19,4 ГБ, снятого перед тем, как папка проектов ушла на чистый диск. Внутри — блоковый конструктор боевых машин, его перерождение под RPG и сеточный конструктор на C++, который запускается сегодня." data-en="Between 2016 and 2019 I built games in UE4. They never went into git and are not on GitHub. In October 2026 they were recovered from a 19.4 GB archive taken before the project folder was wiped. Inside: a block-built combat vehicle game, its rework toward an RPG, and a C++ grid construction sandbox that still launches today.">С 2016 по 2019 год я делала игры на UE4. В git они не попали, на GitHub их нет. В октябре 2026 года они восстановились из архива на 19,4 ГБ, снятого перед тем, как папка проектов ушла на чистый диск. Внутри — блоковый конструктор боевых машин, его перерождение под RPG и сеточный конструктор на C++, который запускается сегодня.</p>
+
+      <div class="case-gallery" style="margin-top:1.8rem">
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-buildmode.webp" alt="Unreal Engine 4 build mode: a blue holographic block overlay and a team HUD panel, 2017" loading="lazy" decoding="async">
+          <figcaption data-ru="MyProject, 2017: режим сборки с голографической сеткой и панелью Target / Your Team." data-en="MyProject, 2017: build mode with a holographic grid and the Target / Your Team panel.">MyProject, 2017: режим сборки с голографической сеткой и панелью Target / Your Team.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-missile-combat.webp" alt="Missile combat in the Unreal Engine 4 vehicle game with temperature readouts on the HUD, 2017" loading="lazy" decoding="async">
+          <figcaption data-ru="Ракетный бой: в HUD температура 465 K на фоне 284 K." data-en="Missile combat: the HUD reads 465 K against a 284 K ambient.">Ракетный бой: в HUD температура 465 K на фоне 284 K.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-laser-combat.webp" alt="Laser combat in the Unreal Engine 4 vehicle game seen in flight, 2017" loading="lazy" decoding="async">
+          <figcaption data-ru="Бой на лазерах: в HUD 296 K и поле Laser." data-en="Laser combat: the HUD reads 296 K and carries a Laser weapon bar.">Бой на лазерах: в HUD 296 K и поле Laser.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-blueprint.webp" alt="Unreal Engine 4 Blueprint graph of the BuildCore actor with shield and health variables" loading="lazy" decoding="async">
+          <figcaption data-ru="Blueprint BuildCore: здоровье и щиты, расчёт урона, GetShieldGens и GetShieldCaps." data-en="The BuildCore blueprint: health and shield variables, damage calculation, GetShieldGens and GetShieldCaps.">Blueprint BuildCore: здоровье и щиты, расчёт урона, GetShieldGens и GetShieldCaps.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-construction-build.webp" alt="ConstructionGameUP build mode with a glowing wireframe cube on a placement grid, 2018" loading="lazy" decoding="async">
+          <figcaption data-ru="ConstructionGameUP, 2018: режим строительства, светящийся куб на сетке." data-en="ConstructionGameUP, 2018: build mode with a glowing cube on the placement grid.">ConstructionGameUP, 2018: режим строительства, светящийся куб на сетке.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/unreal-construction-menu.webp" alt="ConstructionGameUP main menu from 2018" loading="lazy" decoding="async">
+          <figcaption data-ru="Главное меню ConstructionGameUP, 2018." data-en="The ConstructionGameUP main menu, 2018.">Главное меню ConstructionGameUP, 2018.</figcaption>
+        </figure>
+      </div>
+
+      <div class="lab-spec">
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="что это" data-en="what it is">что это</p>
+          <h3 data-ru="Аккаунт без единого коммита" data-en="An archive with no commit in it">Аккаунт без единого коммита</h3>
+          <div class="prose">
+            <p data-ru="Три проекта лежали в D:\UE4PR, который очистили 20 июня 2019 года. Уцелел архив UE4PR.RAR на 19,4 ГБ и несколько скриншотов на другом диске. Игры писались с 2016 по 2019 год, ни одна не попала в git, и ни одна не опубликована. 10 октября 2026 года я разобрала архив по ассетам, логам, ini и исходникам." data-en="Three projects lived in D:\UE4PR, which was wiped on 20 June 2019. What survived is the 19.4 GB UE4PR.RAR archive and a handful of screenshots on another drive. The games were written between 2016 and 2019, none went into git, and none was published. On 10 October 2026 I went through the archive asset by asset, log by log, ini by ini and source by source.">Три проекта лежали в D:\UE4PR, который очистили 20 июня 2019 года. Уцелел архив UE4PR.RAR на 19,4 ГБ и несколько скриншотов на другом диске. Игры писались с 2016 по 2019 год, ни одна не попала в git, и ни одна не опубликована. 10 октября 2026 года я разобрала архив по ассетам, логам, ini и исходникам.</p>
+            <p><code data-ru="MyProject / Vehicles · AI_RPG_Project · ConstructionGameUP" data-en="MyProject / Vehicles · AI_RPG_Project · ConstructionGameUP">MyProject / Vehicles · AI_RPG_Project · ConstructionGameUP</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="MyProject" data-en="MyProject">MyProject</p>
+          <h3 data-ru="Конструктор боевых машин" data-en="The combat vehicle builder">Конструктор боевых машин</h3>
+          <div class="prose">
+            <p data-ru="Проект шёл на движке с 4.10 до 4.16, только на Blueprints, поверх шаблона First Person. В копии 4.14 нашлось 140 blueprints, 41 материал, 24 системы частиц, 9 мешей и 3 звука. Блоки строятся от ядра: BuildCore, BuildBlock с формами Tetra, Prism, InvTetra и Glass, лифтовые LevEngine и RocketEngine, генераторы ShieldGen и конденсаторы ShieldCap, луч починки RepairBeam. Турели жили отдельными семьями: LaserCIWS, LaserRotating, LaserDefence, MachinegunTargetting, MortarTargetting, RailgunTargetting, MissileSilo." data-en="The project ran on engine versions 4.10 through 4.16, Blueprints only, on top of the First Person template. The 4.14 copy holds 140 blueprints, 41 materials, 24 particle systems, 9 meshes and 3 sounds. Blocks attach to a core: BuildCore, BuildBlock with Tetra, Prism, InvTetra and Glass shapes, LevEngine and RocketEngine thrusters, ShieldGen generators and ShieldCap capacitors, a RepairBeam. Turrets lived as standalone families: LaserCIWS, LaserRotating, LaserDefence, MachinegunTargetting, MortarTargetting, RailgunTargetting, MissileSilo.">Проект шёл на движке с 4.10 до 4.16, только на Blueprints, поверх шаблона First Person. В копии 4.14 нашлось 140 blueprints, 41 материал, 24 системы частиц, 9 мешей и 3 звука. Блоки строятся от ядра: BuildCore, BuildBlock с формами Tetra, Prism, InvTetra и Glass, лифтовые LevEngine и RocketEngine, генераторы ShieldGen и конденсаторы ShieldCap, луч починки RepairBeam. Турели жили отдельными семьями: LaserCIWS, LaserRotating, LaserDefence, MachinegunTargetting, MortarTargetting, RailgunTargetting, MissileSilo.</p>
+            <p data-ru="Масса у блоков своя: MassInKgOverride, SetMassScale, RaiseMassToPower и InertiaTensorScale, поэтому полёт считался честным rigid body, а не парящими актёрами. HUD персонажа держит HP 500, максимум щита 300, регенерацию 60 и задержку 3. В сохранениях 4.16 лежит 16 собранных машин." data-en="Every block carries its own mass through MassInKgOverride, SetMassScale, RaiseMassToPower and InertiaTensorScale, so flight ran as a real rigid body over floating actors. The player HUD holds 500 HP, 300 maximum shield, 60 regeneration and a delay of 3. Saves in 4.16 hold 16 finished vehicle designs.">Масса у блоков своя: MassInKgOverride, SetMassScale, RaiseMassToPower и InertiaTensorScale, поэтому полёт считался честным rigid body, а не парящими актёрами. HUD персонажа держит HP 500, максимум щита 300, регенерацию 60 и задержку 3. В сохранениях 4.16 лежит 16 собранных машин.</p>
+            <p data-ru="Сборка пакетовалась дважды: 28 января 2017 года на 4.14 и 10 мая 2017 года на 4.15. Оба архива сборок удалены, поэтому запустить игру сегодня нельзя, остались только скриншоты и разобранный архив." data-en="The game was packaged twice: 28 January 2017 on 4.14 and 10 May 2017 on 4.15. Both build archives were deleted, so there is nothing to launch today, only the screenshots and the unpacked archive.">Сборка пакетовалась дважды: 28 января 2017 года на 4.14 и 10 мая 2017 года на 4.15. Оба архива сборок удалены, поэтому запустить игру сегодня нельзя, остались только скриншоты и разобранный архив.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="урон и тепло" data-en="damage and heat">урон и тепло</p>
+          <h3 data-ru="Четыре слоя защиты" data-en="Four layers of defence">Четыре слоя защиты</h3>
+          <div class="prose">
+            <p data-ru="Замысел я записала отдельным документом в 2026 году: игра в духе Robocraft, где машину собирают из деталей, а из кабины можно выйти и идти пешком. Урон проходит четыре слоя: щит, броня, структурное здоровье, работоспособность. Щит регенерирует и боится EMP. Броня держит слабые удары, но медленно слабеет под долгим огнём. Ниже 100 % структурного здоровья урон начинает протекать внутрь. Функциональное здоровье отвечает за то, работает ли блок, и его опускают EMP и урон." data-en="I wrote the design down in its own document in 2026: a Robocraft-style game where a machine is assembled from parts and you can climb out of the cockpit and walk on foot. Damage passes four layers: shield, armour, structural health, functional health. The shield regenerates and fears EMP. Armour shrugs off weak hits but slowly weakens under sustained fire. Below 100 % structural health damage bleeds inward. Functional health decides whether a block works, and EMP and damage both drag it down.">Замысел я записала отдельным документом в 2026 году: игра в духе Robocraft, где машину собирают из деталей, а из кабины можно выйти и идти пешком. Урон проходит четыре слоя: щит, броня, структурное здоровье, работоспособность. Щит регенерирует и боится EMP. Броня держит слабые удары, но медленно слабеет под долгим огнём. Ниже 100 % структурного здоровья урон начинает протекать внутрь. Функциональное здоровье отвечает за то, работает ли блок, и его опускают EMP и урон.</p>
+            <p data-ru="Типов урона четыре: кинетический с перепроникновением, термический с нагревом цели, взрывной по поверхности и EMP по щитам и функциям. В ассетах 4.16 всё подтверждается именами: классов урона семь — Damage_Kinetic, Damage_Thermal, Damage_Explosive, Damage_Ion (это EMP), Damage_OverheatHull, Damage_OverheatInt и Damage_Repair." data-en="There are four damage types: kinetic with overpenetration, thermal that heats the target, blast that beats on surfaces, and EMP that attacks shields and functions. The 4.16 assets confirm the model by name: seven damage classes exist, Damage_Kinetic, Damage_Thermal, Damage_Explosive, Damage_Ion (the EMP one), Damage_OverheatHull, Damage_OverheatInt and Damage_Repair.">Типов урона четыре: кинетический с перепроникновением, термический с нагревом цели, взрывной по поверхности и EMP по щитам и функциям. В ассетах 4.16 всё подтверждается именами: классов урона семь — Damage_Kinetic, Damage_Thermal, Damage_Explosive, Damage_Ion (это EMP), Damage_OverheatHull, Damage_OverheatInt и Damage_Repair.</p>
+            <p data-ru="Модель тепла в копии 4.16 тоже названа целиком: Conduction, Convection и Radiation с отдельными флагами включения, три узла CoreTemp, IntTemp и AmbientTemp с раздельными ёмкостями, нагрев от тяги ThrustHeat и ThrustDamage. Щиты получили TotalShieldMax, ShieldIntensity и деление на ShieldAlly, ShieldEnemy и ShieldNeutral. Стабилизация полёта сделана на PIDATx, а рабочие сохранения так и названы: PID Test и PID Test 2." data-en="The heat model in the 4.16 copy is named in full as well: Conduction, Convection and Radiation each with its own enable flag, three nodes CoreTemp, IntTemp and AmbientTemp with separate capacities, and ThrustHeat and ThrustDamage fed by the engines. Shields gained TotalShieldMax, ShieldIntensity and a split into ShieldAlly, ShieldEnemy and ShieldNeutral. Flight stabilisation runs on PIDATx, and the working saves are literally named PID Test and PID Test 2.">Модель тепла в копии 4.16 тоже названа целиком: Conduction, Convection и Radiation с отдельными флагами включения, три узла CoreTemp, IntTemp и AmbientTemp с раздельными ёмкостями, нагрев от тяги ThrustHeat и ThrustDamage. Щиты получили TotalShieldMax, ShieldIntensity и деление на ShieldAlly, ShieldEnemy и ShieldNeutral. Стабилизация полёта сделана на PIDATx, а рабочие сохранения так и названы: PID Test и PID Test 2.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="честный край" data-en="the honest edge">честный край</p>
+          <h3 data-ru="Что осталось замыслом" data-en="What stayed intent">Что осталось замыслом</h3>
+          <div class="prose">
+            <p data-ru="Раздельных структурного и функционального здоровья в ассетах нет: ни StructHealth, ни FuncHealth. Четыре слоя — это замысел, который в 4.16 раскладывался на класс брони, тепло и ключи активации. Выхода из кабины и пешего режима тоже не нашлось: Cockpit в файлах не встречается, а PlayerMode и Mode — лишь вероятный дом для переключателя. Материалы существуют как физические ассеты, но плотности и прочности по материалам не видно." data-en="No separate structural and functional health pair exists in the assets: neither StructHealth nor FuncHealth appears. The four layers are intent that was being folded into armour class, heat and activation keys by 4.16. Leaving the cockpit is not evidenced either: Cockpit appears nowhere, and PlayerMode and Mode are only the likeliest home for a switch. Materials exist as physics assets, while per-material density and durability are not found.">Раздельных структурного и функционального здоровья в ассетах нет: ни StructHealth, ни FuncHealth. Четыре слоя — это замысел, который в 4.16 раскладывался на класс брони, тепло и ключи активации. Выхода из кабины и пешего режима тоже не нашлось: Cockpit в файлах не встречается, а PlayerMode и Mode — лишь вероятный дом для переключателя. Материалы существуют как физические ассеты, но плотности и прочности по материалам не видно.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="AI_RPG_Project" data-en="AI_RPG_Project">AI_RPG_Project</p>
+          <h3 data-ru="Тот же код, переименованный под RPG" data-en="The same code, renamed toward an RPG">Тот же код, переименованный под RPG</h3>
+          <div class="prose">
+            <p data-ru="Копии 4.14, 4.15 и 4.16 переименовались и переразбирались в AI_RPG_Project на движках от 4.15 до 4.27. Внутри те же Blocks, Projectiles и блюпринты урона, плюс LevelDefaults и ProjectileObject, а Drone1 переехала в Blocks. В 4.16 поверх машины появился слой карты: CombatMap, CombatMapUnit, TileData, WaveTypes, PathInfo и PlayerMode. Это зерно второй игры. Последние сессии в редакторах — 4.16 в июле 2017 года и 4.19–4.20 летом 2018 года, потом проект открывали в 4.21–4.27 уже без сборок." data-en="The 4.14, 4.15 and 4.16 copies were renamed and refactored into AI_RPG_Project across engines 4.15 to 4.27. Inside are the same Blocks, Projectiles and damage blueprints, plus LevelDefaults and ProjectileObject, with Drone1 moved into Blocks. In 4.16 a map layer appeared on top of the vehicle: CombatMap, CombatMapUnit, TileData, WaveTypes, PathInfo and PlayerMode. That is the seed of the second game. The last editor sessions were 4.16 in July 2017 and 4.19–4.20 in the summer of 2018, after which the project was opened in 4.21–4.27 with no new builds.">Копии 4.14, 4.15 и 4.16 переименовались и переразбирались в AI_RPG_Project на движках от 4.15 до 4.27. Внутри те же Blocks, Projectiles и блюпринты урона, плюс LevelDefaults и ProjectileObject, а Drone1 переехала в Blocks. В 4.16 поверх машины появился слой карты: CombatMap, CombatMapUnit, TileData, WaveTypes, PathInfo и PlayerMode. Это зерно второй игры. Последние сессии в редакторах — 4.16 в июле 2017 года и 4.19–4.20 летом 2018 года, потом проект открывали в 4.21–4.27 уже без сборок.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="ConstructionGameUP" data-en="ConstructionGameUP">ConstructionGameUP</p>
+          <h3 data-ru="Куб на сетке, который запускается" data-en="A cube on a grid that still runs">Куб на сетке, который запускается</h3>
+          <div class="prose">
+            <p data-ru="Второй подход к той же идее, на C++ и Blueprint, движок 4.19–4.20.2, 31 файл исходников на 1430 строк и 8–9 блюпринтов. Генератор сетки AConstructionGridGenerator собирает поле 21 × 21 × 11, это 4851 ячейка, в одном InstancedStaticMeshComponent. Камера сама работает курсором: шаг в клетку, движение с доводкой за 0.2 с, автоповтор каждые 0.15 с. Блок ABlock живёт в состояниях None, Enabled, Disabled, Preview и Destroyed, крепится по правилам для каждой грани, а вся постройка — разреженная карта координат TMap с корневым блоком и именованными сохранениями." data-en="A second take on the same idea, in C++ and Blueprint, on engine 4.19–4.20.2: 31 source files, 1,430 lines of C++ and 8–9 blueprints. The AConstructionGridGenerator grid builder lays out a 21 × 21 × 11 field, 4,851 cells, in one InstancedStaticMeshComponent. The camera itself is the cursor: one cell per step, a glide that settles in 0.2 s, auto-repeat every 0.15 s. An ABlock lives in None, Enabled, Disabled, Preview and Destroyed states, attaches by per-face rules, and the whole build is a sparse TMap of coordinates with a root block and named saves.">Второй подход к той же идее, на C++ и Blueprint, движок 4.19–4.20.2, 31 файл исходников на 1430 строк и 8–9 блюпринтов. Генератор сетки AConstructionGridGenerator собирает поле 21 × 21 × 11, это 4851 ячейка, в одном InstancedStaticMeshComponent. Камера сама работает курсором: шаг в клетку, движение с доводкой за 0.2 с, автоповтор каждые 0.15 с. Блок ABlock живёт в состояниях None, Enabled, Disabled, Preview и Destroyed, крепится по правилам для каждой грани, а вся постройка — разреженная карта координат TMap с корневым блоком и именованными сохранениями.</p>
+          <p data-ru="Пакетная сборка от 16 сентября 2018 года жива и запускается сегодня. Меню работает, за ним — известная ошибка: уровень падает через пять секунд после загрузки. Причина найдена и записана в логе ещё 15 сентября 2018 года: AConstructionGameState переопределяет GetWorld() и возвращает nullptr, пока сцена ещё не создана. Лечится удалением переопределения, после чего проект надо пересобрать в UE 4.20 с Visual Studio 2017." data-en="The packaged build from 16 September 2018 is alive and launches today. The menu works, and behind it sits a known bug: the level crashes about five seconds after loading. The cause was found and logged back on 15 September 2018: AConstructionGameState overrides GetWorld() and returns nullptr while the scene does not exist yet. Deleting that override fixes it, after which the project needs a rebuild in UE 4.20 with Visual Studio 2017.">Пакетная сборка от 16 сентября 2018 года жива и запускается сегодня. Меню работает, за ним — известная ошибка: уровень падает через пять секунд после загрузки. Причина найдена и записана в логе ещё 15 сентября 2018 года: AConstructionGameState переопределяет GetWorld() и возвращает nullptr, пока сцена ещё не создана. Лечится удалением переопределения, после чего проект надо пересобрать в UE 4.20 с Visual Studio 2017.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chips" style="margin-top:1.8rem">
+        <span class="chip">UE 4.10–4.20</span><span class="chip">Blueprints</span><span class="chip">C++</span><span class="chip" data-ru="не опубликовано" data-en="never published">не опубликовано</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" href="laboratory.html" data-ru="← к лаборатории" data-en="← to the laboratory"><span>← к лаборатории</span></a>
+        <a class="btn" href="lab-tn2-flash.html" data-ru="другой опыт: TN2 Flash" data-en="another experiment: TN2 Flash"><span>другой опыт: TN2 Flash</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hover.js"></script>
+</body>
+</html>

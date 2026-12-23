@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru" data-title-ru="TN2 Flash: ракета на Lua — MsBinaryLily" data-title-en="TN2 Flash: a cruise missile in Lua — MsBinaryLily" data-desc-ru="Опыт лаборатории: крылатая ракета TN2 Flash для From the Depths — 421 строка Lua: перехват по упреждению, высота над рельефом, распределение целей в стае, уклонение виражами, терминальное наведение и подрыв." data-desc-en="A laboratory experiment: the TN2 Flash cruise missile for From the Depths, 421 lines of Lua covering a lead-point intercept, altitude over terrain, target sharing in a swarm, evasion weaving, terminal guidance and the fuse.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TN2 Flash: ракета на Lua — MsBinaryLily</title>
+<meta name="description" content="Опыт лаборатории: крылатая ракета TN2 Flash для From the Depths — 421 строка Lua: перехват по упреждению, высота над рельефом, распределение целей в стае, уклонение виражами, терминальное наведение и подрыв.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#04060a">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-ru="к содержимому" data-en="skip to content">к содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <canvas class="brand-mark" data-mark data-anim width="30" height="30"></canvas>
+      <span class="brand-name">Ms<b>Binary</b>Lily</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" data-ru="главная" data-en="home">главная</a>
+      <a href="projects.html" data-ru="проекты" data-en="projects">проекты</a>
+      <a href="services.html" data-ru="услуги" data-en="services">услуги</a>
+      <a href="laboratory.html" aria-current="page" data-ru="лаборатория" data-en="laboratory">лаборатория</a>
+      <a href="about.html" data-ru="обо мне" data-en="about">обо мне</a>
+      <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span data-ru="меню" data-en="menu">меню</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section-panel">
+    <div class="wrap">
+      <p class="kicker">LABORATORY · FROM THE DEPTHS</p>
+      <h1 class="page-title" data-ru="TN2 Flash: управляемая ракета на Lua" data-en="TN2 Flash: a guided missile in Lua">TN2 Flash: управляемая ракета на Lua</h1>
+      <p class="lede" data-ru="Крылатая ракета для From the Depths, которая сама находит цель, считает точку перехвата, держит высоту над рельефом и уходит виражами от огня. Вся логика — один скрипт на Lua в 421 строку. Чертежей в игре три варианта, последний сохранён 9 июля 2022 года." data-en="A cruise missile for From the Depths that finds its own target, solves an intercept point, holds altitude over terrain and weaves away from incoming fire. All of its logic sits in one 421-line Lua script. The craft file has three variants, the last saved on 9 July 2022.">Крылатая ракета для From the Depths, которая сама находит цель, считает точку перехвата, держит высоту над рельефом и уходит виражами от огня. Вся логика — один скрипт на Lua в 421 строку. Чертежей в игре три варианта, последний сохранён 9 июля 2022 года.</p>
+
+      <div class="case-gallery" style="margin-top:1.8rem">
+        <figure class="case-figure">
+          <img src="assets/lab/ftd-intel.webp" alt="TN2 Flash cruise missile flying low over a desert coast, the in-game intel image" loading="lazy" decoding="async">
+          <figcaption data-ru="Картинка TN2 Flash из папки Player Intel: ракета над пустыней, кадр от 26 марта 2022 года." data-en="The TN2 Flash picture from the game&#39;s own Player Intel folder: the missile over the desert, a frame from 26 March 2022.">Картинка TN2 Flash из папки Player Intel: ракета над пустыней, кадр от 26 марта 2022 года.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/ftd-tn2-flash.webp" alt="Orthographic render of the TN2 Flash block layout with its cell, size and cost caption" style="width:auto;max-width:min(520px,100%)" loading="lazy" decoding="async">
+          <figcaption data-ru="Рендер по файлу чертежа: 80 ячеек, 5 × 5 × 13 м, стоимость 6474." data-en="A render taken from the blueprint file: 80 cells, 5 × 5 × 13 m, 6474 in cost.">Рендер по файлу чертежа: 80 ячеек, 5 × 5 × 13 м, стоимость 6474.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/lab/ftd-evolution.webp" alt="Contact sheet of the author's From the Depths fleet grouped by game version, with TN1 Flash and TN2 Flash PN in the 3.4 to 3.9 band" loading="lazy" decoding="async">
+          <figcaption data-ru="Флот, разложенный по версиям игры: TN1 Flash и TN2 Flash PN стоят в полосе 3.4–3.9." data-en="The fleet laid out by game version: TN1 Flash and TN2 Flash PN sit in the 3.4–3.9 band.">Флот, разложенный по версиям игры: TN1 Flash и TN2 Flash PN стоят в полосе 3.4–3.9.</figcaption>
+        </figure>
+      </div>
+
+      <div class="lab-spec">
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="что это" data-en="what it is">что это</p>
+          <h3 data-ru="68 блоков и одна коробка с кодом" data-en="68 blocks and one Lua box">68 блоков и одна коробка с кодом</h3>
+          <div class="prose">
+            <p data-ru="Ракета-камикадзе: цель — попасть. Корпус собран из 68 блоков, стоимость 6474. Вся воля живёт в одном блоке с Lua: скрипт читает цель, рельеф, свою скорость и вектор, и каждый тик отдаёт рулям, тяге и подрывному заряду готовые команды." data-en="It is a kamikaze: the goal is to hit. The hull is 68 blocks at a cost of 6474. All of its will lives in one Lua block: the script reads the target, the terrain, its own speed and vectors, and every tick hands the fins, the throttle and the fuse a ready command.">Ракета-камикадзе: цель — попасть. Корпус собран из 68 блоков, стоимость 6474. Вся воля живёт в одном блоке с Lua: скрипт читает цель, рельеф, свою скорость и вектор, и каждый тик отдаёт рулям, тяге и подрывному заряду готовые команды.</p>
+            <p><code data-ru="421 строка · 14 023 символа · 68 блоков" data-en="421 lines · 14,023 characters · 68 blocks">421 строка · 14 023 символа · 68 блоков</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="перехват" data-en="intercept">перехват</p>
+          <h3 data-ru="Квадратное уравнение встречи" data-en="The quadratic meeting equation">Квадратное уравнение встречи</h3>
+          <div class="prose">
+            <p data-ru="Цель проходит четыре проверки: высота от −10 до 500, дальность до 5000, скорость сближения меньше 140. Точка перехвата — решение уравнения встречи по скорости цели, своей скорости и углу между линией визирования и курсом цели. Если положительного корня нет, остаётся запасной срок: дистанция, делённая на 0.75 своей скорости." data-en="A target has to pass four checks: altitude from −10 to 500, range under 5000, closing speed below 140. The intercept point is the root of the meeting equation over target speed, own speed and the angle between the line of sight and the target course. When no positive root exists, the fallback is distance divided by 0.75 of own speed.">Цель проходит четыре проверки: высота от −10 до 500, дальность до 5000, скорость сближения меньше 140. Точка перехвата — решение уравнения встречи по скорости цели, своей скорости и углу между линией визирования и курсом цели. Если положительного корня нет, остаётся запасной срок: дистанция, делённая на 0.75 своей скорости.</p>
+            <p data-ru="Пропорциональная навигация в файле тоже есть, функция GetPN считает курсовое рассогласование через ZEM, но в Update она закомментирована." data-en="Proportional navigation is present in the file as well: GetPN computes the course error through ZEM, but the call is commented out in Update.">Пропорциональная навигация в файле тоже есть, функция GetPN считает курсовое рассогласование через ZEM, но в Update она закомментирована.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="высота" data-en="altitude">высота</p>
+          <h3 data-ru="Рельеф в трёх точках" data-en="Terrain sampled three times">Рельеф в трёх точках</h3>
+          <div class="prose">
+            <p data-ru="Высота держится в коридоре от 150 до 600. Земля снимается под точкой перехвата, под самой ракетой и под точкой на шаг вперёд. Если земля выше нуля, пол высоты поднимается до земли плюс 150, так что пустыня и гора не режут маршрут." data-en="Altitude is held between 150 and 600. The ground is sampled under the intercept point, under the missile itself and under a point one step ahead. When the ground is above zero, the altitude floor rises to ground plus 150, so a desert and a mountain both stay out of the route.">Высота держится в коридоре от 150 до 600. Земля снимается под точкой перехвата, под самой ракетой и под точкой на шаг вперёд. Если земля выше нуля, пол высоты поднимается до земли плюс 150, так что пустыня и гора не режут маршрут.</p>
+            <p><code data-ru="alt = clamp(maxHeight, 150, 600), затем floor = ground + 150" data-en="alt = clamp(maxHeight, 150, 600), then floor = ground + 150">alt = clamp(maxHeight, 150, 600), затем floor = ground + 150</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="стая" data-en="swarm">стая</p>
+          <h3 data-ru="Каждой ракете — своя цель" data-en="One target per missile">Каждой ракете — своя цель</h3>
+          <div class="prose">
+            <p data-ru="За первые две секунды после схода ракета считает союзников со своим именем чертежа и получает номер sid по порядку координаты X. Дальше номер выбирает цель по кругу: (sid − 1) % число валидных целей. Старая цель держится, пока уходит от прошлой позиции меньше чем на 50 м; замена допускается, если новая цель ближе 1000 м к прошлой точке. Через те же две секунды ракеты встают на ступеньки по 100 м высоты, чтобы не идти крыло в крыло." data-en="During the first two seconds after launch a missile counts friendlies carrying its own blueprint name and takes a flight number by X order. The number then picks the target by rotation: (sid − 1) % valid targets. The old target is kept while it stays within 50 m of its last position, and a replacement is accepted when it starts within 1000 m of the last point. After those same two seconds the missiles step apart by 100 m of altitude so they do not fly wing to wing.">За первые две секунды после схода ракета считает союзников со своим именем чертежа и получает номер sid по порядку координаты X. Дальше номер выбирает цель по кругу: (sid − 1) % число валидных целей. Старая цель держится, пока уходит от прошлой позиции меньше чем на 50 м; замена допускается, если новая цель ближе 1000 м к прошлой точке. Через те же две секунды ракеты встают на ступеньки по 100 м высоты, чтобы не идти крыло в крыло.</p>
+            <p><code>target = targets[(sid − 1) % N]</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="уклонение" data-en="evasion">уклонение</p>
+          <h3 data-ru="Открытый штопор без датчика угрозы" data-en="An open-loop corkscrew, no threat sensor">Открытый штопор без датчика угрозы</h3>
+          <div class="prose">
+            <p data-ru="Датчика угрозы в скрипте нет. Пока цель по земле в 300–2500 м, точка прицеливания смещается в сторону и вверх по синусу и косинусу от своего времени жизни. Ракета уходит с линии огня штопором, и у каждой в стае своя фаза, потому что номер sid прибавляется ко времени." data-en="No threat sensor is read. While the target is 300–2500 m away over the ground, the aim point is offset sideways and upward by a sine and a cosine of its own lifetime. The missile corkscrews off the line of fire, and every missile in a swarm carries its own phase because the flight number is added to time.">Датчика угрозы в скрипте нет. Пока цель по земле в 300–2500 м, точка прицеливания смещается в сторону и вверх по синусу и косинусу от своего времени жизни. Ракета уходит с линии огня штопором, и у каждой в стае своя фаза, потому что номер sid прибавляется ко времени.</p>
+            <p><code>offset = 500 · (sin t · right + cos t · up) · range/1000, t = 4 · (time + sid)</code></p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="финал" data-en="the ending">финал</p>
+          <h3 data-ru="Пикирование и подрыв" data-en="The dive and the fuse">Пикирование и подрыв</h3>
+          <div class="prose">
+            <p data-ru="С 300 м и при угле до цели меньше terminalAngle включается TerminalGuidance: крен выравнивается в ноль, рыскание и тангаж идут прямо по проекции вектора на право и верх. Пока цель дальше 400 м, ракета идёт на высоту, потом пикирует в саму точку цели. Подрыв — RequestComplexControllerStimulus(10): он срабатывает, когда до цели меньше 50 м и скорость упала ниже 25 м/с или цель оказалась больше чем на 90° за кормой." data-en="From 300 m and an angle under terminalAngle, TerminalGuidance takes over: roll is levelled to zero, and yaw and pitch follow the projection of the vector onto right and up. While the target is beyond 400 m the missile flies to altitude, then dives onto the point itself. The impact fuse is RequestComplexControllerStimulus(10), fired when the target is under 50 m away and speed has fallen below 25 m/s, or when the target ends up more than 90° behind the nose.">С 300 м и при угле до цели меньше terminalAngle включается TerminalGuidance: крен выравнивается в ноль, рыскание и тангаж идут прямо по проекции вектора на право и верх. Пока цель дальше 400 м, ракета идёт на высоту, потом пикирует в саму точку цели. Подрыв — RequestComplexControllerStimulus(10): он срабатывает, когда до цели меньше 50 м и скорость упала ниже 25 м/с или цель оказалась больше чем на 90° за кормой.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="семейство" data-en="the family">семейство</p>
+          <h3 data-ru="Три варианта и один предок" data-en="Three variants and one ancestor">Три варианта и один предок</h3>
+          <div class="prose">
+            <p data-ru="Flash — 68 блоков на версии игры 3.5.4.0. P — 151 блок, версия 3.5.2.5, скрипт тот же построчно. PN — 78 блоков, 3.5.2.5, добавляет функцию Accelerate с прямым управлением рулями и тягой, конус terminalAngle 90°, зону уклонения 500–2000 м с частотой 2 и порог скорости цели 120. Перед ними был TN1 Flash: 64 блока, версия 3.4.8.0 и 150 строк скрипта." data-en="Flash is 68 blocks on game version 3.5.4.0. P is 151 blocks on 3.5.2.5 with the same script line for line. PN is 78 blocks on 3.5.2.5 and adds an Accelerate function that drives the control surfaces and throttle directly, a terminalAngle of 90°, an evasion band of 500–2000 m at frequency 2 and a target speed cap of 120. Before them stood TN1 Flash: 64 blocks, game version 3.4.8.0, a 150-line script.">Flash — 68 блоков на версии игры 3.5.4.0. P — 151 блок, версия 3.5.2.5, скрипт тот же построчно. PN — 78 блоков, 3.5.2.5, добавляет функцию Accelerate с прямым управлением рулями и тягой, конус terminalAngle 90°, зону уклонения 500–2000 м с частотой 2 и порог скорости цели 120. Перед ними был TN1 Flash: 64 блока, версия 3.4.8.0 и 150 строк скрипта.</p>
+          </div>
+        </div>
+
+        <div class="holo clip ring">
+          <p class="kicker" data-ru="чего она не умеет" data-en="what it cannot do">чего она не умеет</p>
+          <h3 data-ru="VTOL и шагающие машины" data-en="VTOLs and walkers">VTOL и шагающие машины</h3>
+          <div class="prose">
+            <p data-ru="Вираж уклонения не переносится на VTOL и шагоходы. Он написан для ракеты, которая на полной тяге может направить нос куда угодно. VTOL нужны удержание высоты и боковое смещение, и в скрипте их нет." data-en="The evasion weave does not carry over to VTOLs or walkers. It is written for a missile that can point its nose anywhere at full thrust. A VTOL needs altitude hold and lateral translation, and the script never asks for either.">Вираж уклонения не переносится на VTOL и шагоходы. Он написан для ракеты, которая на полной тяге может направить нос куда угодно. VTOL нужны удержание высоты и боковое смещение, и в скрипте их нет.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="chips" style="margin-top:1.8rem">
+        <span class="chip">Lua</span><span class="chip">From the Depths</span><span class="chip" data-ru="автономное наведение" data-en="autonomous guidance">автономное наведение</span><span class="chip" data-ru="без репозитория, артефакт игры" data-en="no repository, an in-game artifact">без репозитория, артефакт игры</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" href="laboratory.html" data-ru="← к лаборатории" data-en="← to the laboratory"><span>← к лаборатории</span></a>
+        <a class="btn" href="projects.html" data-ru="к кейсам" data-en="to the cases"><span>к кейсам</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="brand-name" style="margin:0 0 .5rem">Ms<b>Binary</b>Lily</p>
+      <p class="footer-meta" data-ru="Лилия Гринина · Тамбов, Россия · UTC+3" data-en="Lilia Grinina · Tambov, Russia · UTC+3">Лилия Гринина · Тамбов, Россия · UTC+3</p>
+      <div class="footer-links" style="margin-top:.9rem">
+        <a href="https://t.me/MsBinaryLily" rel="noopener noreferrer" target="_blank">Telegram</a>
+        <a href="https://github.com/IonShieldQuad" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="contact.html" data-ru="контакты" data-en="contact">контакты</a>
+      </div>
+    </div>
+    <p class="footer-meta" data-ru="© 2026 Лилия Гринина · сайт собран вручную" data-en="© 2026 Lilia Grinina · hand-built">© 2026 Лилия Гринина · сайт собран вручную</p>
+  </div>
+</footer>
+
+<script src="data/cases.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/mark.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hover.js"></script>
+</body>
+</html>

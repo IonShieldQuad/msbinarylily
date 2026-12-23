@@ -35,6 +35,11 @@ const pages = [
   ['about', 'about.html', 'ru-RU', 'ru'],
   ['laboratory', 'laboratory.html', 'ru-RU', 'ru'],
   ['lab-current-field', 'lab-current-field.html', 'ru-RU', 'ru'],
+  ['lab-tn2-flash', 'lab-tn2-flash.html', 'ru-RU', 'ru'],
+  ['lab-unreal', 'lab-unreal.html', 'ru-RU', 'ru'],
+  ['lab-horizon-chamber', 'lab-horizon-chamber.html', 'ru-RU', 'ru'],
+  ['lab-pid', 'lab-pid.html', 'ru-RU', 'ru'],
+  ['lab-workflow', 'lab-workflow.html', 'ru-RU', 'ru'],
   ['contact', 'contact.html', 'ru-RU', 'ru'],
   ['case-n8n', 'case.html?project=n8n-workflows', 'ru-RU', 'ru'],
   ['case-tg', 'case.html?project=tg-aggregator', 'ru-RU', 'ru'],
@@ -1091,7 +1096,8 @@ const gradProfile = (s) => {
      case.html used to end that row with "проекты" while the other pages ended with
      "контакты", so which pages offered a contact link in the footer was accidental. */
   const footerPages = ['index.html', 'projects.html', 'services.html', 'about.html',
-    'laboratory.html', 'contact.html', 'case.html', 'lab-current-field.html'];
+    'laboratory.html', 'contact.html', 'case.html', 'lab-current-field.html',
+    'lab-tn2-flash.html', 'lab-unreal.html', 'lab-horizon-chamber.html', 'lab-pid.html', 'lab-workflow.html'];
   for (const rel of footerPages) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     const block = (html.match(/<div class="footer-links"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
