@@ -452,6 +452,7 @@
       ['impact', 'impact', { ru: 'Результат', en: 'Outcome' }],
       ['deepDive', 'deep-dive', { ru: 'Технические детали', en: 'Technical deep-dive' }],
       ['lessons', 'lessons', { ru: 'Выводы', en: 'Lessons learned' }],
+      ['credits', 'credits', { ru: 'Авторы и лицензии', en: 'Credits' }],
       ['related', 'related', { ru: 'Связанное', en: 'Related' }],
     ].filter(([key]) => c[key] && t(c[key]) && (key !== 'related' || relatedHtml(t(c[key]))));
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T16:14:00Z",
+    "generated_at": "2026-12-23T17:12:50Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
     "case_count": 19
@@ -22,8 +22,8 @@
         "en": "Eleven n8n workflows that survive duplicates and failures"
       },
       "roleShort": {
-        "ru": "Координатор: архитектура и ревью мои, сборка и проверки на ИИ-агентах",
-        "en": "Coordinator: my architecture and review, AI agents on build and checks"
+        "ru": "Я, с помощью ИИ: архитектура и ревью мои, сборка и проверки на ИИ-агентах",
+        "en": "Me, with AI assistance: my architecture and review, AI agents on build and checks"
       },
       "period": {
         "ru": "ноябрь–декабрь 2026",
@@ -59,8 +59,8 @@
         "en": "I finished eleven n8n workflows to the rules a production flow needs: 385 nodes, 5,296 lines of JavaScript in Code nodes, every flow imported into a local n8n 2.29.10 container, run, and its failure branch triggered on purpose. Each scenario is a small system. An input layer accepts, cleans and normalises the event, a core decides and changes state, and an output layer answers and logs."
       },
       "role": {
-        "ru": "Координатор: архитектура, схема сценариев и ревью на мне, и живые прогоны я делала сама. ИИ-агенты под моим руководством написали JSON сценариев, узлы Code и проверки.",
-        "en": "Coordinator: the architecture, the workflow design and the review are mine, and I ran every live pass myself. AI agents wrote the workflow JSON, the Code nodes and the checks under my direction."
+        "ru": "Я, с помощью ИИ: архитектура, схема сценариев и ревью на мне, и живые прогоны я делала сама. ИИ-агенты под моим руководством написали JSON сценариев, узлы Code и проверки.",
+        "en": "Me, with AI assistance: the architecture, the workflow design and the review are mine, and I ran every live pass myself. AI agents wrote the workflow JSON, the Code nodes and the checks under my direction."
       },
       "problem": {
         "ru": "Любой сценарий проходит один раз — на тех данных, под которые его писали. В работе автоматизацию ломают обычные вещи: вебхук пришёл дважды, API лежал полминуты, модель ответила прозой, хотя от неё ждали JSON, токен вставили прямо в узел Set, а поддерживать сценарий будет человек со стороны, который схему не рисовал.\n\nПоэтому сверх темы у каждого сценария было второе требование. Он должен переживать повторный запуск, говорить, что происходит при отказе шага, и читаться по одному экспорту.",
@@ -179,8 +179,8 @@
         "en": "Telegram lead pipeline, specified before its first line"
       },
       "roleShort": {
-        "ru": "Координатор: ТЗ и архитектура мои, код и тесты на ИИ-агентах",
-        "en": "Coordinator: my spec and architecture, AI agents on code and tests"
+        "ru": "Я, с помощью ИИ: ТЗ и архитектура мои, код и тесты на ИИ-агентах",
+        "en": "Me, with AI assistance: my spec and architecture, AI agents on code and tests"
       },
       "period": {
         "ru": "июль–август 2026",
@@ -222,8 +222,8 @@
         "en": "I designed the pipeline as a parser-lite: an allowlist of channels, a keyword filter, DeepSeek scoring relevance and drafting a personalized reply, then a digest with a ready-to-review draft delivered to the team by bot. Six architecture decisions were agreed before any product code, and AI spend was capped at $1 warn and $3 hard stop per day. The implementation stayed partial. Work stopped when the client did not continue, and the approach later grew into a personal job-search tool."
       },
       "role": {
-        "ru": "Координатор: архитектура, решения и спецификация на мне. ИИ-агенты написали код по этой спецификации, я его ревьюила.",
-        "en": "Coordinator: the architecture, the decisions and the specification are mine. AI agents wrote the code under that spec and I reviewed it."
+        "ru": "Я, с помощью ИИ: архитектура, решения и спецификация на мне. ИИ-агенты написали код по этой спецификации, я его ревьюила.",
+        "en": "Me, with AI assistance: the architecture, the decisions and the specification are mine. AI agents wrote the code under that spec and I reviewed it."
       },
       "problem": {
         "ru": "Команде нужны были релевантные сигналы из набора Telegram-каналов, причём без няньки за приложением и без оплаты AI-вызова на каждое сообщение. Требования: не потерять настоящие сообщения (полнота), не пустить спам к человеку (точность), готовить черновики на проверку человеку (никаких автоответов), держать небольшую стоимость AI и выживать при лимитах частоты, обрывах VPN и простоях AI.",
@@ -318,8 +318,8 @@
         "en": "AI drafts the reply, a human presses send"
       },
       "roleShort": {
-        "ru": "Координатор: архитектура и ТЗ мои, код и прогоны на ИИ-агентах",
-        "en": "Coordinator: my architecture and specs, AI agents on code and runs"
+        "ru": "Я, с помощью ИИ: архитектура и ТЗ мои, код и прогоны на ИИ-агентах",
+        "en": "Me, with AI assistance: my architecture and specs, AI agents on code and runs"
       },
       "period": {
         "ru": "2026",
@@ -374,8 +374,8 @@
         "en": "AI drafts, a person approves, nothing sends on its own. I applied that rule in three systems. TG Aggregator is the Telegram lead pipeline, specified in full. telegram-parser is its multi-platform successor: a 10-table service with immutable audit events, optimistic concurrency and an outbox, where live delivery is rejected by design. The n8n flows for summaries, form replies and payment links come from course work taken past the assignment. Both services are specified and exercised in mock and dry-run, and live delivery is deliberately not built yet."
       },
       "role": {
-        "ru": "Координатор: архитектура, записанные решения и спецификации на мне, пайплайны я и эксплуатирую. ИИ-агенты писали и тестировали код по этим спецификациям под моим ревью.",
-        "en": "Coordinator: the architecture, the written decisions and the specs are mine, and I operate the pipelines. AI agents wrote and tested the code from those specs under my review."
+        "ru": "Я, с помощью ИИ: архитектура, записанные решения и спецификации на мне, пайплайны я и эксплуатирую. ИИ-агенты писали и тестировали код по этим спецификациям под моим ревью.",
+        "en": "Me, with AI assistance: the architecture, the written decisions and the specs are mine, and I operate the pipelines. AI agents wrote and tested the code from those specs under my review."
       },
       "problem": {
         "ru": "Сошлись три проблемы:\n\n1. Шум лидов: команде нужны были релевантные сигналы из потока Telegram-каналов — без няньки за приложением и без оплаты AI-вызова на каждое сообщение.\n2. Доверие к выводу AI: автоматизация, которая готовит ответы, не имеет права отправить ни один без подписи человека. Автоотправка — тот сбой, на котором проект заканчивается, поэтому ворота одобрения живут в модели данных.\n3. Процесс сборки: насколько далеко письменная спецификация и пошаговый агентный процесс доводят full-stack-проект до момента, когда вмешаться приходится человеку.",
@@ -450,8 +450,8 @@
         "en": "46 design kits, one token contract"
       },
       "roleShort": {
-        "ru": "Координатор: контракт и спецификации мои, сборка и проверки на ИИ-агентах",
-        "en": "Coordinator: my contract and kit specs, AI agents on build and checks"
+        "ru": "Я, с помощью ИИ: контракт и спецификации мои, сборка и проверки на ИИ-агентах",
+        "en": "Me, with AI assistance: my contract and kit specs, AI agents on build and checks"
       },
       "period": {
         "ru": "2026, продолжается",
@@ -495,8 +495,8 @@
         "en": "I built 46 design kits, live at ionshieldquad.github.io/design-kits. Each one is a spec, a token file and a browser lab, and all 46 fill one 36-token contract."
       },
       "role": {
-        "ru": "Координатор: контракт из 36 токенов и спецификация каждого кита мои, как и последнее слово в том, как кит выглядит. Инструменты сборки и проверки и сами файлы китов писали ИИ-агенты под моей ревью.",
-        "en": "Coordinator: the 36-token contract and the specification of every kit are mine, as is the final call on how each one looks. AI agents wrote the build and verification tooling and the kit files under my review."
+        "ru": "Я, с помощью ИИ: контракт из 36 токенов и спецификация каждого кита мои, как и последнее слово в том, как кит выглядит. Инструменты сборки и проверки и сами файлы китов писали ИИ-агенты под моей ревью.",
+        "en": "Me, with AI assistance: the 36-token contract and the specification of every kit are mine, as is the final call on how each one looks. AI agents wrote the build and verification tooling and the kit files under my review."
       },
       "problem": {
         "ru": "Каждый проект приходил со своей палитрой, парой шрифтов и набором форм. Мне не хватало двух вещей. Одного набора имён переменных, который заполняет любая тема: компонент пишется один раз и дальше только переодевается. И темы, записанной как спецификация, которую читает агент, с нормативными значениями и причинами за ними. Её читает и человек, и ИИ-агент. Реверсить стили никому не приходится.\n\nАудитория намеренно двойная. Человек открывает живую лабораторию и решает глазами. Агент читает один файл и получает точные значения вместе с обоснованием. Этот формат и есть DESIGN.md от Google: YAML-шапка с нормативными токенами и markdown-тело с рассуждением.\n\nОткрытым оставался вопрос, удержит ли один набор имён и вещь из 1970-х, и приборную панель, или обе сплющатся в одну тему при 46 заменах цвета.",
@@ -571,8 +571,8 @@
         "en": "Designer OS shell for cyberpunk enthusiasts"
       },
       "roleShort": {
-        "ru": "Координатор: язык и арт-дирекшн мои, прототипы на ИИ-агентах",
-        "en": "Coordinator: my design language and art direction, AI agents on prototypes"
+        "ru": "Я, с помощью ИИ: язык и арт-дирекшн мои, прототипы на ИИ-агентах",
+        "en": "Me, with AI assistance: my design language and art direction, AI agents on prototypes"
       },
       "period": {
         "ru": "2026, продолжается",
@@ -624,8 +624,8 @@
         "en": "Lilythium is my design language for a desktop that feels like a place. The aim is a high-tech cyberpunk screen: eleven locations in one fictional universe, and switching place should feel like travelling. The count is open, another place costs a scene and a palette. Panel styling, holograms, the shell and the telemetry all serve that same illusion. Three programs wear the language today: the Hermes Desktop skin and its VS Code companion, the MediaArchive window and Attention Dashboard."
       },
       "role": {
-        "ru": "Координатор: грамматика панелей, одиннадцать мест и арт-дирекшн мои, включая вердикт по каждому кругу фонов. Прототипы, скины и проверки делали ИИ-агенты под моей ревью.",
-        "en": "Coordinator: the panel grammar, the eleven places and the art direction are mine, including the verdict on every background round. AI agents built the prototypes, the skins and the checks under my review."
+        "ru": "Я, с помощью ИИ: грамматика панелей, одиннадцать мест и арт-дирекшн мои, включая вердикт по каждому кругу фонов. Прототипы, скины и проверки делали ИИ-агенты под моей ревью.",
+        "en": "Me, with AI assistance: the panel grammar, the eleven places and the art direction are mine, including the verdict on every background round. AI agents built the prototypes, the skins and the checks under my review."
       },
       "problem": {
         "ru": "Задание начиналось как «Linux-десктоп прямо из фильма про хакеров». Тёмный, контрастный, один яркий акцент на нейтральной основе, панели собраны как железо: срезанные углы, волосяные линии, вентиляционные решётки, рамки экранов. Смысл в диегетике: экран должен ощущаться оборудованием из мира, в котором ты стоишь, поэтому переход между местами меняет свет и акцент. Синий для глубокого космоса, зелёный для матрицы, розовый для мягких мест, янтарный для индустриальных. Место — это названная локация со своим акцентом, основой, нарисованной текстурой, состоянием углов и сценой, а интерфейс везде один и тот же, так что выученная однажды грамматика покрывает все места.\n\nИз настроения в работу это превратили две вещи. Фоны, о них следующий раздел. И требование держаться в 1920×1080 на моей старой машине (FX-8350, RX 580, 16 ГБ), где сцена ограничена 30 кадрами в секунду, чтобы десктоп оставался рабочим.",
@@ -728,12 +728,12 @@
       "audience": "client",
       "category": "mods",
       "title": {
-        "ru": "Восемь корабельных систем для FTL, 300+ игроков",
-        "en": "Eight ship systems for FTL, 300+ players"
+        "ru": "Восемь новых корабельных систем для FTL и мета шире маскировки и взлома",
+        "en": "Eight new ship systems, and a wider FTL meta than cloak and hack"
       },
       "roleShort": {
-        "ru": "Координатор: системы и баланс мои, код и тесты на ИИ-агентах",
-        "en": "Coordinator: my systems and balance, AI agents on code and tests"
+        "ru": "Всё сама: системы, баланс, история релизов",
+        "en": "Solo: systems, balance, release history"
       },
       "period": {
         "ru": "2025–2026",
@@ -774,12 +774,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Я написала аддон для FTL: Multiverse с нуля, на Lua и фреймворке Hyperspace: восемь новых корабельных систем со своими интерфейсом и правилами, 14 скриптов, 12 554 строки, 40 релизов и 300+ игроков. Каждая система встаёт в ванильный слот или цепляется за механику корабля: от пула брони, который принимает урон по корпусу, до ECM с семью способностями.",
-        "en": "I wrote an FTL: Multiverse addon from scratch in Lua on the Hyperspace framework: eight new ship systems with their own UI and rules, 14 scripts, 12,554 lines, 40 releases and 300+ players. Each system plugs into a vanilla slot or a ship mechanic, from an armor pool that absorbs hull damage to a charged ECM suite with seven abilities."
+        "ru": "В FTL: Multiverse мета узкая: маскировка и взлом закрывают большую часть боёв. Lily's Innovations — аддон на Lua, написанный с нуля на фреймворке Hyperspace, который расширяет ростер: восемь новых корабельных систем со своими интерфейсом и правилами, а к ним аугменты, буны и хуки на события. 14 скриптов, 12 554 строки, 40 релизов, 300+ игроков. Каждая система встаёт в ванильный слот или цепляется за механику корабля, от пула брони, который принимает урон по корпусу, до заряжаемого комплекса ECM с семью способностями.",
+        "en": "FTL: Multiverse has a narrow meta: cloak and hacking answer most fights, and players feel it. Lily's Innovations is a from-scratch Lua addon on the Hyperspace framework that widens the roster: eight new ship systems with their own UI and rules, plus augments, boons and event hooks. 14 scripts, 12,554 lines, 40 releases, 300+ players. Each system plugs into a vanilla slot or a ship mechanic, from an armor pool that absorbs hull damage to a charged ECM suite with seven abilities."
       },
       "role": {
-        "ru": "Системы, их интерфейс, баланс, историю релизов и поддержку игроков делала я, а с 2026 года большую часть кода писали и тестировали ИИ-агенты под моим руководством. Арт общий. Большую часть сложного арта (панели систем, меха, спрайты) нарисовал Naimeron. Иконки систем, лучевые орудия, перенесённые из Lily's Beam Emporium, и арт System Bracers и Fiber Liner — мои. Две вспомогательные функции написаны kokoro. Arc помог со скриптами, Willow — с текстом.",
-        "en": "I designed the systems, their UI, their balance, the release history and player support, and from 2026 AI agents wrote and tested much of the code under my direction. Art is shared. Naimeron drew most of the complex art (system panels, mecha, sprites). The system icons, the beam weapons carried over from Lily's Beam Emporium and the System Bracers and Fiber Liner art are mine. Two helper functions are kokoro's. Arc helped with scripting, Willow with writing."
+        "ru": "Я сделала всё сама: системы, их интерфейс, баланс, историю релизов и поддержку игроков. Арт общий. Большую часть сложного арта (панели систем, меха, спрайты) нарисовал Naimeron. Иконки систем, лучевые орудия, перенесённые из Lily's Beam Emporium, и арт System Bracers и Fiber Liner — мои, как и правки остального арта. Код мой, кроме `convertMousePositionToEnemyShipPosition` и вспомогательных функций на нём, их написал kokoro. Arc и sillysandvich помогли со скриптами, Willow — с текстом.",
+        "en": "Solo developer: I designed the systems, their UI, their balance, the release history and player support, and wrote the addon by hand. Art is shared. Naimeron drew most of the complex art (system panels, mecha, sprites). The system icons, the beam weapons carried over from Lily's Beam Emporium and the System Bracers and Fiber Liner art are mine. Two helper functions are kokoro's. Arc helped with scripting, Willow with writing."
       },
       "problem": {
         "ru": "FTL: Multiverse — одна из самых обильно модифицируемых стратегий в обороте, и аддон-сцена там полна правок в один файл. Чтобы выделиться, нужно цельное расширение: новые системы, которые работают вместе с существующими, держат баланс друг против друга, переживают обновления игры и ощущаются настолько родными, что игроки их не сносят. Игра закрыта исходниками. API есть ровно настолько, насколько его отреверсило сообщество.",
@@ -804,6 +804,10 @@
       "lessons": {
         "ru": "- **Дисциплина закрытой экосистемы**: работа против API, полученного обратной разработкой, учит точному следованию контракту и защитному коду.\n- **Масштаб контента — инженерная задача**: 14 скриптов и 12 554 строки требуют структуры и соглашений об именовании, иначе каждая новая система задевает старые.\n- **Дисциплина релизов**: когда игроков 300+, о багах пишут публично. Поддержка и совместимость — часть работы.",
         "en": "- **Closed-ecosystem discipline**: building against a reverse-engineered API teaches exact contract adherence and defensive coding.\n- **Content scale is an engineering problem**: 14 scripts and 12,554 lines need structure and naming conventions, or every new system disturbs the old ones.\n- **Release discipline**: 300+ players means bug reports arrive in public. Maintenance and compatibility are part of the job."
+      },
+      "credits": {
+        "ru": "- FTL: Faster Than Light © Subset Games. Аддон построен на FTL: Multiverse и Hyperspace от Kix и команды Multiverse.\n- Арт: Naimeron (Nai) нарисовал большую часть сложного арта, панели систем, меха и спрайты.\n- Арт автора: иконки систем, лучевые орудия, перенесённые из Lily's Beam Emporium, арт System Bracers и Fiber Liner и правки остального арта.\n- Код: написан автором. Исключение — `convertMousePositionToEnemyShipPosition` и хелперы, построенные на ней, их написал kokoro.\n- Помощь со скриптами: Arc, sillysandvich. Помощь с текстом: Willow.\n- Происхождение спрайтов: помимо перечисленного выше, большинство спрайтов — перекраски, правки или композиции из арта FTL: Multiverse, значительная часть которого обведена со спрайтов Factorio и других свободных библиотек спрайтов и доработана в графическом редакторе.",
+        "en": "- FTL: Faster Than Light is © Subset Games. Built on FTL: Multiverse and Hyperspace by Kix and the Multiverse team.\n- Art: Naimeron (Nai) drew most of the complex art, the system panels, mecha and sprites.\n- Art by the author: the system icons, the beam weapons carried over from Lily's Beam Emporium, the System Bracers and Fiber Liner art, and edits to the rest of the art.\n- Code: written by the author, except `convertMousePositionToEnemyShipPosition` and the helpers built on it, which are kokoro's.\n- Scripting help: Arc, sillysandvich. Writing help: Willow.\n- Sprite lineage: beyond the credits above, most of the sprites are recolours, edits or compositions of FTL: Multiverse art, much of it traced from Factorio sprites and other free sprite libraries and worked over in an image editor."
       },
       "related": {
         "ru": "- Telegram-пайплайн лидов: спецификация до первой строки кода — ещё один избранный кейс",
@@ -1218,8 +1222,8 @@
         "en": "A 32-bit CPU built from one NAND gate"
       },
       "roleShort": {
-        "ru": "Координатор: архитектура и ISA мои, сборка и проверки на ИИ-агентах",
-        "en": "Coordinator: my architecture and ISA, AI agents on build and checks"
+        "ru": "Я, с помощью ИИ: архитектура и ISA мои, сборка и проверки на ИИ-агентах",
+        "en": "Me, with AI assistance: my architecture and ISA, AI agents on build and checks"
       },
       "period": {
         "ru": "июль 2026",
@@ -1251,8 +1255,8 @@
         "en": "I built a working 32-bit CPU from a single NAND gate inside the game *Turing Complete*: gates → latches → registers → ALU → RAM → bus → a custom instruction set, Symphony, with its own assembly. The level's delay budget is 175 and the finished CPU runs at 58. Five programs written in Symphony assembly run on it."
       },
       "role": {
-        "ru": "Координатор: архитектура, ISA и решения по оптимизации мои, всё выведено с первых принципов. ИИ-агенты собирали и проверяли схемы под моим руководством.",
-        "en": "Coordinator: the architecture, the ISA and the optimisation decisions are mine, worked out from first principles. AI agents built and checked the circuits under my direction."
+        "ru": "Я, с помощью ИИ: архитектура, ISA и решения по оптимизации мои, всё выведено с первых принципов. ИИ-агенты собирали и проверяли схемы под моим руководством.",
+        "en": "Me, with AI assistance: the architecture, the ISA and the optimisation decisions are mine, worked out from first principles. AI agents built and checked the circuits under my direction."
       },
       "problem": {
         "ru": "Задача была собрать работающий процессор из базовой логики и понять каждый слой: всю машину из одного примитива, и достаточно быструю для жёсткого бюджета времени в игре. На выходе нужна настоящая программируемая архитектура — набор инструкций и программы, которые на нём идут.",
@@ -1546,8 +1550,8 @@
         "en": "A local read-later archive with 784 tests"
       },
       "roleShort": {
-        "ru": "Координатор: ТЗ и архитектура мои, код и тесты на ИИ-агентах",
-        "en": "Coordinator: my spec and architecture, AI agents on code and tests"
+        "ru": "Я, с помощью ИИ: ТЗ и архитектура мои, код и тесты на ИИ-агентах",
+        "en": "Me, with AI assistance: my spec and architecture, AI agents on code and tests"
       },
       "period": {
         "ru": "ноябрь 2026",
@@ -1586,8 +1590,8 @@
         "en": "I built a local archive for things too long to read now. Paste a link or drop a file, and it extracts the text, writes a summary with quotes that can falsify it, and files a markdown note you can still find a year later. The project is 784 tests over 9,979 lines of Python in 22 modules, with 235 records ingested and 2,777 minutes of reading saved on the app's own meter. It ships as a portable executable with no Python on the target machine."
       },
       "role": {
-        "ru": "Координатор: спецификация, архитектура и решения о том, что выходит, мои. Код и набор тестов писали ИИ-агенты под моей ревью.",
-        "en": "Coordinator: the specification, the architecture and the calls on what ships are mine. AI agents wrote the code and the test suite under my review."
+        "ru": "Я, с помощью ИИ: спецификация, архитектура и решения о том, что выходит, мои. Код и набор тестов писали ИИ-агенты под моей ревью.",
+        "en": "Me, with AI assistance: the specification, the architecture and the calls on what ships are mine. AI agents wrote the code and the test suite under my review."
       },
       "problem": {
         "ru": "«Прочитать потом» копится в кладбище, а закладка хранит ссылку и теряет причину. Через полгода полезный вопрос звучит так: зачем страницу сохранили и подтвердилась ли она. Одна ссылка на него не ответит. Я собрала архив, который отвечает и при этом не становится очередной базой, которую никто не открывает. В каждой записи есть причина, по которой её оставили, утверждение, которое она делает, цитаты, способные это утверждение опровергнуть, и ссылка, чтобы перечитать страницу, пока она ещё жива.\n\nТри ограничения определили всё остальное:\n\n- Заметки и есть архив. База — только пересобираемый индекс поверх них, поэтому коллекция читается и ищется грепом без всякого приложения.\n- Отказ — это состояние. Страница за бот-стеной должна выглядеть иначе, чем страница, которая просто не загрузилась.\n- Локальным инструментом пользуется и агент, поэтому те же записи доступны из CLI и из MCP-инструментов.",
@@ -1662,8 +1666,8 @@
         "en": "A desktop queue that judges every new video"
       },
       "roleShort": {
-        "ru": "Координатор: ТЗ и правила вердиктов мои, код и тесты на ИИ-агентах",
-        "en": "Coordinator: my spec and verdict rules, AI agents on code and tests"
+        "ru": "Я, с помощью ИИ: ТЗ и правила вердиктов мои, код и тесты на ИИ-агентах",
+        "en": "Me, with AI assistance: my spec and verdict rules, AI agents on code and tests"
       },
       "period": {
         "ru": "ноябрь 2026",
@@ -1699,8 +1703,8 @@
         "en": "I built a desktop window that reads the subscription list first. Every new video arrives as a queue row with a verdict (`recap`, `watch` or `pass`), a relevance score from 1 to 5 and two or three sentences of substance written from the transcript. Opening a feed stops being a decision. In real use: 56 items judged, 24 recaps, 30 passes, 2 watches, across 41 channels."
       },
       "role": {
-        "ru": "Координатор: спецификация, решения по окну на Qt и правила вердиктов на мне. ИИ-агенты писали и тестировали код под моим ревью.",
-        "en": "Coordinator: the specification, the decisions on the Qt window and the verdict rules are mine. AI agents wrote and tested the code under my review."
+        "ru": "Я, с помощью ИИ: спецификация, решения по окну на Qt и правила вердиктов на мне. ИИ-агенты писали и тестировали код под моим ревью.",
+        "en": "Me, with AI assistance: the specification, the decisions on the Qt window and the verdict rules are mine. AI agents wrote and tested the code under my review."
       },
       "problem": {
         "ru": "Ленты выигрывают тем, что они в один клик и не кончаются. Блокировать их не работает: каналы и сабреддиты действительно нужны, а фильтр, который их прячет, просто перекладывает цену на силу воли. Помогает решение, принятое заранее: что пропустить, что стоит посмотреть и о чём достаточно конспекта важных частей.\n\nЗначит, проектировать нужно очередь: одно окно, одна строка на элемент, одна строка причины под каждым вердиктом, и нигде ни счётчиков, ни серий, ни текстов, которые заставляют стыдиться. Каждый элемент остаётся доступен, а исчезает та часть, где решаешь, открывать ли ленту.\n\nВердикты ставит LLM, а транскрипт нужно сначала скачать из сети, так что приложению нужен интернет. Окно помечает этап модели и сообщает, когда сети нет, и пустую сводку не пишет.",
@@ -1759,12 +1763,12 @@
         "en": "2025–2026 — 37 releases and 114 weapons"
       },
       "title": {
-        "ru": "114 лучевых орудий и магазин, который их продаёт",
-        "en": "114 beam weapons and a shop that sells them"
+        "ru": "114 лучей и хозяйка лавки, которая не знает промаха",
+        "en": "114 beams, sold by a merchant who does not miss"
       },
       "roleShort": {
-        "ru": "Координатор: список оружия и баланс мои, код на ИИ-агентах",
-        "en": "Coordinator: my weapon list and balance, AI agents on code"
+        "ru": "Всё сама: список оружия, баланс, цепочки событий",
+        "en": "Solo: weapon list, balance, event chains"
       },
       "period": {
         "ru": "2025–2026",
@@ -1801,12 +1805,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Lily's Beam Emporium — аддон оружия для FTL: Multiverse, оформленный как магазин: 114 орудий, 30 аугментов, 10 кораблей и один член экипажа, сама хозяйка лавки. В репозитории лежат данные на всё это и 8 скриптов на Lua (2 958 строк), а в changelog — 37 релизов, от 0.0.1 (29.06.2025) до 1.6.4 (12.07.2026).",
-        "en": "Lily's Beam Emporium is an FTL: Multiverse weapon addon that ships as a shop: 114 weapons, 30 augments, 10 ships and one crew member, the shop owner. The repository holds the data for all of it plus 8 Lua scripts (2,958 lines), and the changelog runs 37 releases from 0.0.1 on 2025-06-29 to 1.6.4 on 2026-07-12."
+        "ru": "Lily's Beam Emporium — аддон для FTL: Multiverse, который выглядит как оружейная лавка и читается как заметка о персонаже. Хозяйка продаёт лучи и орудия, которые не знают промаха: 114 орудий, 30 аугментов, 10 кораблей и один чертёж экипажа — сама торговка. У станции необычный щит, записка, дающая вход, мерцает потусторонней энергией, а аномалии, о которых игроки всё пишут, оказываются её работой. Она держит кладовую историй о скоплениях, своей Госпоже и слизнях, и встаёт в экипаж, если на борту есть Siren или существо из иного мира. В репозитории лежат данные на всё это и 8 скриптов на Lua (2 958 строк), а changelog — 37 релизов, от 0.0.1 (29.06.2025) до 1.6.4 (12.07.2026).",
+        "en": "Lily's Beam Emporium is an FTL: Multiverse addon that looks like a weapon shop and reads like a character note. The owner sells beams and pinpoint weapons that cannot miss: 114 weapons, 30 augments, 10 ships and one crew blueprint, the merchant herself. The station has an unusual shield, the note that gets you in shimmers with otherworldly energy, and the anomalies players keep reporting turn out to come from her. She keeps a storeroom of lore about clusters, her Mistress and the Slugs, and she joins as crew when the ship carries a Siren or an Eldritch being. The repository holds the data for all of it plus 8 Lua scripts (2,958 lines), and the changelog runs 37 releases from 0.0.1 on 2025-06-29 to 1.6.4 on 2026-07-12."
       },
       "role": {
-        "ru": "Координатор: список оружия, баланс, цепочки событий и голос магазина на мне, реализация и проверки — на ИИ-агентах. Арт поставляется исходниками Aseprite.",
-        "en": "Coordinator: the weapon list, the balance, the event chains and the shop's voice are mine, with AI agents on implementation and checks. Art ships as Aseprite sources."
+        "ru": "Я сделала всё сама: список оружия, баланс, цепочки событий и голос магазина. Арт поставляется исходниками Aseprite.",
+        "en": "Solo developer: the weapon list, the balance, the event chains and the shop's voice are mine. Art ships as Aseprite sources."
       },
       "problem": {
         "ru": "Моды оружия для FTL обычно приходят как несколько пушек, добавленных в общий пул. Лучи — самый заметный класс оружия на экране, и моду о них нужно больше, чем каталог: место, куда игрок приходит, персонаж, который продаёт оружие, и правила, которые держатся на сотне орудий в закрытой игре без доступа к исходникам. Единственный API здесь — Hyperspace, и каждый корабль делит место в ростере игрока с Multiverse.",
@@ -1831,6 +1835,10 @@
       "lessons": {
         "ru": "- **Персонаж сильнее каталога.** Хозяйка лавки и станция превращают список оружия в место, куда возвращаются.\n- **У общего корабля должен быть один хозяин.** Системы переехали в аддон, который их реализует.\n- **Баланс пишут в changelog вместе с числами.** Строка в духе «понизили урон CIWS» рождает только следующий баг-репорт.",
         "en": "- **A character beats a catalogue.** The shop owner and the station turn a weapon list into a place the player returns to.\n- **Two addons that touch the same ship need one owner.** The systems moved to the addon that implements them.\n- **Balance goes in the changelog with the numbers.** A line that reads \"nerfed CIWS\" only invites the next bug report."
+      },
+      "credits": {
+        "ru": "- FTL: Faster Than Light © Subset Games. Аддон построен на FTL: Multiverse и Hyperspace от Kix и команды Multiverse.\n- Корабли, планировки отсеков и большая часть спрайтов оружия, экипажа и интерфейса — перекраски, правки или композиции из арта FTL: Multiverse, значительная часть которого обведена со спрайтов Factorio и других свободных библиотек спрайтов и доработана в графическом редакторе.\n- Арт автора: спрайты лучей, нарисованные для её собственных лучей, ионные лучи Pinion и фокусные орудия (серия `focus_ion_*`), Siren, Eventide, Akatsuki, Sunset, Frost, Cyclotron, Shotgun, Scissors и Amp Siphon.\n- Код, текст и диалоги — автора.",
+        "en": "- FTL: Faster Than Light is © Subset Games. Built on FTL: Multiverse and Hyperspace by Kix and the Multiverse team.\n- Ships, room layouts and most weapon, crew and UI sprites are recolours, edits or compositions of FTL: Multiverse art, much of it traced from Factorio sprites and other free sprite libraries and worked over in an image editor.\n- Art by the author: the beam sprites drawn for her own beams, the Pinion ion beams and focus guns (the `focus_ion_*` series), Siren, Eventide, Akatsuki, Sunset, Frost, Cyclotron, Shotgun, Scissors and Amp Siphon.\n- Code, writing and dialogue by the author."
       },
       "related": {
         "ru": "- Lily's Innovations — корабельные системы из той же вселенной\n- Lily's Cubeine Technologies — контент-мод для Factorio\n- Lily's Micromissiles — мод боеприпасов для Factorio",
@@ -1865,12 +1873,12 @@
         "en": "2025–2026 — 66 releases and 41 technologies"
       },
       "title": {
-        "ru": "Одно растение и 41 технология: Lily's Cubeine Technologies",
-        "en": "One plant, 41 technologies: Lily's Cubeine Technologies"
+        "ru": "Cubeine: одно красное растение, 41 технология и цена за мощность",
+        "en": "Cubeine: a red plant, 41 technologies, and a price for the power"
       },
       "roleShort": {
-        "ru": "Координатор: дерево технологий и баланс мои, код на ИИ-агентах",
-        "en": "Coordinator: my tech tree and balance, AI agents on code"
+        "ru": "Всё сама: дерево технологий, рецепты, баланс",
+        "en": "Solo: tech tree, recipe chain, balance"
       },
       "period": {
         "ru": "2025–2026",
@@ -1907,12 +1915,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Lily's Cubeine Technologies — контент-мод для Factorio: Space Age, выросший из одного растения. Три сорта (redleaf, glow-redleaf, blueleaf) кормят цепочку из растительной пульпы в порошок и кристалл кубеина, а дальше дерево технологий уходит в топливо, жидкости, реакторы, военку и модули: 41 технология, 60 предметов, 33 сущности и 13 жидкостей. У мода 66 релизов, от 1.0.0 (02.03.2025) до 2.4.6 (28.10.2026), и 917 загрузок на портале Factorio. В установке 244 файла, из них 89 на Lua (19 077 строк).",
-        "en": "Lily's Cubeine Technologies is a Factorio: Space Age content mod built around one plant. Three cultivars (redleaf, glow-redleaf, blueleaf) feed a slurry chain into cubeine powder and crystal, and the tech tree grows from there into fuel, fluids, reactors, military hardware and modules: 41 technologies, 60 items, 33 entities and 13 fluids. The mod has 66 releases, from 1.0.0 on 2025-03-02 to 2.4.6 on 2026-10-28, and 917 downloads on the Factorio portal. The installation is 244 files, 89 of them Lua (19,077 lines)."
+        "ru": "Lily's Cubeine Technologies — контент-мод для Factorio: Space Age об одном чудесном растении и всех высокоэнергетических технологиях, которые из него можно выжать. Три сорта (redleaf, glow-redleaf, blueleaf) проходят цепочку пульпы и дают порошок и кристалл кубеина — катализатор, разгоняющий машины. От него дерево растёт вширь, в топливо, жидкости, реакторы и оружие: 41 технология, 60 предметов, 33 сущности и 13 жидкостей. Красное едет быстрее. Счёт приходит грязью от машин, которые его сжигают, охлаждением и работами по стабильности перед тем, как рванёт кристалл Nukubeine, и долгой цепочкой пульпы, фильтров и опасных технологий. 66 релизов, от 1.0.0 (02.03.2025) до 2.4.6 (28.10.2026), и 917 загрузок на портале Factorio. В установке 244 файла, из них 89 на Lua (19 077 строк).",
+        "en": "Lily's Cubeine Technologies is a Factorio: Space Age content mod about one wonderful plant and all the high-energy technologies it can be put to. The redleaf, glow-redleaf and blueleaf cubeplants go through a slurry chain into cubeine powder and crystal, a catalyst that boosts machine speed, and the tree grows outward into fuel, fluids, reactors and weapons: 41 technologies, 60 items, 33 entities and 13 fluids. The red goes faster. The bill arrives as pollution from the machines that burn it, as cooling and stability work before a nukubeine crystal goes boom, and as a long chain of slurry, filters and dangerous technology. 66 releases, from 1.0.0 on 2025-03-02 to 2.4.6 on 2026-10-28, and 917 downloads on the Factorio portal. The installation is 244 files, 89 of them Lua (19,077 lines)."
       },
       "role": {
-        "ru": "Координатор: дерево технологий, цепочка рецептов и баланс на мне, реализация и проверки — на ИИ-агентах.",
-        "en": "Coordinator: the tech tree, the recipe chain and the balance are mine, with AI agents on implementation and checks."
+        "ru": "Я сделала всё сама: дерево технологий, цепочка рецептов и баланс.",
+        "en": "Solo developer: the tech tree, the recipe chain and the balance are mine."
       },
       "problem": {
         "ru": "Контент-мод редко проваливается из-за одного предмета. Он проваливается, когда предмету некуда идти или когда обновление игры либо чужой мод выбивает у него почву из-под ног. Cubeine начинался с растения, дающего топливо и катализатор. С 2025 года работа шла вширь и на поддержку: производственные цепочки Space Age, работа с жидкостями, энергетика, вооружение и опциональная совместимость с четырнадцатью другими модами.",
@@ -1937,6 +1945,10 @@
       "lessons": {
         "ru": "- **У одного растения должен быть пункт назначения.** Цепочку проектировали с конца, от реакторов и топлива, которые она питает.\n- **Релизы совместимости — тоже релизы.** Три из последних четырёх вышли, чтобы мод грузился рядом с чужими обновлениями.\n- **Ассет-паки держат основной мод лёгким.** 2.0.0 вынес крупную графику в два обязательных пака.",
         "en": "- **A single plant needs a destination.** The chain was designed backwards from the reactors and fuels it feeds.\n- **Compatibility releases count as releases.** Three of the last four shipped to keep the mod loading next to other people's updates.\n- **Asset packs keep the main mod light.** 2.0.0 moved the large graphics to two required asset packs."
+      },
+      "credits": {
+        "ru": "- Factorio и Factorio: Space Age — © Wube Software.\n- Код, арт, локализация и баланс — от автора (Lilia Grinina / MsBinaryLily).\n- Мод собран для базовой игры и Space Age. Runtime Spoilage Engine — отдельный мод сообщества, в который обращаются определения порчи.",
+        "en": "- Factorio and Factorio: Space Age are © Wube Software.\n- Code, art, locale and balance by the author (Lilia Grinina / MsBinaryLily).\n- Built for the base game and Space Age. Runtime Spoilage Engine is a separate community mod that the spoilage definitions call into."
       },
       "related": {
         "ru": "- Lily's Innovations — аддон для FTL того же автора\n- Lily's Micromissiles — боеприпасы для той же версии игры\n- Melta turret — жидкостная турель, работающая на топливе Cubeine",
@@ -1971,12 +1983,12 @@
         "en": "2025–2026 — 27 releases and 40 item entries"
       },
       "title": {
-        "ru": "Шесть боеголовок, пачки по двадцать: Lily's Micromissiles",
-        "en": "Six warheads, packs of twenty: Lily's Micromissiles"
+        "ru": "Количество — тоже качество: Lily's Micromissiles",
+        "en": "Quantity is a quality of its own: Lily's Micromissiles"
       },
       "roleShort": {
-        "ru": "Координатор: список боеголовок и баланс мои, код на ИИ-агентах",
-        "en": "Coordinator: my warhead list and balance, AI agents on code"
+        "ru": "Всё сама: список боеголовок, размеры пачек, баланс",
+        "en": "Solo: warhead list, pack sizes, balance"
       },
       "period": {
         "ru": "2025–2026",
@@ -2012,12 +2024,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Lily's Micromissiles — мод боеприпасов для Factorio: маленькие дешёвые ракеты пачками по двадцать, шесть типов боеголовок и три формата пачек. В моде 40 названий предметов, 41 рецепт и 5 технологий. У него 27 релизов, от 0.0.1 (10.02.2025) до 1.4.3 (21.10.2026), 1 860 загрузок на портале Factorio и всего 6 файлов Lua (1 904 строки), потому что почти всё здесь — одна декларативная таблица.",
-        "en": "Lily's Micromissiles is an ammunition mod for Factorio: small, cheap rockets in packs of twenty, six warhead types and three pack formats. It ships 40 item names, 41 recipes and 5 technologies. The mod has 27 releases from 0.0.1 on 2025-02-10 to 1.4.3 on 2026-10-21, 1,860 downloads on the Factorio portal, and only 6 Lua files (1,904 lines), because almost all of it is one declarative table."
+        "ru": "Lily's Micromissiles — мод боеприпасов для Factorio с одной идеей, высказанной прямо в описании предмета: количество важнее качества. Приём из Macross, перенесённый в масштаб Factorio: маленькие дешёвые ракеты пачками по двадцать, роевые пачки, которые веером разлетаются при запуске, и артиллерийские пачки по сорок, шесть типов боеголовок (обычная, самонаводящаяся, осколочно-фугасная, зажигательная, кинетическая и дуговая) плюс Q-варианты четырёх из них с собственными пачками. В моде 40 названий предметов, 41 рецепт и 5 технологий, 27 релизов от 0.0.1 (10.02.2025) до 1.4.3 (21.10.2026) и 1 860 загрузок на портале Factorio. Всего 6 файлов Lua (1 904 строки), потому что почти всё здесь — одна декларативная таблица.",
+        "en": "Lily's Micromissiles is an ammunition mod for Factorio with one idea, said straight in the item description: quantity over quality. The Macross pitch, at Factorio scale: small, cheap rockets in packs of twenty, swarm packs that fan out at launch and artillery packs of forty, in six warhead types (plain, homing, explosive, incendiary, kinetic, arc) plus Q-variants of four of them with their own packs. It ships 40 item names, 41 recipes and 5 technologies, with 27 releases from 0.0.1 on 2025-02-10 to 1.4.3 on 2026-10-21 and 1,860 downloads on the Factorio portal. Only 6 Lua files (1,904 lines), because almost all of it is one declarative table."
       },
       "role": {
-        "ru": "Координатор: список боеголовок, размеры пачек и баланс на мне, реализация и проверки — на ИИ-агентах.",
-        "en": "Coordinator: the warhead list, the pack sizes and the balance are mine, with AI agents on implementation and checks."
+        "ru": "Я сделала всё сама: список боеголовок, размеры пачек и баланс.",
+        "en": "Solo developer: the warhead list, the pack sizes and the balance are mine."
       },
       "problem": {
         "ru": "Ракетные боеприпасы в Factorio дороги за выстрел. Игроку, который хочет засыпать волну или периметр, приходится платить полную цену за каждую ракету. Micromissiles меняют пропорцию: каждый хит мал, объём и есть смысл, и боеприпас попадает в ванильную категорию rocket, так что им пользуются существующие пусковые установки.",
@@ -2042,6 +2054,10 @@
       "lessons": {
         "ru": "- **Одна таблица боеприпасов покрывает семейство.** Пачки — множители определения, отдельные предметы для них никто не пишет.\n- **Если механика укладывается в data, скрипт сжимается до триггера.** Роевой разброс уместился в 1 КБ Lua.\n- **Игроки правят не только баги.** Перевод из сообщества пришёл пул-реквестом и вышел в двух релизах.",
         "en": "- **One ammo table covers a family.** The packs are multipliers on a definition, not hand-written items.\n- **When the data stage covers it, the runtime script shrinks to a trigger.** 1 KB of Lua was enough for the swarm spread.\n- **Players fix more than bugs.** The community translation arrived as a pull request and shipped in two releases."
+      },
+      "credits": {
+        "ru": "- Factorio и Factorio: Space Age — © Wube Software.\n- Код, арт, локализация и баланс — от автора (Lilia Grinina / MsBinaryLily).\n- Китайский перевод — Houraiji-Kyuusyou, прислан пул-реквестом.",
+        "en": "- Factorio and Factorio: Space Age are © Wube Software.\n- Code, art, locale and balance by the author (Lilia Grinina / MsBinaryLily).\n- Chinese translation by Houraiji-Kyuusyou, contributed as a pull request."
       },
       "related": {
         "ru": "- Lily's Incendiaries — зажигательный собрат, общая работа с напалмом и объёмным взрывом\n- Lily's Cubeine Technologies — крупный контент-мод того же автора\n- Melta turret — турель, собранная под ту же версию игры",
@@ -2076,12 +2092,12 @@
         "en": "2026 — 14 releases in 18 days"
       },
       "title": {
-        "ru": "Melta turret: 240 dps из трубы с топливом",
-        "en": "Melta turret: 240 dps from a fluid pipe"
+        "ru": "Melta: луч жара, который превращает всё, к чему прикоснётся, в шлак",
+        "en": "Melta: a ray of heat that turns what it touches into slag"
       },
       "roleShort": {
-        "ru": "Координатор: правила и баланс турели мои, код на ИИ-агентах",
-        "en": "Coordinator: my turret rules and balance, AI agents on code"
+        "ru": "Я, с помощью ИИ: правила и баланс турели мои, код на ИИ-агентах",
+        "en": "Me, with AI assistance: my turret rules and balance, AI agents on code"
       },
       "period": {
         "ru": "2026",
@@ -2118,12 +2134,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Melta turret — турель для Factorio 2.1 без боеприпасов. Это установка 2×2, которая сжигает жидкое топливо в направленный поток жара по цели в 16 тайлах. У мода 14 релизов, от 0.1.0 (22.10.2026) до 0.6.5 (09.11.2026), 42 файла Lua (7 755 строк) и 188 загрузок на портале Factorio.",
-        "en": "Melta turret is a Factorio 2.1 turret with no ammunition. It is a 2x2 emplacement that burns liquid fuel into a pressurised heat lance at a target 16 tiles away. The mod has 14 releases from 0.1.0 on 2026-10-22 to 0.6.5 on 2026-11-09, 42 Lua files (7,755 lines) and 188 downloads on the Factorio portal."
+        "ru": "Турель Melta — турель для Factorio 2.1 без боеприпасов: установка 2×2, которая сжигает жидкое топливо в сжатый поток жара по цели в 16 тайлах. 240 dps в холодном режиме и 420 dps в раскалённом, обжигающий луч жара, который превращает всё, к чему прикоснётся, в шлак. Лёгкая нефть даёт лучу свой цвет и силу горения, более тяжёлое топливо — другие. Холодный ствол на 240 dps идёт наравне с пулемётной турелью на урановых патронах, а раскалённый поднимает урон с 240 до 420 dps. У мода 14 релизов от 0.1.0 (22.10.2026) до 0.6.5 (09.11.2026), 42 файла Lua (7 755 строк) и 188 загрузок на портале Factorio.",
+        "en": "Melta turret is a Factorio 2.1 turret with no ammunition: a 2x2 emplacement that burns liquid fuel into a pressurised heat lance at a target 16 tiles away, 240 dps cold and 420 dps hot, a scorching ray of heat that turns what it touches into slag. Light oil gives one beam colour and burn, heavier fuels another. The mod has 14 releases from 0.1.0 on 2026-10-22 to 0.6.5 on 2026-11-09, 42 Lua files (7,755 lines) and 188 downloads on the Factorio portal."
       },
       "role": {
-        "ru": "Координатор: правила, числа и баланс турели на мне, реализация и проверки — на ИИ-агентах.",
-        "en": "Coordinator: the turret's rules, numbers and balance are mine, with AI agents on implementation and checks."
+        "ru": "Я, с помощью ИИ: правила, числа и баланс турели на мне, а код с самого начала писали и тестировали ИИ-агенты под моим руководством. Мод задумывался как проверка, насколько хорошо ИИ делает моды для Factorio.",
+        "en": "Me, with AI assistance: the turret's rules, numbers and balance are mine, and AI agents wrote and tested the code from the start under my direction. The mod was a deliberate test of how good AI is at making a Factorio mod."
       },
       "problem": {
         "ru": "Турель, которая рисует видимый луч, должна держать в согласии три вещи: что движок думает о её дальности и уроне, что рисует скрипт и что игрок видит на трубе. Ванильная огнемётная турель просто жжёт топливо. Melta хотела, чтобы луч задавало топливо: лёгкая нефть даёт один цвет и одно горение, тяжёлое — другое. И в сохранениях, где турель никто не строил, она должна стоить ноль тиков.",
@@ -2148,6 +2164,10 @@
       "lessons": {
         "ru": "- **Настраиваемое — в один файл, который читают обе стадии.** constants.lua общий для data.lua и control.lua, поэтому прототип и скрипт луча читают одно и то же число.\n- **Сканирование стоит тиков, даже если ничего не построено.** Важным оказался как раз случай пустого сохранения.\n- **Рядом с числом урона должно стоять сравнение.** Комментарии в constants.lua называют турели, с которыми балансировали.",
         "en": "- **Tunables go in one file both stages read.** constants.lua is shared by data.lua and control.lua, so the prototype and the beam script cannot drift apart.\n- **A scan is a tick cost even with nothing built.** The empty-save case was the one that mattered.\n- **A damage number needs its comparison next to it.** The comments in constants.lua name the turrets it was balanced against."
+      },
+      "credits": {
+        "ru": "- Factorio и Factorio: Space Age — © Wube Software.\n- Код, баланс и дизайн принадлежат автору (Lilia Grinina / MsBinaryLily).\n- Спрайт турели — её собственная модель, собранная процедурно в Blender и отрендеренная сверху (`graphics/_blender/melta_render.py`).\n- Звуковой набор синтезирован её собственным скриптом (`sound/_generator/melta_sounds.py`), без сэмплов.",
+        "en": "- Factorio and Factorio: Space Age are © Wube Software.\n- Code, balance and design by the author (Lilia Grinina / MsBinaryLily).\n- The turret sprite is her own model, built procedurally in Blender and rendered top-down (`graphics/_blender/melta_render.py`).\n- The sound set is synthesised by her own script (`sound/_generator/melta_sounds.py`), with no sampled audio."
       },
       "related": {
         "ru": "- Lily's Incendiaries — зажигательные боеприпасы того же автора\n- Lily's Cubeine Technologies — её топливо турель тоже жжёт\n- Lily's Micromissiles — ещё один оружейный мод 2026 года для Factorio 2.1",
@@ -2182,12 +2202,12 @@
         "en": "2025–2026 — 54 releases and 19 items"
       },
       "title": {
-        "ru": "Огонь в каждой оружейной линии: Lily's Incendiaries",
-        "en": "Fire in every weapon line: Lily's Incendiaries"
+        "ru": "Добавим жару: зажигательные боеприпасы почти для каждой оружейной линии",
+        "en": "Let's add the heat: incendiary rounds for nearly every weapon line"
       },
       "roleShort": {
-        "ru": "Координатор: список предметов и правила огня мои, код на ИИ-агентах",
-        "en": "Coordinator: my item list and fire rules, AI agents on code"
+        "ru": "Всё сама: список предметов, правила огня, баланс",
+        "en": "Solo: item list, fire rules, balance"
       },
       "period": {
         "ru": "2025–2026",
@@ -2223,12 +2243,12 @@
         "en": "source"
       },
       "overview": {
-        "ru": "Lily's Incendiaries — мод боеприпасов для Factorio, который провёл огонь через все оружейные линии: 19 предметов от патронов и дробовиков до артиллерии и рельсотрона, 7 технологий и 7 огненных сущностей. У него 54 релиза, от 0.0.1 (01.02.2025) до 1.0.23 (28.10.2026), 2 224 загрузки на портале Factorio и 57 файлов Lua (5 659 строк).",
-        "en": "Lily's Incendiaries is a Factorio ammunition mod that carries fire through every weapon line: 19 items from bullets and shotgun shells to artillery and railgun ammunition, 7 technologies and 7 fire entities. It has 54 releases from 0.0.1 on 2025-02-01 to 1.0.23 on 2026-10-28, 2,224 downloads on the Factorio portal, and 57 Lua files (5,659 lines)."
+        "ru": "Lily's Incendiaries — мод боеприпасов для Factorio, который отвечает на простое желание: добавить жару. Огонь в нём разошёлся почти по всем оружейным линиям: 19 предметов, от бронебойных и урановых патронов и дробовых патронов через пушечные снаряды, напалмовые ракеты и артиллерийские снаряды до рельсотронного боеприпаса, плюс напалмовые мины, бутылки, капсулы и объёмные бомбы с ракетами. 7 технологий, 7 огненных сущностей, 54 релиза от 0.0.1 (01.02.2025) до 1.0.23 (28.10.2026), 2 224 загрузки на портале Factorio и 57 файлов Lua (5 659 строк).",
+        "en": "Lily's Incendiaries is a Factorio ammunition mod that answers a simple wish: let's add the heat. It carries fire into nearly every weapon line: 19 items from piercing and uranium bullets and shotgun shells through cannon rounds, napalm rockets and artillery shells to railgun ammunition, plus napalm land mines, bottles, capsules and fuel-air bombs and missiles. 7 technologies, 7 fire entities, 54 releases from 0.0.1 on 2025-02-01 to 1.0.23 on 2026-10-28, 2,224 downloads on the Factorio portal, and 57 Lua files (5,659 lines)."
       },
       "role": {
-        "ru": "Координатор: список предметов, правила огня и баланс на мне, реализация и проверки — на ИИ-агентах.",
-        "en": "Coordinator: the item list, the fire rules and the balance are mine, with AI agents on implementation and checks."
+        "ru": "Я сделала всё сама: список предметов, правила огня и баланс.",
+        "en": "Solo developer: the item list, the fire rules and the balance are mine."
       },
       "problem": {
         "ru": "В ванильной Factorio огонь принадлежит постройке — огнемётной турели. Зажигательных боеприпасов нет ни в одной оружейной линии, и способа сделать огонь свойством пули или снаряда у игры нет. Мод добавляет это свойство и две механики доставки, для которых в базовой игре нет боеприпасов: напалм и объёмный взрыв.",
@@ -2253,6 +2273,10 @@
       "lessons": {
         "ru": "- **Огонь — сначала задача про тайминг, потом про урон.** Правка объёмного взрыва касалась того, на каком кадре приходит урон.\n- **Моды наследуют обновления чужих модов.** Два релиза появились только потому, что Maraxsis и Factorio удалили нужные им вещи.\n- **Одно правило доставки на тип боеприпаса.** Напалм горит там, где упал, объёмный взрыв ждёт своё облако, и игрок видит разницу.",
         "en": "- **Fire is a timing problem before it is a damage problem.** The fuel-air fix was about which frame the damage lands on.\n- **Mods inherit other mods' updates.** Two releases exist only because Maraxsis and Factorio removed things.\n- **One delivery rule per ammo type.** Napalm burns where it lands, fuel-air waits for its cloud, and the player can see the difference."
+      },
+      "credits": {
+        "ru": "- Factorio и Factorio: Space Age — © Wube Software.\n- Код, арт, локализация и баланс принадлежат автору (Lilia Grinina / MsBinaryLily).",
+        "en": "- Factorio and Factorio: Space Age are © Wube Software.\n- Code, art, locale and balance by the author (Lilia Grinina / MsBinaryLily)."
       },
       "related": {
         "ru": "- Lily's Micromissiles — собрат по боеприпасам\n- Lily's Cubeine Technologies — крупный контент-мод того же автора\n- Melta turret — турель, которая умеет работать с этим топливом",

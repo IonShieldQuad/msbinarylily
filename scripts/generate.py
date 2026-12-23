@@ -60,6 +60,7 @@ SECTION_MAP = [
     ("Visuals", "visuals", False),
     ("Technical deep-dive", "deepDive", False),
     ("Lessons learned", "lessons", False),
+    ("Credits", "credits", False),
     ("Related", "related", False),
 ]
 
@@ -424,7 +425,7 @@ def to_manifest_case(path: Path) -> tuple[dict, list[str], list[str]]:
             # `## Visuals` is optional in the case markdown: the asset manifest can
             # carry the images on its own, and build() warns when a case ends up
             # with none at all
-            if field == "visuals":
+            if field in ("visuals", "credits"):
                 continue
             (errors if required else warnings).append(
                 f"{path.name}: {'missing required' if required else 'no'} section '## {heading}'"
