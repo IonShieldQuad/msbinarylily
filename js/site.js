@@ -276,6 +276,7 @@
     { id: 'automation', ru: 'автоматизация', en: 'automation' },
     { id: 'design', ru: 'веб и дизайн', en: 'web & design' },
     { id: 'technical', ru: 'технические работы', en: 'technical work' },
+    { id: 'mods', ru: 'моды', en: 'mods' },
   ];
   const categoryOf = (id) => CATEGORIES.find((c) => c.id === id) || null;
   function categoryChip(category, cls) {

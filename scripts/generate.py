@@ -45,7 +45,7 @@ THEMES = {
 # The site's shelves, in the order projects.html renders them. A case carries one
 # of these in its frontmatter; the theme above is the filter chip, this is the
 # shelf. `design` has no case yet on purpose — the shelf renders when one lands.
-CATEGORIES = ("automation", "design", "technical")
+CATEGORIES = ("automation", "design", "technical", "mods")
 
 # vault heading -> manifest field, and whether the field is required
 SECTION_MAP = [

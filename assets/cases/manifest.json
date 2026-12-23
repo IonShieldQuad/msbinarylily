@@ -523,6 +523,91 @@
           }
         }
       ]
+    },
+    "lilys-beam-emporium": {
+      "thumb": "lilys-beam-emporium/beam-emporium-assets-thumb.webp",
+      "figures": [
+        {
+          "file": "lilys-beam-emporium/beam-emporium-assets.png",
+          "type": "artefact",
+          "alt": {
+            "ru": "Спрайты аддона: шесть кораблей (Siren Transport, Siren Transport II, Siren Transport III, MV Siren Transport, линейный линкор Федерации, Chaos Police), спрайт-лист хозяйки магазина Lily и пять иконок оружейных ядер Exonet. Сверху — четыре счётчика: 114 blueprint'ов оружия, 30 аугментов, 10 кораблей, 37 релизов.",
+            "en": "Sprites from the addon: six ships (Siren Transport, Siren Transport II, Siren Transport III, MV Siren Transport, the Federation beam battleship, Chaos Police), the sprite sheet of Lily the shop owner and five Exonet weapon core icons. Above them four counters: 114 weapon blueprints, 30 augments, 10 ships, 37 releases."
+          },
+          "caption": {
+            "ru": "Всё это лежит в репозитории аддона: линейка Siren Transport, станция и линкор, хозяйка лавки и ядра Exonet.",
+            "en": "All of it ships in the addon's repository: the Siren Transport line, the station and the battleship, the shop owner and the Exonet cores."
+          }
+        }
+      ]
+    },
+    "lilys-cubeine": {
+      "thumb": "lilys-cubeine/cubeine-assets-thumb.webp",
+      "figures": [
+        {
+          "file": "lilys-cubeine/cubeine-assets.png",
+          "type": "artefact",
+          "alt": {
+            "ru": "Сетка арта мода: растения cubeplant (краснолистное и синелистное), ветка, желе, кристалл и светящийся кристалл, агробуровая башня, биокамера, башни очистки и нагрева, термоядерные реактор и генератор, газовая турбина, двигатель, рельсотронная турель, артиллерийские снаряды Cubonium и Nukubeine, обогащение Lily-Katie. Сверху — 41 технология, 13 жидкостей, 19 077 строк Lua, 66 релизов.",
+            "en": "A grid of the mod's own art: the redleaf and blueleaf cubeplants, the branch, jelly, crystal and radiant crystal, the agricultural tower, biochamber, purification and heating towers, the fusion reactor and generator, gas turbine, thruster, railgun turret, Cubonium and Nukubeine artillery shells, and Lily-Katie enrichment. Above them 41 technologies, 13 fluids, 19,077 lines of Lua, 66 releases."
+          },
+          "caption": {
+            "ru": "Контент, который можно поставить: иконки и спрайты из папки graphics самого мода, от растения до термоядерного реактора и снарядов.",
+            "en": "Content you can install: icons and sprites from the mod's own graphics folder, from the plant to the fusion reactor and the artillery shells."
+          }
+        }
+      ]
+    },
+    "lilys-micromissiles": {
+      "thumb": "lilys-micromissiles/micromissiles-assets-thumb.webp",
+      "figures": [
+        {
+          "file": "lilys-micromissiles/micromissiles-assets.png",
+          "type": "artefact",
+          "alt": {
+            "ru": "Иконки мода: шесть боеголовок (обычная, самонаводящаяся, фугасная, зажигательная, кинетическая, дуговая) и их пачки, четыре Q-пачки, а также два изображения технологий (mass rocketry и Q-rocketry). Сверху — 6 боеголовок, 40 названий предметов, 41 рецепт, 27 релизов.",
+            "en": "The mod's icons: six warheads (plain, homing, explosive, incendiary, kinetic, arc) and their packs, four Q- packs, plus two technology images (mass rocketry and Q-rocketry). Above them 6 warheads, 40 item names, 41 recipes, 27 releases."
+          },
+          "caption": {
+            "ru": "40 предметов и 41 рецепт растут из одной таблицы на боеголовку: различаются формат пачки и вариант качества.",
+            "en": "40 items and 41 recipes grow from one table per warhead: what changes is the pack format and the quality variant."
+          }
+        }
+      ]
+    },
+    "lilys-incendiaries": {
+      "thumb": "lilys-incendiaries/incendiaries-assets-thumb.webp",
+      "figures": [
+        {
+          "file": "lilys-incendiaries/incendiaries-assets.png",
+          "type": "artefact",
+          "alt": {
+            "ru": "Иконки предметов мода: зажигательные магазины и урановые магазины, угольные и бронебойные дробовые патроны, зажигательные пушечные снаряды и урановые варианты, напалмовые и объёмные артиллерийские снаряды, объёмная бомба, напалмовые ракета и капсула, напалмовая мина, бутылка с напалмом, огнеупорная мех-броня, деревянный «научный пак» и зажигательный рельсотронный боеприпас. Сверху — 19 предметов, 7 технологий, 7 огненных сущностей, 54 релиза.",
+            "en": "Item icons from the mod: incendiary and uranium magazines, coal and piercing shotgun shells, incendiary AP cannon shells and their uranium variants, napalm and fuel-air artillery shells, the fuel-air bomb, napalm rocket and capsule, the napalm land mine, the napalm bottle, fireproof mech armor, the wooden \"science pack\" and the incendiary railgun ammunition. Above them 19 items, 7 technologies, 7 fire entities, 54 releases."
+          },
+          "caption": {
+            "ru": "Огонь доведён до каждой оружейной линии: от патрона до рельсотрона, плюс напалм и объёмный взрыв.",
+            "en": "Fire carried into every weapon line, from the magazine to the railgun, plus napalm and fuel-air ordnance."
+          }
+        }
+      ]
+    },
+    "lilys-melta": {
+      "thumb": "lilys-melta/melta-line-thumb.webp",
+      "figures": [
+        {
+          "file": "lilys-melta/melta-line.webp",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Игровой кадр Factorio: четыре турели Melta на каменной дорожке бьют лучами разного цвета в наступающих кусак. Под дорожкой — четыре круглых агрегата с цветными индикаторами, между турелями стоит инженер.",
+            "en": "An in-game Factorio frame: four Melta turrets on a stone path fire beams of different colours into advancing biters. Below the path sit four round units with coloured indicator lights, and the engineer stands between the turrets."
+          },
+          "caption": {
+            "ru": "Цвет и горение луча задаёт сожжённое топливо.",
+            "en": "The burnt fuel sets the beam's colour and burn."
+          }
+        }
+      ]
     }
   }
 }

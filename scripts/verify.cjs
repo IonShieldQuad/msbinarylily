@@ -68,7 +68,7 @@ const NAV = ['index.html', 'projects.html', 'services.html', 'laboratory.html', 
 
 /* The taxonomy the site groups by. The manifest is the contract, so the checks read
    it and compare the rendered shelves against it — never the page against itself. */
-const CATEGORIES = ['automation', 'design', 'technical'];
+const CATEGORIES = ['automation', 'design', 'technical', 'mods'];
 const manifestCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cases.json'), 'utf8')).cases;
 
 /* The approved theme-lab-a8 palette and material contract. Tokens are asserted
