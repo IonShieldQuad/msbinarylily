@@ -608,6 +608,95 @@
           }
         }
       ]
+    },
+    "hr-coordinator": {
+      "thumb": "hr-coordinator/hr-coordinator-thumb.webp",
+      "figures": [
+        {
+          "file": "hr-coordinator/01-process-map.png",
+          "type": "document",
+          "alt": {
+            "ru": "Схема процесса «Кадровый координатор»: три пула — приём анкеты кандидата с ветками проверки, дубля, needs_contact, оценки DeepSeek и цепочки amoCRM, еженедельный отчёт по расписанию и перехват ошибок, с цветной легендой сервисов.",
+            "en": "The HR Coordinator process map: three pools — candidate intake with its validation, duplicate, needs_contact, DeepSeek score and amoCRM branches, the scheduled weekly report, and the error handler — with a colour legend for the services."
+          },
+          "caption": {
+            "ru": "Схема, с которой начиналась сборка: каждая развилка, порог 75, два текста задачи, ветка ошибок amoCRM и отдельный перехват падений.",
+            "en": "The map the build started from: every branch, the 75 threshold, the two task texts, the amoCRM error branch and a separate catch-all for failures."
+          }
+        },
+        {
+          "file": "hr-coordinator/02-deepseek-score.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла HTTP_Оценка_DeepSeek: слева POST на api.deepseek.com/chat/completions с моделью deepseek-chat, temperature 0 и форматом json_object, справа ответ модели с оценкой 85, уровнем «высокий» и комментарием.",
+            "en": "The DeepSeek scoring call: a POST to api.deepseek.com/chat/completions with model deepseek-chat, temperature 0 and the json_object format, and the reply carrying score 85, a high match level and a short comment."
+          },
+          "caption": {
+            "ru": "Оценка приходит строгим JSON: score 85, уровень «высокий» и короткий комментарий, который код разбирает и проверяет по полосам 75/50.",
+            "en": "The score arrives as strict JSON: score 85, a high match level and a short comment that code parses and checks against the 75/50 bands."
+          }
+        },
+        {
+          "file": "hr-coordinator/03-amocrm-task-output.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла HTTP_Amo_Задача: POST в /api/v4/tasks с телом задачи, заданным выражением, и включёнными ретраями, справа ответ amoCRM с id созданной задачи 58976239 в _embedded.tasks.",
+            "en": "The amoCRM task node: a POST to /api/v4/tasks with the body built by an expression and retries switched on, and the amoCRM reply carrying the created task id 58976239 under _embedded.tasks."
+          },
+          "caption": {
+            "ru": "Последний вызов цепочки создаёт задачу в настоящей amoCRM: id задачи приходит в ответе и уходит обратно в строку кандидата.",
+            "en": "The last call in the chain creates the task in a live amoCRM: the task id arrives in the reply and goes back to the candidate row."
+          }
+        },
+        {
+          "file": "hr-coordinator/04-execution-802.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Экран исполнения 802: красная зона amoCRM и ответа — Set_Row_id_CRM, HTTP_Amo_Контакт, HTTP_Amo_Сделка, NocoDB_Update_Synced, CORE_Задача, HTTP_Amo_Задача, NocoDB_Update_TaskDone и OUT_Ответ_OK с зелёными галочками, отдельно фиолетовая ветка ошибок.",
+            "en": "Execution 802 on screen: the red amoCRM and reply zone — Set_Row_id_CRM, HTTP_Amo_Контакт, HTTP_Amo_Сделка, NocoDB_Update_Synced, CORE_Задача, HTTP_Amo_Задача, NocoDB_Update_TaskDone and OUT_Ответ_OK, all with green ticks — and a separate purple error branch."
+          },
+          "caption": {
+            "ru": "Живой прогон 23 декабря: исполнение 802 прошло всю цепочку amoCRM за 25,9 с, все узлы зелёные, ветка ошибок не сработала.",
+            "en": "The live run on 23 December: execution 802 carried the whole amoCRM chain in 25.9 s, every node green, the error branch untouched."
+          }
+        },
+        {
+          "file": "hr-coordinator/05-weekly-report.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Письмо-отчёт от MsBinaryLily@yandex.ru: тема «NW02 — Отчёт по кандидатам за неделю (16.12–23.12)», всего 3, сильных 1, средний балл 50, вакансия с нехваткой «Аналитик данных» и таблица из трёх кандидатов.",
+            "en": "The weekly report email: period 16.12–23.12, 3 candidates, 1 strong, average score 50, one vacancy short of strong candidates, and a table of the three candidates from the same run."
+          },
+          "caption": {
+            "ru": "Недельный отчёт приходит письмом с цифрами и таблицей кандидатов за семь дней.",
+            "en": "The weekly report arrives as an email with the numbers and the seven-day candidate table."
+          }
+        },
+        {
+          "file": "hr-coordinator/06-candidates-table.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Таблица Candidates после прогона: четыре строки — Мария Орлова needs_contact, Анна Смирнова 85 и task_created с id контакта, сделки и задачи, Игорь Лебедев 15 и task_created, Тест Ошибки crm_error.",
+            "en": "The Candidates table after the run: four rows — needs_contact, a 85 task_created row with its contact, deal and task ids, a 15 task_created row, and a crm_error row from the negative test."
+          },
+          "caption": {
+            "ru": "Статус в строке показывает, где остановился кандидат: needs_contact, task_created или crm_error, рядом id контакта, сделки и задачи amoCRM.",
+            "en": "The status on the row shows where a candidate stopped: needs_contact, task_created or crm_error, with the amoCRM contact, deal and task ids beside it."
+          }
+        },
+        {
+          "file": "hr-coordinator/07-amocrm-tasks.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Экран задач amoCRM: в колонке «на сегодня» задача «Связаться сегодня: Анна Смирнова, Python-разработчик (оценка 85, высокий)», в колонке «на эту неделю» «Проверить позже: Игорь Лебедев, Python-разработчик (оценка 15, низкий)», обе от «NW02 Кадровый координатор».",
+            "en": "The amoCRM task board: today holds the task for the strong candidate with score 85, this week holds the task for the weak candidate with score 15, both created by the workflow."
+          },
+          "caption": {
+            "ru": "Две задачи в настоящей amoCRM: сильный кандидат получил срок на сегодня, слабый — на эту неделю.",
+            "en": "Two tasks in a live amoCRM: the strong candidate got today's deadline, the weak one landed later this week."
+          }
+        }
+      ]
     }
   }
 }

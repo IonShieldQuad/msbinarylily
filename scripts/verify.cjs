@@ -42,6 +42,7 @@ const pages = [
   ['lab-workflow', 'lab-workflow.html', 'ru-RU', 'ru'],
   ['contact', 'contact.html', 'ru-RU', 'ru'],
   ['case-n8n', 'case.html?project=n8n-workflows', 'ru-RU', 'ru'],
+  ['case-hr', 'case.html?project=hr-coordinator', 'ru-RU', 'ru'],
   ['case-tg', 'case.html?project=tg-aggregator', 'ru-RU', 'ru'],
   ['case-ai', 'case.html?project=ai-agents-automation', 'ru-RU', 'ru'],
   ['case-mod', 'case.html?project=lilys-innovations', 'ru-RU', 'ru'],

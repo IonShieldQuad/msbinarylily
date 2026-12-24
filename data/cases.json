@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T20:09:48Z",
+    "generated_at": "2026-12-24T00:21:51Z",
     "source": "H:/ObsidianVaultCentral/Work/Personal/portfolio-site/cases",
     "schema_version": "1",
-    "case_count": 19
+    "case_count": 20
   },
   "cases": [
     {
@@ -79,8 +79,8 @@
         "en": "November–December 2026. Eleven lessons. I recorded the last live runs (classification, RAG, audit, handover) on 15 December 2026, executions 625–731 in the local container."
       },
       "related": {
-        "ru": "- TG Aggregator: те же правила на живом Telegram-пайплайне\n- AI Agents Automation: практика, в которую выросла эта курсовая работа\n- MediaArchive: локальный инструмент на том же паттерне «сначала реши, потом действуй»",
-        "en": "- TG Aggregator: the same rules applied to a live Telegram pipeline\n- AI Agents Automation: the practice this course work fed into\n- MediaArchive: a local tool built on the same decide-then-act pattern"
+        "ru": "- TG Aggregator: те же правила на живом Telegram-пайплайне\n- AI Agents Automation: практика, в которую выросла эта курсовая работа\n- MediaArchive: локальный инструмент на том же паттерне «сначала реши, потом действуй»\n- HR Coordinator: выпускной проект, который вывел тот же паттерн приёма на живую CRM",
+        "en": "- TG Aggregator: the same rules applied to a live Telegram pipeline\n- AI Agents Automation: the practice this course work fed into\n- MediaArchive: a local tool built on the same decide-then-act pattern\n- HR Coordinator: the final project that took the same intake pattern to a live CRM"
       },
       "updated": "2026-12-23",
       "visuals": [
@@ -2210,6 +2210,172 @@
         }
       ],
       "thumb": "assets/cases/lilys-incendiaries/incendiaries-assets-thumb.webp"
+    },
+    {
+      "id": "hr-coordinator",
+      "theme": "automation",
+      "order": 20,
+      "featured": false,
+      "audience": "client",
+      "category": "automation",
+      "provenance": {
+        "ru": "2026 — выпускной проект курса n8n, прогнанный на живой CRM",
+        "en": "2026 — the final project of the n8n course, run against a live CRM"
+      },
+      "title": {
+        "ru": "Кадровый координатор",
+        "en": "HR Coordinator"
+      },
+      "roleShort": {
+        "ru": "Я, с помощью ИИ: выбор задачи и приёмка мои, сборка, прогоны и отчёт на ИИ-агентах",
+        "en": "Me, with AI assistance: my task choice and acceptance, AI agents on build, runs and report"
+      },
+      "period": {
+        "ru": "декабрь 2026",
+        "en": "Dec 2026"
+      },
+      "stack": [
+        "n8n 2.29.10",
+        "JavaScript",
+        "Webhooks",
+        "REST",
+        "amoCRM API v4",
+        "NocoDB",
+        "DeepSeek API",
+        "Yandex SMTP"
+      ],
+      "evidence": [
+        {
+          "url": "https://ionshieldquad.github.io/msbinarylily/assets/docs/hr-coordinator-report.pdf",
+          "label": {
+            "ru": "Отчёт по выпускному проекту: ТЗ, схема процесса, прогон и скриншоты",
+            "en": "Final project report: the brief, the process map, the run and the screenshots"
+          },
+          "titled": true
+        }
+      ],
+      "status": "draft",
+      "lang": "en",
+      "translation": {
+        "ru": "machine",
+        "en": "source"
+      },
+      "context": {
+        "ru": "В кадровом агентстве анкеты кандидатов приходят через форму, и рекрутёр читает каждую вручную: сравнивает с вакансией, заводит контакт и сделку в amoCRM, ставит себе задачу и собирает недельную сводку для руководителя. Выпускной проект курса n8n просил превратить этот процесс в автоматизацию: схему процесса, рабочий сценарий и записанный прогон. ТЗ было пятым из списка курса — «Кадровый координатор»: вебхук, таблица кандидатов, оценка ИИ от 0 до 100, контакт, сделка и задача в amoCRM и еженедельный отчёт по расписанию.",
+        "en": "A recruiting agency receives candidate applications through a form, and a recruiter reads each one by hand: compares it with the vacancy, logs the contact and the deal in amoCRM, sets a follow-up task and builds the weekly summary for the manager. The final project of the n8n course asked for that process as an automation, with a process map, a working scenario and a recorded run. The brief was task 5 from the course list, an HR coordinator: a webhook, a candidate table, an AI score from 0 to 100, an amoCRM contact, deal and task, and a weekly report on a schedule."
+      },
+      "overview": {
+        "ru": "Три сценария n8n ведут одну анкету от вебхука до задачи на доске рекрутёра: приём с проверкой полей, окном дублей, оценкой ИИ в строгом JSON и цепочкой CRM, сценарий по расписанию, который собирает недельный отчёт и отправляет письмо, и сценарий перехвата ошибок, подключённый к обоим. ТЗ я приняла как повод подключить настоящие сервисы, поэтому прогон идёт по пробной amoCRM, локальной NocoDB, API DeepSeek и Yandex SMTP. Каждая ветка заканчивается именованным статусом, который рекрутёр читает прямо в строке кандидата.",
+        "en": "Three n8n workflows carry one application from a webhook to a task on the recruiter's board: an intake flow with validation, a duplicate window, an AI score in strict JSON and the CRM chain, a scheduled flow that builds the weekly report and emails it, and an error workflow wired to both. I took the brief as a request to connect real services, so the run goes against a trial amoCRM, a local NocoDB, the DeepSeek API and Yandex SMTP. Every branch ends in a named status a recruiter can read straight from the candidate row."
+      },
+      "deepDive": {
+        "ru": "- **Проверки и окно дублей до любого внешнего вызова.** `candidate_name` и `vacancy` обязательны, email сверяется с regex, телефон сокращается до цифр, и невалидная анкета получает HTTP 422 без записи строки. Затем читаются строки за последние 24 часа, и повтор той же вакансии с тем же email или телефоном возвращает 200 с `duplicate: true`, не доходя до модели и CRM. Анкета без email и телефона становится строкой со статусом `needs_contact`, и сценарий на этом заканчивается.\n- **Модель держится в строгом JSON.** DeepSeek вызывается с temperature 0 и форматом ответа `json_object`, а код снимает маркдаун-ограждение, разбирает ответ, ограничивает оценку диапазоном 0–100, переводит её в полосы 75/50 и обрезает комментарий до 400 символов. Ответ, который не разобрался, или сам HTTP-вызов заканчиваются статусом `llm_error`: строка остаётся, ошибка записана.\n- **Цепочка CRM в три вызова API.** Контакт, затем сделка, связанная через `_embedded.contacts[0].id`, затем задача, чей текст и срок зависят от оценки: 75 и выше ставит «Связаться сегодня» на сегодня 18:00 МСК (сейчас плюс два часа, если запуск пришёл позже 17:00), ниже 75 — «Проверить позже» через три дня. Каждый вызов пишет свой id и следующий статус в строку: `scored`, `crm_synced`, `task_created`.\n- **У сбоя CRM свой конец.** Error-выходы трёх HTTP-узлов amoCRM сходятся в один обработчик, который пишет `crm_error` с ответом API в `last_error` и отвечает 502. Всё, что вышло за пределы ожидаемых веток, уходит в отдельный сценарий с Error Trigger, подключённый к обоим основным, и тот шлёт письмо администратору.\n- **Недельный отчёт из той же таблицы.** Cron-триггер в понедельник 09:00 МСК считает кандидатов, сильных (75 и выше), средний балл и вакансии, которые неделю остались без сильного кандидата, пишет цифры в таблицу WeeklyReports и отправляет руководителю HTML-письмо с той же таблицей. Пустая неделя тоже отправляет письмо, что кандидатов не было.\n- **Чему научил живой API.** amoCRM отвечает `application/hal+json`, и n8n отдаёт такое тело строкой, пока узел не попросит JSON, поэтому у трёх узлов явно задан `responseFormat`. Выражение n8n не может содержать две закрывающие скобки подряд, и один запрос разломался до отправки. NocoDB хранит колонку `Number` целым числом, поэтому колонке среднего балла пришлось стать Decimal.",
+        "en": "- **Checks and a duplicate window before any external call.** `candidate_name` and `vacancy` are required, email is checked against a regex and the phone is reduced to digits, and an invalid application gets HTTP 422 with no row written. Then the rows of the last 24 hours are read and a repeat of the same vacancy with the same email or phone returns 200 with `duplicate: true`, never reaching the model or the CRM. An application without email or phone becomes a row with status `needs_contact`, and the flow stops there.\n- **The model is held to strict JSON.** DeepSeek is called with temperature 0 and the `json_object` response format, and code strips any markdown fence, parses the reply, clamps the score to 0–100, maps it onto the 75/50 bands and cuts the comment at 400 characters. A reply that fails to parse, or the HTTP call itself, ends as `llm_error` with the row kept and the error recorded.\n- **The CRM chain in three API calls.** A contact, then a deal linked through `_embedded.contacts[0].id`, then a task whose text and deadline follow the score: 75 and above writes a task titled “Contact today” due today at 18:00 Moscow time (now plus two hours when the run lands after 17:00), below 75 writes “Check later” due in three days. Each call writes its id and the next status back to the row: `scored`, `crm_synced`, `task_created`.\n- **CRM failures get their own end.** The error outputs of the three amoCRM HTTP nodes feed one handler that stores `crm_error` with the API reply in `last_error` and answers 502. Anything outside the expected paths goes to a separate Error Trigger workflow, attached to both main flows, which emails the administrator.\n- **A weekly report from the same table.** A cron trigger at Monday 09:00 Moscow time counts the candidates, the strong ones at 75 and above, the average score and the vacancies that went the week without a strong candidate, writes the figures to a WeeklyReports table and emails the manager an HTML letter with the same table. An empty week still sends a letter saying no candidates arrived.\n- **What the live API taught the build.** amoCRM answers `application/hal+json`, which n8n hands over as text unless a node asks for JSON, so three nodes carry an explicit `responseFormat`. An n8n expression cannot hold two closing braces in a row, and that broke one request before it fired. NocoDB stores a `Number` column as an integer, so the average score column had to become a Decimal."
+      },
+      "features": {
+        "ru": "- **Один вебхук принимает анкету.** Отсутствующие или неверные поля возвращаются как 422 со списком, что именно не так.\n- **Повтор ничего не создаёт.** Тот же кандидат на ту же вакансию в течение 24 часов возвращается с пометкой о дубле.\n- **Оценка, которую рекрутёр читает.** Балл 0–100, уровень соответствия и короткий комментарий лежат в строке, а кандидат без контактов получает статус `needs_contact`.\n- **Записи CRM появляются сами.** Контакт, сделка и задача появляются в amoCRM, текст задачи и срок задаёт оценка.\n- **Статус на каждом шаге.** `needs_contact`, `scored`, `crm_synced`, `task_created`, `llm_error` и `crm_error` показывают, где кандидат остановился и почему.\n- **Письмо руководителю раз в неделю.** В понедельник в 09:00 приходят цифры за неделю, а пустая неделя тоже отправляет письмо.\n- **Масштаб.** Три сценария, 46 узлов (33 в приёме, 9 в недельном отчёте, 4 в перехвате ошибок) и 8 узлов Code. Живой прогон 23 декабря 2026 года на пробной amoCRM прошёл 24 проверки из 24 на исполнениях 799–807, неверный токен дал 502 `crm_error`, плюс 196 офлайн-проверок логики узлов, ретраев и утечек секретов. В комплект входят 20 скриншотов и заполненный отчёт на 20 страниц. Сценарии и отчёт лежат в закрытом учебном репозитории. Отчёт опубликован по ссылке на этой странице, полный экспорт — по запросу.",
+        "en": "- **One webhook takes the application.** Missing or malformed fields come back as 422 with the list of what failed.\n- **A repeat creates nothing.** The same candidate for the same vacancy within 24 hours comes back flagged as a duplicate.\n- **A score the recruiter can read.** Score 0–100, match level and a short comment sit on the row, and a candidate without contact details is parked as `needs_contact`.\n- **CRM entries created on their own.** Contact, deal and task appear in amoCRM, with the task text and deadline set by the score.\n- **A status at every stop.** `needs_contact`, `scored`, `crm_synced`, `task_created`, `llm_error` and `crm_error` show where a candidate stands and why.\n- **A weekly letter to the manager.** Monday 09:00 brings the week's figures by email, and an empty week still sends its letter.\n- **Scale.** Three workflows, 46 nodes (33 in intake, 9 in the weekly report, 4 in the error handler) and 8 Code nodes. The live run on 23 December 2026 against a trial amoCRM passed 24 of 24 checks across executions 799–807, with a wrong token producing 502 `crm_error`, plus 196 offline checks of node logic, retries and secret handling. The set includes 20 screenshots and a filled report of 20 pages. The workflows and the report sit in a private course repository. The report is published as a PDF link on this page, and the full export is available on request."
+      },
+      "skills": {
+        "ru": "- **Машина статусов на бумаге.** Статусы, ветки и пороги зафиксированы на схеме процесса и в письменной спеке до первого узла, поэтому у каждого сбоя есть именованный конец.\n- **Настоящий API CRM.** Долгосрочный токен, API v4 для контактов, сделок и задач, связь сделки с контактом через `_embedded` и явный разбор JSON для ответа `hal+json`.\n- **Дисциплина контракта с моделью.** Режим JSON, temperature 0, разбор и проверка полос в коде и именованный исход, когда ответ пришёл сломанным.\n- **Проверка логики до прогона.** Офлайн-харнесс из 196 проверок кода узлов, выражений, настроек ретраев и обращения с секретами, а потом живой прогон плохих веток.\n- **Документ, по которому пройдёт коллега.** BPMN-схема процесса и заполненный отчёт, ведущие от ТЗ к доказательствам.",
+        "en": "- **A status machine on paper first.** Statuses, branches and thresholds were settled on a process map and in a written spec before the first node, so every failure had a named end.\n- **A real CRM API.** A long-lived token, API v4 contacts, deals and tasks, `_embedded` links between a deal and its contact, and explicit JSON parsing for a `hal+json` response.\n- **Holding a model to a contract.** JSON response mode, temperature 0, parsing and band checks in code, and a named outcome when the reply arrives broken.\n- **Testing the logic before the run.** An offline harness of 196 checks over node code, expressions, retry settings and secret handling, then a live run of the bad paths.\n- **A document a colleague can follow.** A BPMN process map and a filled report that walk from the brief to the evidence."
+      },
+      "timeline": {
+        "ru": "Декабрь 2026. ТЗ выбрано и три сценария собраны 23 декабря, живой прогон на пробной CRM в тот же день (исполнения 799–807), отчёт и сдача 24 декабря.",
+        "en": "December 2026. The task was chosen and the three flows assembled on 23 December, with the live run against the trial CRM the same day (executions 799–807). The report and the submission followed on 24 December."
+      },
+      "related": {
+        "ru": "- n8n Workflows: одиннадцать учебных сценариев, из которых вырос выпускной проект\n- AI Agents Automation: практика, в которую выросла курсовая работа",
+        "en": "- n8n Workflows: the eleven lesson scenarios this project grew out of\n- AI Agents Automation: the practice the course work fed into"
+      },
+      "updated": "2026-12-24",
+      "visuals": [
+        {
+          "src": "assets/cases/hr-coordinator/01-process-map.png",
+          "type": "document",
+          "alt": {
+            "ru": "Схема процесса «Кадровый координатор»: три пула — приём анкеты кандидата с ветками проверки, дубля, needs_contact, оценки DeepSeek и цепочки amoCRM, еженедельный отчёт по расписанию и перехват ошибок, с цветной легендой сервисов.",
+            "en": "The HR Coordinator process map: three pools — candidate intake with its validation, duplicate, needs_contact, DeepSeek score and amoCRM branches, the scheduled weekly report, and the error handler — with a colour legend for the services."
+          },
+          "caption": {
+            "ru": "Схема, с которой начиналась сборка: каждая развилка, порог 75, два текста задачи, ветка ошибок amoCRM и отдельный перехват падений.",
+            "en": "The map the build started from: every branch, the 75 threshold, the two task texts, the amoCRM error branch and a separate catch-all for failures."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/02-deepseek-score.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла HTTP_Оценка_DeepSeek: слева POST на api.deepseek.com/chat/completions с моделью deepseek-chat, temperature 0 и форматом json_object, справа ответ модели с оценкой 85, уровнем «высокий» и комментарием.",
+            "en": "The DeepSeek scoring call: a POST to api.deepseek.com/chat/completions with model deepseek-chat, temperature 0 and the json_object format, and the reply carrying score 85, a high match level and a short comment."
+          },
+          "caption": {
+            "ru": "Оценка приходит строгим JSON: score 85, уровень «высокий» и короткий комментарий, который код разбирает и проверяет по полосам 75/50.",
+            "en": "The score arrives as strict JSON: score 85, a high match level and a short comment that code parses and checks against the 75/50 bands."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/03-amocrm-task-output.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Окно узла HTTP_Amo_Задача: POST в /api/v4/tasks с телом задачи, заданным выражением, и включёнными ретраями, справа ответ amoCRM с id созданной задачи 58976239 в _embedded.tasks.",
+            "en": "The amoCRM task node: a POST to /api/v4/tasks with the body built by an expression and retries switched on, and the amoCRM reply carrying the created task id 58976239 under _embedded.tasks."
+          },
+          "caption": {
+            "ru": "Последний вызов цепочки создаёт задачу в настоящей amoCRM: id задачи приходит в ответе и уходит обратно в строку кандидата.",
+            "en": "The last call in the chain creates the task in a live amoCRM: the task id arrives in the reply and goes back to the candidate row."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/04-execution-802.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Экран исполнения 802: красная зона amoCRM и ответа — Set_Row_id_CRM, HTTP_Amo_Контакт, HTTP_Amo_Сделка, NocoDB_Update_Synced, CORE_Задача, HTTP_Amo_Задача, NocoDB_Update_TaskDone и OUT_Ответ_OK с зелёными галочками, отдельно фиолетовая ветка ошибок.",
+            "en": "Execution 802 on screen: the red amoCRM and reply zone — Set_Row_id_CRM, HTTP_Amo_Контакт, HTTP_Amo_Сделка, NocoDB_Update_Synced, CORE_Задача, HTTP_Amo_Задача, NocoDB_Update_TaskDone and OUT_Ответ_OK, all with green ticks — and a separate purple error branch."
+          },
+          "caption": {
+            "ru": "Живой прогон 23 декабря: исполнение 802 прошло всю цепочку amoCRM за 25,9 с, все узлы зелёные, ветка ошибок не сработала.",
+            "en": "The live run on 23 December: execution 802 carried the whole amoCRM chain in 25.9 s, every node green, the error branch untouched."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/05-weekly-report.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Письмо-отчёт от MsBinaryLily@yandex.ru: тема «NW02 — Отчёт по кандидатам за неделю (16.12–23.12)», всего 3, сильных 1, средний балл 50, вакансия с нехваткой «Аналитик данных» и таблица из трёх кандидатов.",
+            "en": "The weekly report email: period 16.12–23.12, 3 candidates, 1 strong, average score 50, one vacancy short of strong candidates, and a table of the three candidates from the same run."
+          },
+          "caption": {
+            "ru": "Недельный отчёт приходит письмом с цифрами и таблицей кандидатов за семь дней.",
+            "en": "The weekly report arrives as an email with the numbers and the seven-day candidate table."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/06-candidates-table.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Таблица Candidates после прогона: четыре строки — Мария Орлова needs_contact, Анна Смирнова 85 и task_created с id контакта, сделки и задачи, Игорь Лебедев 15 и task_created, Тест Ошибки crm_error.",
+            "en": "The Candidates table after the run: four rows — needs_contact, a 85 task_created row with its contact, deal and task ids, a 15 task_created row, and a crm_error row from the negative test."
+          },
+          "caption": {
+            "ru": "Статус в строке показывает, где остановился кандидат: needs_contact, task_created или crm_error, рядом id контакта, сделки и задачи amoCRM.",
+            "en": "The status on the row shows where a candidate stopped: needs_contact, task_created or crm_error, with the amoCRM contact, deal and task ids beside it."
+          }
+        },
+        {
+          "src": "assets/cases/hr-coordinator/07-amocrm-tasks.png",
+          "type": "screenshot",
+          "alt": {
+            "ru": "Экран задач amoCRM: в колонке «на сегодня» задача «Связаться сегодня: Анна Смирнова, Python-разработчик (оценка 85, высокий)», в колонке «на эту неделю» «Проверить позже: Игорь Лебедев, Python-разработчик (оценка 15, низкий)», обе от «NW02 Кадровый координатор».",
+            "en": "The amoCRM task board: today holds the task for the strong candidate with score 85, this week holds the task for the weak candidate with score 15, both created by the workflow."
+          },
+          "caption": {
+            "ru": "Две задачи в настоящей amoCRM: сильный кандидат получил срок на сегодня, слабый — на эту неделю.",
+            "en": "Two tasks in a live amoCRM: the strong candidate got today's deadline, the weak one landed later this week."
+          }
+        }
+      ],
+      "thumb": "assets/cases/hr-coordinator/hr-coordinator-thumb.webp"
     }
   ]
 }
